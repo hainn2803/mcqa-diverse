@@ -6,11 +6,11 @@ import shutil
 from pathlib import Path
 
 import torch
-import mcqa_relative_dataset_3objects as data
-import mcqa_relative_sdas_3objects as sdas
-import mcqa_relative_if_3objects as iff
-import mcqa_relative_gdas_3objects as gdas
-from mcqa_relative_plan_3objects import key, effective_deps
+import mcqa_dataset_3objects as data
+import mcqa_sdas_3objects as sdas
+import mcqa_if_3objects as iff
+import mcqa_gdas_3objects as gdas
+from mcqa_plan_3objects import key, effective_deps
 
 
 def checked_stamp(path, sig):

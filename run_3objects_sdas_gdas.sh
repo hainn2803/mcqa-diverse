@@ -13,7 +13,7 @@ run() {
     VAR=$1
     shift
     echo "=== SDAS $VAR | layers: $* ==="
-    "$PYTHON" mcqa_relative_sdas_3objects.py \
+    "$PYTHON" mcqa_sdas_3objects.py \
         --dataset "$DATASET" \
         --output "$SDAS" \
         --variables "$VAR" \
@@ -24,7 +24,7 @@ run() {
 
 # Generate all six variable banks if not already present.
 if [ ! -f "$DATASET/metadata.json" ]; then
-    "$PYTHON" mcqa_relative_dataset_3objects.py \
+    "$PYTHON" mcqa_dataset_3objects.py \
         --output "$DATASET" --seed 0 --split-seed 0 --max-candidates 500000
 fi
 
@@ -49,7 +49,7 @@ cat > "$CONFIG" <<'JSON'
 JSON
 
 echo '=== SDAS IF evaluation ==='
-"$PYTHON" mcqa_relative_if_3objects.py \
+"$PYTHON" mcqa_if_3objects.py \
     --dataset "$DATASET" \
     --sdas-root "$SDAS" \
     --output "$SDAS_IF" \
@@ -58,7 +58,7 @@ echo '=== SDAS IF evaluation ==='
 
 # The v4 GDAS entry point trains and then evaluates IF itself.
 echo '=== GDAS 222222 training + IF evaluation ==='
-"$PYTHON" mcqa_relative_gdas_3objects.py \
+"$PYTHON" mcqa_gdas_3objects.py \
     --dataset "$DATASET" \
     --sdas-root "$SDAS" \
     --sdas-if-root "$SDAS_IF" \

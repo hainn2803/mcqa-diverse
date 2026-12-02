@@ -14,9 +14,9 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from mcqa_relative_dataset_3objects import (VARS, OBJECT_VARS, OBJECTS, LETTERS, SCHEMA,
+from mcqa_dataset_3objects import (VARS, OBJECT_VARS, OBJECTS, LETTERS, SCHEMA,
     read_bank, token_positions, answer_ids, values, final_logits, render, sha)
-from mcqa_relative_sdas_3objects import batches, stable_seed, hidden, project, save_json, write_csv
+from mcqa_sdas_3objects import batches, stable_seed, hidden, project, save_json, write_csv
 
 DESC = {v: ('Q','AP','AT') for v in OBJECT_VARS}
 DESC.update(Q=('AP','AT'), AP=('AT',), AT=())

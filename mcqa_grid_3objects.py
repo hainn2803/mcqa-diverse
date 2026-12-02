@@ -5,13 +5,13 @@ import json
 from pathlib import Path
 
 import torch
-import mcqa_relative_dataset_3objects as data
-import mcqa_relative_sdas_3objects as sdas
-import mcqa_relative_if_3objects as iff
-import mcqa_relative_gdas_3objects as gdas
-import mcqa_relative_plan_3objects as plan
-import mcqa_relative_cache_3objects as caching
-from mcqa_relative_plan_3objects import VARS, OBJECT_VARS, METHODS, SUPPORTED_METHODS, key, configs_for, effective_deps, plan_counts
+import mcqa_dataset_3objects as data
+import mcqa_sdas_3objects as sdas
+import mcqa_if_3objects as iff
+import mcqa_gdas_3objects as gdas
+import mcqa_plan_3objects as plan
+import mcqa_cache_3objects as caching
+from mcqa_plan_3objects import VARS, OBJECT_VARS, METHODS, SUPPORTED_METHODS, key, configs_for, effective_deps, plan_counts
 
 
 def method_name(method):
@@ -58,8 +58,34 @@ def run(args):
     model=AutoModelForCausalLM.from_pretrained(args.model,torch_dtype=getattr(torch,args.dtype)).to(args.device).eval()
     model.requires_grad_(False)
     revision=getattr(model.config,'_commit_hash',None)
-    code={m.__name__:data.sha(Path(m.__file__)) for m in (data,sdas,iff,gdas,plan,caching)}
-    code['grid']=data.sha(Path(__file__))
+    # BEGIN rename-only fingerprint compatibility
+    import hashlib
+    stages = ('dataset','sdas','gdas','if','plan','cache','grid')
+
+    def source_hash(path):
+        raw = Path(path).read_bytes()
+        if Path(path).resolve() == Path(__file__).resolve():
+            # Reconstruct the pre-rename fingerprint block exactly.
+            begin = b'\n    # BEGIN rename-only fingerprint compatibility\n'
+            end = b'\n    # END rename-only fingerprint compatibility\n'
+            before, found, rest = raw.partition(begin)
+            _, found_end, tail = rest.partition(end)
+            if not found or not found_end:
+                raise ValueError('Source fingerprint compatibility block missing')
+            old = (b"    code={m.__name__:data.sha(Path(m.__file__)) for m in (data,sdas,iff,gdas,plan,caching)}\n"
+                   b"    code['grid']=data.sha(Path(__file__))\n")
+            raw = before + b'\n' + old + tail
+        # Normalize only the seven renamed module identifiers. Other edits
+        # still change the fingerprint and invalidate incompatible caches.
+        for stage in stages:
+            name = f'mcqa_{stage}_3objects'.encode()
+            raw = raw.replace(name, name.replace(b'mcqa_', b'mcqa_relative_', 1))
+        return hashlib.sha256(raw).hexdigest()
+
+    code={m.__name__.replace('mcqa_', 'mcqa_relative_', 1):source_hash(m.__file__)
+          for m in (data,sdas,iff,gdas,plan,caching)}
+    code['grid']=source_hash(__file__)
+    # END rename-only fingerprint compatibility
     common=dict(version=1,dataset_sha256=settings['dataset_sha256'],model=args.model,revision=revision,dtype=args.dtype,seed=args.seed,dim=args.dim,code=code)
     rsig0=dict(version=1,dataset_sha256=settings['dataset_sha256'],seed=args.seed,readout_epochs=args.readout_epochs,
                readout_train_size=args.readout_train_size,readout_cal_size=args.readout_cal_size,batch_size=args.batch_size,

@@ -14,7 +14,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from mcqa_relative_dataset_3objects import (
+from mcqa_dataset_3objects import (
     SCHEMA, VARS, OBJECT_VARS, LETTERS, read_bank, token_positions, answer_ids,
     final_logits,
 )
@@ -71,7 +71,7 @@ def cache_source(model, blocks, bank, layers, args, pad):
             for l in layers:
                 hooks.append(blocks[l].register_forward_hook(make_hook(l)))
             # Avoid computing the full-vocabulary logits for every sequence position.
-            from mcqa_relative_dataset_3objects import collate
+            from mcqa_dataset_3objects import collate
             x, mask, _ = collate(examples, pad, args.device)
             model.model(input_ids=x, attention_mask=mask, use_cache=False, return_dict=True)
         finally:

@@ -6,9 +6,9 @@ import random
 from pathlib import Path
 import torch
 from torch.nn import functional as F
-from mcqa_relative_dataset_3objects import VARS, OBJECT_VARS, LETTERS, SCHEMA, read_bank, final_logits, sha
-from mcqa_relative_sdas_3objects import Subspace, batches, stable_seed, hidden, project, prepare, cache_source, save_json, write_csv
-from mcqa_relative_if_3objects import (DESC, MODES, keys, ordered, load_handle, factual_pool, fit_readout,
+from mcqa_dataset_3objects import VARS, OBJECT_VARS, LETTERS, SCHEMA, read_bank, final_logits, sha
+from mcqa_sdas_3objects import Subspace, batches, stable_seed, hidden, project, prepare, cache_source, save_json, write_csv
+from mcqa_if_3objects import (DESC, MODES, keys, ordered, load_handle, factual_pool, fit_readout,
                               projected, label_tensor, evaluate_bank, y_ok)
 
 DEFAULT_CONFIG = dict.fromkeys(OBJECT_VARS, 2)

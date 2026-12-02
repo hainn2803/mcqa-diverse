@@ -24,11 +24,13 @@ Original and full reuse AP22 for the same AP layer and AT checkpoint. Other hand
 
 ## Files
 
-- mcqa_relative_plan_3objects.py: configurations and missing SDAS layers
-- mcqa_relative_cache_3objects.py: handle, readout and IF cache
-- mcqa_relative_grid_3objects.py: orchestration
-- mcqa_relative_sdas_3objects.py / mcqa_relative_gdas_3objects.py: epoch-level resume
+- mcqa_plan_3objects.py: configurations and missing SDAS layers
+- mcqa_cache_3objects.py: handle, readout and IF cache
+- mcqa_grid_3objects.py: orchestration
+- mcqa_sdas_3objects.py / mcqa_gdas_3objects.py: epoch-level resume
 
 Keep one writer per output root. Interruptions inside an epoch repeat that epoch. Readout and IF resume at completed handle/bank boundaries. Keep the same data, model snapshot, code and hyperparameters when resuming; changing them requires a new cache root. Existing legacy SDAS checkpoints did not record the model revision.
 
 The old fixed-configuration script remains available for reproducing the original run. Four-object code and datasets are unchanged.
+
+The seven three-object modules were renamed to remove `relative`. Dataset schemas, output directories and cache fingerprints are compatible with the preceding implementation; no retraining is required solely for this rename.

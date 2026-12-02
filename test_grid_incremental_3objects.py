@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import mcqa_relative_plan_3objects as plan
+import mcqa_plan_3objects as plan
 
 
 def test_extension():

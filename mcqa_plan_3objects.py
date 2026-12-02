@@ -6,10 +6,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-import mcqa_relative_dataset_3objects as data
-import mcqa_relative_sdas_3objects as sdas
-import mcqa_relative_if_3objects as iff
-import mcqa_relative_gdas_3objects as gdas
+import mcqa_dataset_3objects as data
+import mcqa_sdas_3objects as sdas
+import mcqa_if_3objects as iff
+import mcqa_gdas_3objects as gdas
 
 VARS, OBJECT_VARS = data.VARS, data.OBJECT_VARS
 METHODS = ['SDAS', 'original', 'readout', 'full']
@@ -96,7 +96,7 @@ def ensure_sdas(args):
             if not ls or min(ls) < 0:
                 raise ValueError(f'Invalid layers for {v}')
     if not (dataset/'metadata.json').exists():
-        subprocess.run([sys.executable,str(here/'mcqa_relative_dataset_3objects.py'),
+        subprocess.run([sys.executable,str(here/'mcqa_dataset_3objects.py'),
                         '--output',str(dataset),'--seed',str(args.seed),'--split-seed','0',
                         '--max-candidates','500000'], check=True)
     meta = json.loads((dataset/'metadata.json').read_text())
@@ -117,7 +117,7 @@ def ensure_sdas(args):
         if not missing:
             print('[SDAS REUSE]',v,required[v],flush=True)
             continue
-        cmd = [sys.executable,str(here/'mcqa_relative_sdas_3objects.py'),
+        cmd = [sys.executable,str(here/'mcqa_sdas_3objects.py'),
                '--dataset',str(dataset),'--output',str(root),'--device',args.device,
                '--variables',v,'--layers',*map(str,missing)]
         for name in ('model','dtype','seed','dim','epochs','lr','loss','train_batch_size','eval_batch_size'):
