@@ -139,8 +139,6 @@ Results:
 - SDAS IF: `results_mcqa_3objects_v4_full_balanced_if_seed0/`
 - GDAS: `results_mcqa_3objects_v4_full_balanced_gdas_222222_seed0/`
 
-This standalone runner uses the full test banks (400 pairs per bank with the original dataset), not the 200-pair subset used by the grid.
-
 ### 4. Results and resume
 
 ```text
