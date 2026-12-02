@@ -55,9 +55,42 @@ def loss_y(logits, target, ids, loss_mode):
     return F.cross_entropy(logits, target)
 
 
+METHOD_WEIGHTS = {
+    'original': '22-0022-000022',
+    'readout': '02-0202-020202',
+    'full': '22-2222-222222',
+}
+
+
+def validate_weights(weights):
+    weights = METHOD_WEIGHTS.get(weights, weights)
+    parts = weights.split('-')
+    if len(parts) == 3 and [len(p) for p in parts] == [2, 4, 6] and all(c in '0123456789' for p in parts for c in p):
+        return weights
+    # Preserve the original six-digit CLI (nearest-to-farthest prefix).
+    if len(weights) == 6 and all(c in '0123456789' for c in weights):
+        return weights
+    raise ValueError('Use original/readout/full or AP-Q-O weights (2-4-6 digits)')
+
+
 def active_weights(var, weights):
-    return {d: (int(weights[2*i]), int(weights[2*i+1])) for i, d in enumerate(DESC[var])
-            if int(weights[2*i]) or int(weights[2*i+1])}
+    weights = validate_weights(weights)
+    desc = DESC[var]
+    if not desc:
+        return {}
+    if '-' in weights:
+        # User convention: AP: AT; Q: AT, AP; O: AT, AP, Q.
+        group = weights.split('-')[len(desc)-1]
+        desc = tuple(reversed(desc))
+    else:
+        group = weights
+    result = {}
+    for i, d in enumerate(desc):
+        wm, wr = int(group[2*i]), int(group[2*i+1])
+        if wm or wr:
+            result[d] = (wm, wr)
+    # Keep forward/loss ordering unchanged (nearest-to-farthest).
+    return {d: result[d] for d in DESC[var] if d in result}
 
 
 def batch_loss(model, bank, ix, donor, handles, var, weights, meta, args, pad, backward):
@@ -123,8 +156,17 @@ def train_one(model, var, handles, banks, meta, args, pad, signature, folder):
     caches = {}
     for split in ('train', 'cal'):
         caches[split] = cache_source(model, model.model.layers, banks[split], [layer], args, pad)[layer]
-    best = -1.; history = []
-    for epoch in range(1, args.epochs+1):
+    best = -1.; history = []; ck = None; start = 1
+    progress = folder/'progress.pt'
+    if progress.exists():
+        state = torch.load(progress, map_location='cpu', weights_only=True)
+        if state['signature'] != signature:
+            raise ValueError(f'Progress signature mismatch: {progress}')
+        align.load_state_dict(state['alignment']); opt.load_state_dict(state['optimizer'])
+        best, history, ck = state['best'], state['history'], state['best_checkpoint']
+        start = state['epoch'] + 1
+        print('[RESUME EPOCH]', var, layer, start, flush=True)
+    for epoch in range(start, args.epochs+1):
         order = list(range(len(banks['train'])))
         random.Random(stable_seed(args.seed, var, epoch)).shuffle(order)
         total = 0.
@@ -152,8 +194,11 @@ def train_one(model, var, handles, banks, meta, args, pad, signature, folder):
             ck = dict(signature=signature, variable=var, layer=layer, basis=basis.cpu().clone(),
                       seed=args.seed, model=args.model, dim=args.dim, best_epoch=epoch,
                       cal_iia=metrics['direct_iia'], cal_score=score, cal_metrics=metrics)
+        save_torch(progress, dict(signature=signature, epoch=epoch, alignment=align.state_dict(),
+                                  optimizer=opt.state_dict(), best=best, history=history, best_checkpoint=ck))
     folder.mkdir(parents=True, exist_ok=True)
     write_csv(folder/'history.csv', history); save_torch(path, ck)
+    progress.unlink(missing_ok=True)
     return ck
 
 
@@ -246,7 +291,7 @@ def main():
     p.add_argument('--dataset',required=True); p.add_argument('--sdas-root',required=True)
     p.add_argument('--sdas-if-root'); p.add_argument('--output',required=True); p.add_argument('--config')
     p.add_argument('--device',default='cuda:0'); p.add_argument('--scope',choices=['all','objects'],default='all')
-    p.add_argument('--weights',default='222222',help='Replay/readout weights in descendant order')
+    p.add_argument('--weights',default='full',help='original/readout/full or AP-Q-O weights, farthest to nearest; legacy six digits also supported')
     p.add_argument('--init',choices=['random','sdas'],default='random')
     p.add_argument('--cal-selection',choices=['min','iia'],default='min')
     p.add_argument('--epochs',type=int); p.add_argument('--lr',type=float)
@@ -255,7 +300,8 @@ def main():
     p.add_argument('--readout-train-size',type=int,default=1300); p.add_argument('--readout-cal-size',type=int,default=520)
     p.add_argument('--recipient-pool-size',type=int,default=1000)
     args=p.parse_args()
-    if len(args.weights)!=6 or any(x not in '0123456789' for x in args.weights): p.error('weights must be six digits')
+    try: args.weights = validate_weights(args.weights)
+    except ValueError as exc: p.error(str(exc))
     run(args)
 
 if __name__=='__main__': main()

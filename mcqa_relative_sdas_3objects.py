@@ -192,10 +192,12 @@ def write_csv(path, rows):
     if not rows:
         return
     fields = list(dict.fromkeys(k for row in rows for k in row))
-    with path.open('w', newline='') as f:
+    tmp = path.with_suffix(path.suffix + '.tmp')
+    with tmp.open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
+    tmp.replace(path)
 
 
 def save_json(path, value):
@@ -210,8 +212,18 @@ def train_one(model, blocks, layer, var, banks, caches, args, pad, ids, signatur
     align = Subspace(size, args.dim).to(args.device)
     opt = torch.optim.Adam(align.parameters(), lr=args.lr)
     best, best_basis, best_epoch, best_cal = -1., None, None, None
-    history = []
-    for epoch in range(1, args.epochs + 1):
+    history = []; start = 1
+    folder.mkdir(parents=True, exist_ok=True)
+    progress = folder/'progress.pt'
+    if progress.exists():
+        state = torch.load(progress, map_location='cpu', weights_only=True)
+        if state['signature'] != signature:
+            raise ValueError(f'Progress signature mismatch: {progress}')
+        align.load_state_dict(state['alignment']); opt.load_state_dict(state['optimizer'])
+        best, best_basis, best_epoch, best_cal = state['best'], state['best_basis'], state['best_epoch'], state['best_cal']
+        history = state['history']; start = state['epoch'] + 1
+        print('[RESUME EPOCH]', var, layer, start, flush=True)
+    for epoch in range(start, args.epochs + 1):
         order = list(range(len(banks['train'])))
         random.Random(stable_seed(args.seed, var, epoch)).shuffle(order)
         total = 0.
@@ -240,6 +252,10 @@ def train_one(model, blocks, layer, var, banks, caches, args, pad, ids, signatur
         print(f'{var} L{layer} epoch {epoch}: loss={h["train_loss"]:.4f} cal_iia={cal["iia"]:.4f}', flush=True)
         if cal['iia'] > best:
             best, best_basis, best_epoch, best_cal = cal['iia'], basis.cpu().clone(), epoch, cal
+        tmp = progress.with_suffix('.tmp')
+        torch.save(dict(signature=signature, epoch=epoch, alignment=align.state_dict(), optimizer=opt.state_dict(),
+                        best=best, best_basis=best_basis, best_epoch=best_epoch, best_cal=best_cal, history=history), tmp)
+        tmp.replace(progress)
     folder.mkdir(parents=True, exist_ok=True)
     checkpoint = dict(signature=signature, variable=var, position=(['AP0','AP1','AP2','AP3'] if var == 'AP' else
                       'dynamic_two_context_object_tokens' if var in OBJECT_VARS else 'question_object' if var == 'Q' else 'last_token'),
@@ -249,6 +265,7 @@ def train_one(model, blocks, layer, var, banks, caches, args, pad, ids, signatur
     torch.save(checkpoint, tmp)
     tmp.replace(folder/'das.pt')
     write_csv(folder/'history.csv', history)
+    progress.unlink(missing_ok=True)
     return checkpoint
 
 
