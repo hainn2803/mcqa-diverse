@@ -10,7 +10,7 @@ import shutil
 from collections import Counter
 from pathlib import Path
 
-from mcqa_relative_dataset import (
+from mcqa_dataset import (
     COLORS, LETTERS, SCHEMA, answer_ids, bank_path, candidate, final_logits,
     pair_in_split, q_transition, q_transition_quota, read_bank, render, sha,
     token_positions, validate,
@@ -213,7 +213,7 @@ def mix_dataset(args, clean_filter=None):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--dataset', default='data_relative_4objects_v4_balanced_seed0')
+    p.add_argument('--dataset', default='data_mcqa_4objects_v4_balanced_seed0')
     p.add_argument('--output', required=True)
     p.add_argument('--strict-count', type=int, choices=[400, 800], default=400,
                    help='400: mixed 50/50; 800: strict-controlled only')

@@ -3,10 +3,10 @@ set -eu
 
 export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
 PYTHON=${PYTHON:-python}
-DATASET=${DATASET:-data_relative_3objects_v4_full_balanced_seed0}
-SDAS=${SDAS:-results_relative_3objects_v4_full_balanced_sdas_seed0}
-SDAS_IF=${SDAS_IF:-results_relative_3objects_v4_full_balanced_if_seed0}
-GDAS=${GDAS:-results_relative_3objects_v4_full_balanced_gdas_222222_seed0}
+DATASET=${DATASET:-data_mcqa_3objects_v4_full_balanced_seed0}
+SDAS=${SDAS:-results_mcqa_3objects_v4_full_balanced_sdas_seed0}
+SDAS_IF=${SDAS_IF:-results_mcqa_3objects_v4_full_balanced_if_seed0}
+GDAS=${GDAS:-results_mcqa_3objects_v4_full_balanced_gdas_222222_seed0}
 CONFIG=${CONFIG:-if_config_3objects.json}
 
 run() {

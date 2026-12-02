@@ -39,7 +39,7 @@ def run(args):
         raise ValueError('Use a separate output folder')
     meta=json.loads((dataset/'metadata.json').read_text())
     settings=json.loads((root/'settings.json').read_text())
-    if meta['schema']!=data.SCHEMA or settings['schema']!='relative_sdas_v4' or settings['dataset_sha256']!=data.sha(dataset/'metadata.json'):
+    if meta['schema']!=data.SCHEMA or settings['schema']!='mcqa_sdas_v4' or settings['dataset_sha256']!=data.sha(dataset/'metadata.json'):
         raise ValueError('Dataset/SDAS mismatch')
     if any(meta[k]!=settings[k] for k in ('model','dtype')):
         raise ValueError('Model mismatch')
@@ -58,16 +58,8 @@ def run(args):
     model=AutoModelForCausalLM.from_pretrained(args.model,torch_dtype=getattr(torch,args.dtype)).to(args.device).eval()
     model.requires_grad_(False)
     revision=getattr(model.config,'_commit_hash',None)
-    # BEGIN rename-only fingerprint compatibility
-    import hashlib
-    stages = ('dataset','sdas','gdas','if','plan','cache','grid')
-
-    def source_hash(path):
-        raw = Path(path).read_bytes()
-        if Path(path).resolve() == Path(__file__).resolve():
-            # Reconstruct the pre-rename fingerprint block exactly.
-            begin = b'\n    # BEGIN rename-only fingerprint compatibility\n'
-            end = b'\n    # END rename-only fingerprint compatibility\n'
+    code={m.__name__:data.sha(Path(m.__file__)) for m in (data,sdas,iff,gdas,plan,caching)}
+    code['grid']=data.sha(Path(__file__))\n'
             before, found, rest = raw.partition(begin)
             _, found_end, tail = rest.partition(end)
             if not found or not found_end:

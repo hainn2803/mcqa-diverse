@@ -9,9 +9,9 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from mcqa_relative_dataset import (BANKS, VARS, COLORS, LETTERS, bank_vars, candidate,
+from mcqa_dataset import (BANKS, VARS, COLORS, LETTERS, bank_vars, candidate,
                                    split_groups, validate, scene, token_positions, answer_ids)
-from mcqa_relative_sdas import (Subspace, prepare, cache_source, forward_patch, evaluate,
+from mcqa_sdas import (Subspace, prepare, cache_source, forward_patch, evaluate,
                                 train_one, summary_row, save_json, write_summary)
 
 

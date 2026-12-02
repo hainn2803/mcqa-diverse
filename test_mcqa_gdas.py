@@ -6,11 +6,11 @@ from types import SimpleNamespace
 import torch
 from torch import nn
 from torch.nn import functional as F
-from test_mcqa_relative import ToyModel,ToyTokenizer
-from mcqa_relative_dataset import VARS,OBJECT_VARS,LETTERS,COLORS,scene,token_positions,answer_ids,candidate
-from mcqa_relative_sdas import prepare,cache_source,Subspace
-from mcqa_relative_if import DESC,classes,projected,label_tensor,forward as frozen_forward
-from mcqa_relative_gdas import forward,batch_loss,active_weights,loss_y,train_one
+from test_mcqa_4objects import ToyModel,ToyTokenizer
+from mcqa_dataset import VARS,OBJECT_VARS,LETTERS,COLORS,scene,token_positions,answer_ids,candidate
+from mcqa_sdas import prepare,cache_source,Subspace
+from mcqa_if import DESC,classes,projected,label_tensor,forward as frozen_forward
+from mcqa_gdas import forward,batch_loss,active_weights,loss_y,train_one
 
 def main():
     torch.set_num_threads(1); torch.manual_seed(0); rng=random.Random(0)

@@ -3,11 +3,11 @@ set -eu
 
 export CUDA_VISIBLE_DEVICES=0
 
-DATASET=data_relative_4objects_v3_seed0
-OUTPUT=results_relative_4objects_v3_sdas_seed0
+DATASET=data_mcqa_4objects_v3_seed0
+OUTPUT=results_mcqa_4objects_v3_sdas_seed0
 
 run_sdas() {
-    python mcqa_relative_sdas.py \
+    python mcqa_sdas.py \
         --dataset "$DATASET" \
         --output "$OUTPUT" \
         --q-training position_focused \

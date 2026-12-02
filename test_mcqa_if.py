@@ -5,9 +5,9 @@ from pathlib import Path
 from types import SimpleNamespace
 import torch
 from torch import nn
-from test_mcqa_relative import ToyModel,ToyTokenizer
-from mcqa_relative_dataset import VARS,OBJECT_VARS,COLORS,scene,token_positions,answer_ids,candidate,values,validate
-from mcqa_relative_if import (DESC,classes,fit_readout,evaluate_bank,encode,choose_recipient,ordered,forward)
+from test_mcqa_4objects import ToyModel,ToyTokenizer
+from mcqa_dataset import VARS,OBJECT_VARS,COLORS,scene,token_positions,answer_ids,candidate,values,validate
+from mcqa_if import (DESC,classes,fit_readout,evaluate_bank,encode,choose_recipient,ordered,forward)
 
 
 def main():

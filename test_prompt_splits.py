@@ -1,7 +1,7 @@
 """Test actual bank sizes and pair constraints before Llama clean filtering."""
 import itertools
 import random
-from mcqa_relative_dataset import BANKS, bank_vars, split_groups, candidate, validate, pair_in_split, render, OBJECT_VARS
+from mcqa_dataset import BANKS, bank_vars, split_groups, candidate, validate, pair_in_split, render, OBJECT_VARS
 
 
 def main():

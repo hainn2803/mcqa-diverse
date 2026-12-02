@@ -22,7 +22,7 @@ VARS = (*OBJECT_VARS, 'Q', 'AP', 'AT')
 BANKS = (('train', 'controlled'), ('cal', 'controlled'), ('test', 'controlled'),
          ('test', 'sensitive'), ('test', 'invariance'),
          ('cal', 'diagnostic'), ('test', 'diagnostic'))
-SCHEMA = 'mcqa_relative_v4_3objects_full'
+SCHEMA = 'mcqa_v4_3objects_full'
 
 
 def bank_vars(mode):
@@ -525,7 +525,7 @@ def generate(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--output', default='data_relative_3objects_v4_full_balanced_seed0')
+    p.add_argument('--output', default='data_mcqa_3objects_v4_full_balanced_seed0')
     p.add_argument('--model', default='meta-llama/Llama-3.1-8B')
     p.add_argument('--dtype', choices=['bfloat16', 'float16', 'float32'], default='bfloat16')
     p.add_argument('--device', default='cuda:0')

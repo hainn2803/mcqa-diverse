@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Fixed-configuration GDAS for relative MCQA v4; requires v4 dataset/SDAS/IF modules."""
+"""Fixed-configuration GDAS for four-object MCQA v4; requires v4 dataset/SDAS/IF modules."""
 import argparse
 import json
 import random
 from pathlib import Path
 import torch
 from torch.nn import functional as F
-from mcqa_relative_dataset import VARS, OBJECT_VARS, LETTERS, SCHEMA, read_bank, final_logits, sha
-from mcqa_relative_sdas import Subspace, batches, stable_seed, hidden, project, prepare, cache_source, save_json, write_csv
-from mcqa_relative_if import (DESC, MODES, keys, ordered, load_handle, factual_pool, fit_readout,
+from mcqa_dataset import VARS, OBJECT_VARS, LETTERS, SCHEMA, read_bank, final_logits, sha
+from mcqa_sdas import Subspace, batches, stable_seed, hidden, project, prepare, cache_source, save_json, write_csv
+from mcqa_if import (DESC, MODES, keys, ordered, load_handle, factual_pool, fit_readout,
                               projected, label_tensor, evaluate_bank, y_ok)
 
 DEFAULT_CONFIG = dict.fromkeys(OBJECT_VARS, 2)
@@ -164,7 +164,7 @@ def run(args):
         raise ValueError('Use a separate GDAS output directory')
     meta = json.loads((dataset/'metadata.json').read_text())
     settings = json.loads((root/'settings.json').read_text())
-    if meta['schema'] != SCHEMA or settings['schema'] != 'relative_sdas_v4' or settings['dataset_sha256'] != sha(dataset/'metadata.json'):
+    if meta['schema'] != SCHEMA or settings['schema'] != 'mcqa_sdas_v4' or settings['dataset_sha256'] != sha(dataset/'metadata.json'):
         raise ValueError('SDAS / dataset mismatch')
     if any(meta[k] != settings[k] for k in ('model','dtype')):
         raise ValueError('Expected matching v4 SDAS settings')

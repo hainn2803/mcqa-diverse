@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fixed-configuration GDAS for relative MCQA v4; requires v4 dataset/SDAS/IF modules."""
+"""Fixed-configuration GDAS for three-object MCQA v4; requires v4 dataset/SDAS/IF modules."""
 import argparse
 import json
 import random
@@ -209,7 +209,7 @@ def run(args):
         raise ValueError('Use a separate GDAS output directory')
     meta = json.loads((dataset/'metadata.json').read_text())
     settings = json.loads((root/'settings.json').read_text())
-    if meta['schema'] != SCHEMA or settings['schema'] != 'relative_sdas_v4' or settings['dataset_sha256'] != sha(dataset/'metadata.json'):
+    if meta['schema'] != SCHEMA or settings['schema'] != 'mcqa_sdas_v4' or settings['dataset_sha256'] != sha(dataset/'metadata.json'):
         raise ValueError('SDAS / dataset mismatch')
     if any(meta[k] != settings[k] for k in ('model','dtype')):
         raise ValueError('Expected matching v4 SDAS settings')

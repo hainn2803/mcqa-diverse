@@ -33,4 +33,4 @@ Keep one writer per output root. Interruptions inside an epoch repeat that epoch
 
 The old fixed-configuration script remains available for reproducing the original run. Four-object code and datasets are unchanged.
 
-The seven three-object modules were renamed to remove `relative`. Dataset schemas, output directories and cache fingerprints are compatible with the preceding implementation; no retraining is required solely for this rename.
+Dataset schemas and output folders now use MCQA names. Old runs remain untouched; use the new default paths for a fresh run. Cache and resume continue to work within the new naming scheme.

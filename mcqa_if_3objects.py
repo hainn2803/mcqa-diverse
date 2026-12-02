@@ -316,7 +316,7 @@ def run(args):
     from transformers import AutoTokenizer,AutoModelForCausalLM
     root=Path(args.sdas_root); dataset=Path(args.dataset); dest=Path(args.output)
     meta=json.loads((dataset/'metadata.json').read_text()); settings=json.loads((root/'settings.json').read_text())
-    if meta['schema']!=SCHEMA or settings['schema']!='relative_sdas_v4' or settings['dataset_sha256']!=sha(dataset/'metadata.json'):
+    if meta['schema']!=SCHEMA or settings['schema']!='mcqa_sdas_v4' or settings['dataset_sha256']!=sha(dataset/'metadata.json'):
         raise ValueError('Dataset / SDAS signature mismatch')
     if settings['model']!=meta['model'] or settings['dtype']!=meta['dtype']: raise ValueError('Model mismatch')
     configs=select_configs(root,args); print('[CONFIGS]',configs,flush=True)
@@ -366,7 +366,7 @@ def run(args):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dataset',required=True); p.add_argument('--sdas-root',required=True)
-    p.add_argument('--output',default='results_relative_if_seed0'); p.add_argument('--device',default='cuda:0')
+    p.add_argument('--output',default='results_mcqa_3objects_if_seed0'); p.add_argument('--device',default='cuda:0')
     p.add_argument('--config',help='JSON dict or list of dicts with six variables and layer IDs')
     p.add_argument('--all-promising',action='store_true'); p.add_argument('--max-configs',type=int,default=100)
     p.add_argument('--modes',nargs='+',choices=MODES,default=list(MODES))

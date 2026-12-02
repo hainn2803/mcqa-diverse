@@ -8,8 +8,8 @@ from pathlib import Path
 
 import torch
 
-from mcqa_relative_dataset import SCHEMA, VARS, OBJECT_VARS, LETTERS, read_bank, final_logits, bank_vars
-from mcqa_relative_sdas import prepare, batches, positions, hidden, cache_source, write_csv, save_json
+from mcqa_dataset import SCHEMA, VARS, OBJECT_VARS, LETTERS, read_bank, final_logits, bank_vars
+from mcqa_sdas import prepare, batches, positions, hidden, cache_source, write_csv, save_json
 
 
 @torch.no_grad()
@@ -119,7 +119,7 @@ def summarize(output, margin, mode='controlled'):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dataset',required=True)
-    p.add_argument('--output',default='results_relative_4objects_v4_full_vector_seed0')
+    p.add_argument('--output',default='results_mcqa_4objects_v4_full_vector_seed0')
     p.add_argument('--mode',choices=['controlled','diagnostic'],default='controlled')
     p.add_argument('--object-position', choices=['object','color'], default='object', help='Color token is an alternate binding diagnostic, not the original object intervention')
     p.add_argument('--device',default='cuda:0')

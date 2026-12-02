@@ -9,11 +9,11 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import torch
-from mcqa_relative_dataset import (
+from mcqa_dataset import (
     SCHEMA, COLORS, LETTERS, candidate, validate, pair_in_split, q_transition,
     q_transition_quota, render, read_bank, token_positions, answer_ids, final_logits, sha,
 )
-from mcqa_relative_sdas import prepare, cache_source, evaluate, write_csv, save_json
+from mcqa_sdas import prepare, cache_source, evaluate, write_csv, save_json
 
 
 def make_strict_test(meta, n, seed, batch_size, max_candidates, clean_filter, seen):

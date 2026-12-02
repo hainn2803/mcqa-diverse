@@ -14,7 +14,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from mcqa_relative_dataset import (
+from mcqa_dataset import (
     SCHEMA, VARS, OBJECT_VARS, LETTERS, read_bank, token_positions, answer_ids,
     final_logits,
 )
@@ -71,7 +71,7 @@ def cache_source(model, blocks, bank, layers, args, pad):
             for l in layers:
                 hooks.append(blocks[l].register_forward_hook(make_hook(l)))
             # Avoid computing the full-vocabulary logits for every sequence position.
-            from mcqa_relative_dataset import collate
+            from mcqa_dataset import collate
             x, mask, _ = collate(examples, pad, args.device)
             model.model(input_ids=x, attention_mask=mask, use_cache=False, return_dict=True)
         finally:
@@ -329,7 +329,7 @@ def run(args):
     assert 0 < args.dim <= model.config.hidden_size
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
-    common = dict(schema='relative_sdas_v4', dataset_sha256=hashlib.sha256((dataset/'metadata.json').read_bytes()).hexdigest(),
+    common = dict(schema='mcqa_sdas_v4', dataset_sha256=hashlib.sha256((dataset/'metadata.json').read_bytes()).hexdigest(),
                   model=args.model, dtype=args.dtype, dim=args.dim, epochs=args.epochs, lr=args.lr,
                   loss=args.loss, seed=args.seed, train_batch_size=args.train_batch_size, eval_batch_size=args.eval_batch_size)
     config_path = output/'settings.json'
@@ -391,7 +391,7 @@ def run(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dataset', required=True)
-    p.add_argument('--output', default='results_relative_4objects_v4_sdas_seed0')
+    p.add_argument('--output', default='results_mcqa_4objects_v4_sdas_seed0')
     p.add_argument('--model', default='meta-llama/Llama-3.1-8B')
     p.add_argument('--dtype', choices=['bfloat16','float16','float32'], default='bfloat16')
     p.add_argument('--device', default='cuda:0')
