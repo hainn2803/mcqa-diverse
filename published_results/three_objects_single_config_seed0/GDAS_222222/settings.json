@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "dataset_sha256": "04c4866f39ffd49260b481f779990248b5c116e86e8a3c45d8f4649d6b045d1c",
+  "seed": 0,
+  "readout_epochs": 50,
+  "readout_train_size": 1300,
+  "readout_cal_size": 520,
+  "batch_size": 16,
+  "device": "cuda:0",
+  "recipient_pool_size": 1000,
+  "no_recipient": false,
+  "config": {
+    "O1_swap": 2,
+    "O2_swap": 2,
+    "O3_swap": 2,
+    "Q": 8,
+    "AP": 11,
+    "AT": 26
+  },
+  "sdas_handles": {
+    "O1_swap": "1e5c93a11297a4a4d87022beb1e21ea1d4502c923400bda2987d849685450437",
+    "O2_swap": "70d4fe23adfea6da56f6d167381660e841a24428ab86c696562fd52f27d729b0",
+    "O3_swap": "12c8778dd661c9b2e4d121b9cfbea9367a8c28d9a5e0f9e9b988b239adba22e0",
+    "Q": "1c16e11cbb2a219e21e2cdca3b449443c779a1791165676e762cdda51c09a5a0",
+    "AP": "3123dbe84f2e62bc52d4e9a241931d31b96ec4b7894a97f05b4be90122dff497",
+    "AT": "24d29fac458378894fd581be4ee40b3f104e27badd0ff20f03f484beebad66ac"
+  },
+  "weights": "222222",
+  "scope": "all",
+  "init": "random",
+  "cal_selection": "min",
+  "epochs": 20,
+  "lr": 0.01,
+  "train_batch_size": 8,
+  "eval_batch_size": 16,
+  "loss": "full_vocab",
+  "handles": {
+    "O1_swap": "3f2e8634e51c561b3c8740838a2d61eadeb64b32e8468e56133cd1411e5f1573",
+    "O2_swap": "5face864b68b2e9733b434d9e70a345187ee678e8474e2dcb075765133c7f113",
+    "O3_swap": "e343a624662c65ac0c1e23ba90677b4d37acb29870680cf3b92eec802dcc5492",
+    "Q": "a982c2756be780d96f6c60a66b8dfb87d9feb0d9268e81b2f1f635e2422bb4c2",
+    "AP": "9021e182d6ab372e21919351f48a947460e85e154fcf8c50bfe03e57349dc9b3",
+    "AT": "24d29fac458378894fd581be4ee40b3f104e27badd0ff20f03f484beebad66ac"
+  }
+}

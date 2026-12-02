@@ -139,6 +139,8 @@ Results:
 - SDAS IF: `results_mcqa_3objects_v4_full_balanced_if_seed0/`
 - GDAS: `results_mcqa_3objects_v4_full_balanced_gdas_222222_seed0/`
 
+The results of this fixed configuration are available [here](published_results/three_objects_single_config_seed0/README.md) (SDAS and Full GDAS).
+
 ### 4. Results and resume
 
 ```text
