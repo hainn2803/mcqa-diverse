@@ -1,0 +1,13 @@
+{
+  "schema": "relative_sdas_v4",
+  "dataset_sha256": "04c4866f39ffd49260b481f779990248b5c116e86e8a3c45d8f4649d6b045d1c",
+  "model": "meta-llama/Llama-3.1-8B",
+  "dtype": "bfloat16",
+  "dim": 128,
+  "epochs": 20,
+  "lr": 0.01,
+  "loss": "full_vocab",
+  "seed": 0,
+  "train_batch_size": 8,
+  "eval_batch_size": 16
+}
