@@ -114,7 +114,34 @@ The three groups correspond to AP, Q and O. Within each group, weights are (repl
 
 Defaults: dim 128, SDAS 20 epochs, LR 0.01. The grid's `--epochs` sets GDAS epochs; SDAS uses its own saved settings (20 epochs for a fresh grid). Use `--methods original` to run only GDAS Original, or `--methods SDAS` for the baseline. 
 
-### 3. Results and resume
+### 3. Run the original single configuration
+
+For the first experiment, we used one fixed layer configuration:
+
+```text
+O1 = O2 = O3 = 2
+Q  = 8
+AP = 11
+AT = 26
+```
+
+To reproduce that setup:
+
+```bash
+bash run_3objects_sdas_gdas.sh
+```
+
+This script generates the dataset if needed, runs the SDAS candidate layer sweep, then evaluates SDAS and trains/evaluates Full GDAS (`222222`) on this one configuration. The config is saved in `if_config_3objects.json`.
+
+Results:
+
+- SDAS handles: `results_mcqa_3objects_v4_full_balanced_sdas_seed0/`
+- SDAS IF: `results_mcqa_3objects_v4_full_balanced_if_seed0/`
+- GDAS: `results_mcqa_3objects_v4_full_balanced_gdas_222222_seed0/`
+
+This standalone runner uses the full test banks (400 pairs per bank with the original dataset), not the 200-pair subset used by the grid.
+
+### 4. Results and resume
 
 ```text
 results_mcqa_3objects_v4_full_balanced_sdas_seed0/
