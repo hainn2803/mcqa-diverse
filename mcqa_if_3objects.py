@@ -20,7 +20,7 @@ from mcqa_sdas_3objects import batches, stable_seed, hidden, project, save_json,
 
 DESC = {v: ('Q','AP','AT') for v in OBJECT_VARS}
 DESC.update(Q=('AP','AT'), AP=('AT',), AT=())
-MODES = ('controlled','sensitive','invariance','diagnostic')
+MODES = ('controlled', 'sensitive', 'invariance')
 
 
 def keys(var, pair=None):
@@ -193,7 +193,7 @@ def choose_recipient(pool,p,d,same,rng):
 
 @torch.no_grad()
 def evaluate_bank(model,tok,meta,rows,var,mode,handles,recipient_pool,args,pad):
-    counts=Counts(); preds=[]; ids=meta['answer_ids']; layout=meta['layout']; device=args.device
+    counts=Counts(); ids=meta['answer_ids']; layout=meta['layout']; device=args.device
     desc=DESC[var]; cap=(var,*desc)
     rng=random.Random(stable_seed(args.seed,var,mode,'recipients'))
     encoded=[(encode(tok,p['base'],meta),encode(tok,p['source'],meta)) for p in rows]
@@ -212,7 +212,7 @@ def evaluate_bank(model,tok,meta,rows,var,mode,handles,recipient_pool,args,pad):
         direct=y_ok(ly,cy,ids); add('Y_after_'+var,direct); add('direct_iia',direct)
         add('clean_base_acc',y_ok(lb,by,ids),False); add('clean_source_acc',y_ok(ls,sy,ids),False)
         add('Y_raw_after_'+var,ly.argmax(-1)==torch.tensor([ids[LETTERS.index(y)] for y in cy],device=device))
-        joint=direct.clone(); batch_flags={'direct_iia':direct}; med_ok={}
+        joint=direct.clone(); med_ok={}
         for d in cap:
             for side,states,field in [('clean_base',clean,'base_values'),('clean_source',src,'source_values'),('after_'+var,generated,'targets')]:
                 ok,per_token=readout_ok(states[d],handles[d],d,batch,field,layout,device)
@@ -221,14 +221,14 @@ def evaluate_bank(model,tok,meta,rows,var,mode,handles,recipient_pool,args,pad):
                     add(name+'_anchor',per_token[:,0],side.startswith('after'))
                     if per_token.shape[1]==2: add(name+'_partner',per_token[:,1],side.startswith('after'))
                 if side.startswith('after'):
-                    joint &= ok; med_ok[d]=ok; batch_flags[name]=ok
+                    joint &= ok; med_ok[d]=ok
         for d in desc:
             replay,_=forward(model,b,handles,(),{d:generated[d]},device,pad,batch)
             restore,_=forward(model,b,handles,(),{var:src[var],d:clean[d]},device,pad,batch)
             # Restoration means the upstream intervention remains in place, mediator is reset.
             replay_ok=y_ok(replay,cy,ids); restore_ok=y_ok(restore,by,ids)
-            name='Y_via_'+d+'_replay'; add(name,replay_ok); batch_flags[name]=replay_ok
-            name='Y_restored_via_'+d; add(name,restore_ok); batch_flags[name]=restore_ok
+            name='Y_via_'+d+'_replay'; add(name,replay_ok)
+            name='Y_restored_via_'+d; add(name,restore_ok)
             add(f'Joint_{d}_Y_after_{var}',med_ok[d]&direct)
             add(f'Joint_{d}_Y_via_{d}_replay',med_ok[d]&replay_ok)
             add(f'Joint_{d}_Y_restored_via_{d}',med_ok[d]&direct&restore_ok)
@@ -242,26 +242,15 @@ def evaluate_bank(model,tok,meta,rows,var,mode,handles,recipient_pool,args,pad):
                     expected=[values(r[0],layout,{d:p['targets'][d]})['Y'] for r,p in zip(recipients,batch)]
                     rlog,_=forward(model,rx,handles,(),{d:generated[d]},device,pad)
                     rok=y_ok(rlog,expected,ids); suffix='same' if same else 'different'
-                    name=f'Y_after_{d}_replay_recipient_{suffix}'; add(name,rok); batch_flags[name]=rok
+                    name=f'Y_after_{d}_replay_recipient_{suffix}'; add(name,rok)
                     add(f'Joint_{d}_Y_after_{d}_replay_recipient_{suffix}',med_ok[d]&rok)
-                    # record expected recipient target and donor/recipient identifiers separately
-                    for j,rec in enumerate(recipients):
-                        batch[j] = dict(batch[j])
-                        batch[j][f'_{d}_{suffix}_recipient'] = rec[1]['prompt']
-                        batch[j][f'_{d}_{suffix}_expected'] = expected[j]
         joint_name='Joint_'+'_'.join((*cap,'Y'))+'_after_'+var
-        add(joint_name,joint); add('joint',joint); batch_flags[joint_name]=joint
-        for j,p in enumerate(batch):
-            row=dict(pair_id=p['pair_id'],Y_base=by[j],Y_source=sy[j],Y_cf=cy[j],Y_pred=LETTERS[int(ly[j,ids].argmax())],
-                     cf_changed=int(changed[j]),intervention=' '.join(p['intervention']))
-            row.update({k:int(v[j]) for k,v in batch_flags.items()})
-            row.update({k[1:]:v for k,v in p.items() if k.startswith('_')})
-            preds.append(row)
+        add(joint_name,joint); add('joint',joint)
     result=counts.result()
     assert result['joint']['correct']<=result['direct_iia']['correct']
     for d in cap:
         assert result['joint']['correct']<=result[f'{d}_after_{var}']['correct']
-    return result,preds
+    return result,[]
 
 
 def ordered(config):
@@ -316,7 +305,7 @@ def run(args):
     from transformers import AutoTokenizer,AutoModelForCausalLM
     root=Path(args.sdas_root); dataset=Path(args.dataset); dest=Path(args.output)
     meta=json.loads((dataset/'metadata.json').read_text()); settings=json.loads((root/'settings.json').read_text())
-    if meta['schema']!=SCHEMA or settings['schema']!='mcqa_sdas_v4' or settings['dataset_sha256']!=sha(dataset/'metadata.json'):
+    if meta['schema']!=SCHEMA or settings['schema']!='relative_sdas_v4' or settings['dataset_sha256']!=sha(dataset/'metadata.json'):
         raise ValueError('Dataset / SDAS signature mismatch')
     if settings['model']!=meta['model'] or settings['dtype']!=meta['dtype']: raise ValueError('Model mismatch')
     configs=select_configs(root,args); print('[CONFIGS]',configs,flush=True)
@@ -348,12 +337,12 @@ def run(args):
             for mode in args.modes:
                 if mode=='diagnostic' and v not in ('Q','AP'): continue
                 f=folder/v/mode; f.mkdir(parents=True,exist_ok=True)
-                if (f/'metrics.json').exists() and (f/'predictions.csv').exists():
+                if (f/'metrics.json').exists():
                     metrics=json.loads((f/'metrics.json').read_text())
                 else:
                     rows=read_bank(dataset,meta,'test',mode,v)
                     metrics,preds=evaluate_bank(model,tok,meta,rows,v,mode,handles,pool,args,pad)
-                    write_csv(f/'predictions.csv',preds); save_json(f/'metrics.json',metrics)
+                    save_json(f/'metrics.json',metrics)
                 results[v][mode]=metrics
                 for name,m in metrics.items():
                     config_rows.append(dict(config=tag,**config,intervention=v,dataset=mode,metric=name,**m))

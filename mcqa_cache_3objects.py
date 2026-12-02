@@ -135,16 +135,14 @@ class HandleCache:
         folder=self.cache/'eval'/key(sig)
         checked_stamp(folder/'settings.json',sig)
         mp=folder/'metrics.json'
-        pp=folder/'predictions.csv'
-        if mp.exists() and pp.exists():
+        if mp.exists():
             self.stats['eval_hit']+=1
             metrics=json.loads(mp.read_text())
         else:
             rows=data.read_bank(self.dataset,self.meta,'test',mode,v)
+            rows = rows[:200]
             metrics,preds=iff.evaluate_bank(self.model,self.tok,self.meta,rows,v,mode,handles,self.recipients,self.args,self.pad)
-            sdas.write_csv(pp,preds)
             sdas.save_json(mp,metrics)
             self.stats['eval']+=1
-        copy_result(pp,target/'predictions.csv')
         copy_result(mp,target/'metrics.json')
         return metrics

@@ -22,7 +22,7 @@ VARS = (*OBJECT_VARS, 'Q', 'AP', 'AT')
 BANKS = (('train', 'controlled'), ('cal', 'controlled'), ('test', 'controlled'),
          ('test', 'sensitive'), ('test', 'invariance'),
          ('cal', 'diagnostic'), ('test', 'diagnostic'))
-SCHEMA = 'mcqa_v4_3objects_full'
+SCHEMA = 'mcqa_relative_v4_3objects_full'
 
 
 def bank_vars(mode):

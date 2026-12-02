@@ -39,7 +39,7 @@ def run(args):
         raise ValueError('Use a separate output folder')
     meta=json.loads((dataset/'metadata.json').read_text())
     settings=json.loads((root/'settings.json').read_text())
-    if meta['schema']!=data.SCHEMA or settings['schema']!='mcqa_sdas_v4' or settings['dataset_sha256']!=data.sha(dataset/'metadata.json'):
+    if meta['schema']!=data.SCHEMA or settings['schema']!='relative_sdas_v4' or settings['dataset_sha256']!=data.sha(dataset/'metadata.json'):
         raise ValueError('Dataset/SDAS mismatch')
     if any(meta[k]!=settings[k] for k in ('model','dtype')):
         raise ValueError('Model mismatch')
@@ -53,31 +53,13 @@ def run(args):
     from transformers import AutoTokenizer,AutoModelForCausalLM
     tok=AutoTokenizer.from_pretrained(args.model,use_fast=True)
     if tok.pad_token_id is None:
-        tok.pad_token_id=tok.eos_token
+        tok.pad_token_id=tok.eos_token_id
     pad=tok.pad_token_id
     model=AutoModelForCausalLM.from_pretrained(args.model,torch_dtype=getattr(torch,args.dtype)).to(args.device).eval()
     model.requires_grad_(False)
     revision=getattr(model.config,'_commit_hash',None)
     code={m.__name__:data.sha(Path(m.__file__)) for m in (data,sdas,iff,gdas,plan,caching)}
-    code['grid']=data.sha(Path(__file__))\n'
-            before, found, rest = raw.partition(begin)
-            _, found_end, tail = rest.partition(end)
-            if not found or not found_end:
-                raise ValueError('Source fingerprint compatibility block missing')
-            old = (b"    code={m.__name__:data.sha(Path(m.__file__)) for m in (data,sdas,iff,gdas,plan,caching)}\n"
-                   b"    code['grid']=data.sha(Path(__file__))\n")
-            raw = before + b'\n' + old + tail
-        # Normalize only the seven renamed module identifiers. Other edits
-        # still change the fingerprint and invalidate incompatible caches.
-        for stage in stages:
-            name = f'mcqa_{stage}_3objects'.encode()
-            raw = raw.replace(name, name.replace(b'mcqa_', b'mcqa_relative_', 1))
-        return hashlib.sha256(raw).hexdigest()
-
-    code={m.__name__.replace('mcqa_', 'mcqa_relative_', 1):source_hash(m.__file__)
-          for m in (data,sdas,iff,gdas,plan,caching)}
-    code['grid']=source_hash(__file__)
-    # END rename-only fingerprint compatibility
+    code["grid"] = data.sha(Path(__file__))
     common=dict(version=1,dataset_sha256=settings['dataset_sha256'],model=args.model,revision=revision,dtype=args.dtype,seed=args.seed,dim=args.dim,code=code)
     rsig0=dict(version=1,dataset_sha256=settings['dataset_sha256'],seed=args.seed,readout_epochs=args.readout_epochs,
                readout_train_size=args.readout_train_size,readout_cal_size=args.readout_cal_size,batch_size=args.batch_size,

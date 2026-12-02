@@ -28,3 +28,19 @@ hf_cache/
 .venv/
 .env
 .ipynb_checkpoints/
+
+# Datasets and experiment results
+/data_*/
+/results_*/
+/old_datasets/
+/old_results/
+
+# Python cache and environments
+__pycache__/
+*.pyc
+.venv/
+
+# Model checkpoints
+*.pt
+*.pth
+*.safetensors

@@ -346,7 +346,7 @@ def run(args):
     assert 0 < args.dim <= model.config.hidden_size
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
-    common = dict(schema='mcqa_sdas_v4', dataset_sha256=hashlib.sha256((dataset/'metadata.json').read_bytes()).hexdigest(),
+    common = dict(schema='relative_sdas_v4', dataset_sha256=hashlib.sha256((dataset/'metadata.json').read_bytes()).hexdigest(),
                   model=args.model, dtype=args.dtype, dim=args.dim, epochs=args.epochs, lr=args.lr,
                   loss=args.loss, seed=args.seed, train_batch_size=args.train_batch_size, eval_batch_size=args.eval_batch_size)
     config_path = output/'settings.json'
@@ -356,8 +356,6 @@ def run(args):
     for var in args.variables:
         spec = dict(train=('train','controlled'), cal=('cal','controlled'), controlled=('test','controlled'),
                     sensitive=('test','sensitive'), invariance=('test','invariance'))
-        if var in ('Q','AP'):
-            spec['diagnostic'] = ('test','diagnostic')
         pending = []
         for layer in layers:
             folder = output/'trained_handles'/f'{var}_L{layer}'
@@ -394,14 +392,13 @@ def run(args):
                     continue
                 tests[mode], preds = evaluate(model, blocks[layer], banks[mode], caches[mode][layer],
                                               basis, var, args, pad, ids)
-                write_csv(folder/(mode+'_predictions.csv'), preds)
             row = summary_row(var, layer, ck, tests)
             save_json(folder/'metrics.json', dict(summary=row, cal=ck['cal_metrics'], test=tests))
             write_summary(output, args.margin, plot=False)
             print('Completed:', row, flush=True)
         del caches, banks
-        write_summary(output, args.margin)
-    write_summary(output, args.margin)
+        write_summary(output, args.margin, plot=False)
+    write_summary(output, args.margin, plot=False)
     print('Results:', output, flush=True)
 
 

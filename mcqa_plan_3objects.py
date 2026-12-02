@@ -27,7 +27,7 @@ def overrides_for(args):
 
 
 def tag_for(c):
-    return '_'.join(f'{v}L{c[v]}' for v in VARS)
+    return '_'.join(f'{v.removesuffix('_swap')}L{c[v]}' for v in VARS)
 
 
 def configs_for(root, config_file=None, overrides=None):
