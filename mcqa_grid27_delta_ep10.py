@@ -127,11 +127,17 @@ def main():
     p.add_argument('--sdas-root', default='results_mcqa_3objects_delta_sdas_ep10_train800_cal200_test200_seed0')
     p.add_argument('--output', default='results_mcqa_3objects_delta_grid27_ep10_train800_cal200_test200_seed0')
     p.add_argument('--device', default='cuda:0')
+    p.add_argument('--method', choices=['SDAS','original','readout','full'], required=True)
     args = p.parse_args()
     source, dataset, sdas_root, output = map(Path, (args.source_dataset, args.dataset, args.sdas_root, args.output))
     if len({x.resolve() for x in (source, dataset, sdas_root, output)}) != 4:
         raise ValueError('Source, subset, SDAS and grid directories must be distinct')
-    meta = make_subset(source, dataset)
+    if args.method == 'SDAS':
+        meta = make_subset(source, dataset)
+    else:
+        if not (dataset/'metadata.json').is_file():
+            raise ValueError('Run the SDAS job first')
+        meta = make_subset(source, dataset)
     seed = int(meta['seed'])
     here = Path(__file__).resolve().parent
 
@@ -153,6 +159,8 @@ def main():
             for l in layers)]
         if not pending:
             continue
+        if args.method != 'SDAS':
+            raise ValueError(f'Missing SDAS baseline handles: {pending}, {layers}')
         run('mcqa_sdas_3objects.py', [
             '--dataset', dataset, '--output', sdas_root,
             '--model', meta['model'], '--dtype', meta['dtype'],
@@ -169,7 +177,7 @@ def main():
         '--seed', seed, '--device', args.device,
         '--o-layers', *O_LAYERS, '--q-layers', *Q_LAYERS,
         '--ap-layers', *AP_LAYERS, '--at-layers', *AT_LAYERS,
-        '--methods', 'SDAS', 'original', '--epochs', EPOCHS,
+        '--methods', args.method, '--epochs', EPOCHS,
         '--init', 'random', '--cal-selection', 'min', '--lr', .01,
         '--train-batch-size', 8, '--eval-batch-size', 16,
         '--batch-size', 16, '--readout-epochs', 50,
