@@ -21,6 +21,28 @@ from mcqa_sdas_3objects import batches, stable_seed, hidden, project, save_json,
 DESC = {v: ('Q','AP','AT') for v in OBJECT_VARS}
 DESC.update(Q=('AP','AT'), AP=('AT',), AT=())
 MODES = ('controlled', 'sensitive', 'invariance')
+JOINT_EVAL_VERSION = 2
+
+
+def joint_metric_name(chain, mediator, kind):
+    suffix = f'via_{mediator}_replay' if kind == 'replay' else f'restored_via_{mediator}'
+    return 'Joint_' + '_'.join((*chain, 'Y')) + '_' + suffix
+
+
+def component_metric_name(v, mediator, kind):
+    return f'{v}_via_{mediator}_replay' if kind == 'replay' else f'{v}_restored_via_{mediator}'
+
+
+def joint_metrics_complete(metrics, var):
+    desc = DESC[var]
+    for i, d in enumerate(desc):
+        chain = desc[i:]
+        for kind in ('replay', 'restored'):
+            if joint_metric_name(chain, d, kind) not in metrics:
+                return False
+            if any(component_metric_name(v, d, kind) not in metrics for v in chain):
+                return False
+    return True
 
 
 def keys(var, pair=None):
@@ -222,16 +244,37 @@ def evaluate_bank(model,tok,meta,rows,var,mode,handles,recipient_pool,args,pad):
                     if per_token.shape[1]==2: add(name+'_partner',per_token[:,1],side.startswith('after'))
                 if side.startswith('after'):
                     joint &= ok; med_ok[d]=ok
-        for d in desc:
-            replay,_=forward(model,b,handles,(),{d:generated[d]},device,pad,batch)
-            restore,_=forward(model,b,handles,(),{var:src[var],d:clean[d]},device,pad,batch)
-            # Restoration means the upstream intervention remains in place, mediator is reset.
+        for i, d in enumerate(desc):
+            chain = desc[i:]
+            # Same two forward passes as before; capture the full downstream chain.
+            replay,replay_states=forward(model,b,handles,chain,{d:generated[d]},device,pad,batch)
+            restore,restore_states=forward(model,b,handles,chain,{var:src[var],d:clean[d]},device,pad,batch)
+            # In this SCM restoring d blocks the upstream path; the downstream target is base.
+            for p in batch:
+                overrides = {v: p['source_values'][v] for v in p['intervention']}
+                overrides[d] = p['base_values'][d]
+                restored = values(p['base'], layout, overrides)
+                if any(restored[v] != p['base_values'][v] for v in (*chain, 'Y')):
+                    raise ValueError(f'Non-base restoration target for {var} via {d}')
             replay_ok=y_ok(replay,cy,ids); restore_ok=y_ok(restore,by,ids)
-            name='Y_via_'+d+'_replay'; add(name,replay_ok)
-            name='Y_restored_via_'+d; add(name,restore_ok)
+            add(f'Y_via_{d}_replay',replay_ok)
+            add(f'Y_restored_via_{d}',restore_ok)
+            # Full downstream correctness is measured in the actual replay/restore pass.
+            for kind, states, y_correct, field in (
+                ('replay', replay_states, replay_ok, 'targets'),
+                ('restored', restore_states, restore_ok, 'base_values'),
+            ):
+                downstream_joint = y_correct.clone()
+                for v in chain:
+                    ok, _ = readout_ok(states[v], handles[v], v, batch, field, layout, device)
+                    add(component_metric_name(v, d, kind), ok)
+                    downstream_joint &= ok
+                add(joint_metric_name(chain, d, kind), downstream_joint)
+            # Keep legacy direct-pass diagnostics separate from same-pass joint metrics.
             add(f'Joint_{d}_Y_after_{var}',med_ok[d]&direct)
-            add(f'Joint_{d}_Y_via_{d}_replay',med_ok[d]&replay_ok)
-            add(f'Joint_{d}_Y_restored_via_{d}',med_ok[d]&direct&restore_ok)
+            legacy_suffix = '__legacy_direct' if len(chain) == 1 else ''
+            add(f'Joint_{d}_Y_via_{d}_replay'+legacy_suffix,med_ok[d]&replay_ok)
+            add(f'Joint_{d}_Y_restored_via_{d}'+legacy_suffix,med_ok[d]&direct&restore_ok)
             d_changed=torch.tensor([p['targets'][d]!=p['base_values'][d] for p in batch],device=device)
             counts.add('Y_restored_via_'+d+'__mediator_changed',restore_ok,d_changed)
             counts.add('Y_restored_via_'+d+'__direct_correct',restore_ok,direct)
@@ -250,6 +293,16 @@ def evaluate_bank(model,tok,meta,rows,var,mode,handles,recipient_pool,args,pad):
     assert result['joint']['correct']<=result['direct_iia']['correct']
     for d in cap:
         assert result['joint']['correct']<=result[f'{d}_after_{var}']['correct']
+    for i, d in enumerate(desc):
+        chain = desc[i:]
+        for kind in ('replay', 'restored'):
+            joint_score = result[joint_metric_name(chain, d, kind)]
+            y_name = f'Y_via_{d}_replay' if kind == 'replay' else f'Y_restored_via_{d}'
+            names = [y_name] + [component_metric_name(v, d, kind) for v in chain]
+            for name in names:
+                score = result[name]
+                assert joint_score['n'] == score['n'] == len(rows), name
+                assert joint_score['correct'] <= score['correct'], name
     return result,[]
 
 
@@ -337,9 +390,8 @@ def run(args):
             for mode in args.modes:
                 if mode=='diagnostic' and v not in ('Q','AP'): continue
                 f=folder/v/mode; f.mkdir(parents=True,exist_ok=True)
-                if (f/'metrics.json').exists():
-                    metrics=json.loads((f/'metrics.json').read_text())
-                else:
+                metrics = json.loads((f/'metrics.json').read_text()) if (f/'metrics.json').exists() else None
+                if metrics is None or not joint_metrics_complete(metrics, v):
                     rows=read_bank(dataset,meta,'test',mode,v)
                     metrics,preds=evaluate_bank(model,tok,meta,rows,v,mode,handles,pool,args,pad)
                     save_json(f/'metrics.json',metrics)
