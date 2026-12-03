@@ -14,6 +14,34 @@ import mcqa_cache_3objects as caching
 from mcqa_plan_3objects import VARS, OBJECT_VARS, METHODS, SUPPORTED_METHODS, key, configs_for, effective_deps, plan_counts
 
 
+# Legacy code identities verified against the existing 84-configuration run.
+# These three files changed evaluation only. Reuse their legacy training/cache
+# identity; all dataset/model/training/readout settings still require exact equality.
+LEGACY_EVAL_ONLY_CODE = {
+    'mcqa_if_3objects': 'b2b39672ace44b49871e5a93e1b47e55e94779d61cc31efc020480ac1168afb4',
+    'mcqa_cache_3objects': '9d9e4409d5c71aff205d9895f3141f474bf0a355547886279595e9ae0815958e',
+    'grid': '2c416236fe0c610202df3296e214a26188a2fb50d7d8d2842960b35341d48198',
+}
+
+
+def reuse_training_code_identity(dest, common):
+    stamp = dest / 'cache' / 'settings.json'
+    if not stamp.is_file():
+        return common
+    old_code = json.loads(stamp.read_text()).get('code', {})
+    current = common['code']
+    if old_code == current:
+        return common
+    if set(old_code) != set(current):
+        raise ValueError(f'Incompatible training code keys: {stamp}')
+    changed = [k for k in current if old_code[k] != current[k]]
+    for k in changed:
+        if old_code[k] != LEGACY_EVAL_ONLY_CODE.get(k):
+            raise ValueError(f'Unverified training code signature change: {k}; {stamp}')
+    print(f'[WARN] Evaluation-only code changed: {changed}; reusing legacy training/readout cache identity', flush=True)
+    return dict(common, code=old_code)
+
+
 def method_name(method):
     return 'SDAS' if method=='SDAS' else 'GDAS_'+gdas.validate_weights(method)
 
@@ -61,6 +89,7 @@ def run(args):
     code={m.__name__:data.sha(Path(m.__file__)) for m in (data,sdas,iff,gdas,plan,caching)}
     code["grid"] = data.sha(Path(__file__))
     common=dict(version=1,dataset_sha256=settings['dataset_sha256'],model=args.model,revision=revision,dtype=args.dtype,seed=args.seed,dim=args.dim,code=code)
+    common = reuse_training_code_identity(dest, common)
     rsig0=dict(version=1,dataset_sha256=settings['dataset_sha256'],seed=args.seed,readout_epochs=args.readout_epochs,
                readout_train_size=args.readout_train_size,readout_cal_size=args.readout_cal_size,batch_size=args.batch_size,
                device=args.device,recipient_pool_size=args.recipient_pool_size,no_recipient=False)
@@ -111,7 +140,7 @@ def run(args):
                         config_rows.append(dict(config=tag,**c,intervention=v,dataset=mode,metric=name,**m))
             sdas.write_csv(out/'metrics.csv',config_rows)
             sdas.save_json(out/'metrics.json',results)
-            sdas.save_json(out/'complete.json',{n:data.sha(out/n) for n in ('metrics.csv','metrics.json')})
+            sdas.save_json(out/'complete.json',caching.completion_stamp(out))
             sdas.save_json(dest/'cache_stats.json',cache.stats)
             print('[DONE]',method,tag,cache.stats,flush=True)
         caching.rebuild_summary(method_dir)
