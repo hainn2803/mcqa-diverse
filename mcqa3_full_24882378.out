@@ -1,0 +1,35 @@
+/work/nvme/bgvo/hnguyen23/envs/MCQA/bin/python 3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]
+Wed Dec  2 20:59:21 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:46:00.0 Off |                    0 |
+| N/A   29C    P0             53W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+METHODS=full readout SEED=0
+DATASET=data_mcqa_3objects_v4_full_balanced_seed0
+SDAS=results_mcqa_3objects_v4_full_balanced_sdas_seed0
+OUTPUT=results_mcqa_3objects_grid_test200_seed0
+All 23 selected SDAS checkpoints are present. No SDAS training needed.
+[SDAS REUSE] Q [8]
+[SDAS REUSE] AT [24, 25, 26, 27, 28, 29, 30]
+[SDAS REUSE] AP [11, 12, 13]
+[SDAS REUSE] O1_swap [0, 1, 2, 3]
+[SDAS REUSE] O2_swap [0, 1, 2, 3]
+[SDAS REUSE] O3_swap [0, 1, 2, 3]
+[PLAN] 84 configs; unique GDAS trainings from empty cache: {'O1_swap': 168, 'O2_swap': 168, 'O3_swap': 168, 'Q': 42, 'AP': 42, 'AT': 0}
+[PLAN] GDAS_22-2222-222222 pending configs: 84 / 84
+[PLAN] GDAS_02-0202-020202 pending configs: 84 / 84

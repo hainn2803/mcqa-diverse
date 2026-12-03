@@ -1,0 +1,13 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:05<00:16,  5.36s/it]Fetching 4 files:  50%|█████     | 2/4 [00:20<00:22, 11.29s/it]Fetching 4 files: 100%|██████████| 4/4 [00:20<00:00,  5.21s/it]
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  46%|████▋     | 135/291 [00:00<00:00, 1338.66it/s]Loading weights:  92%|█████████▏| 269/291 [00:00<00:00, 1141.16it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1135.81it/s]
+Traceback (most recent call last):
+  File "/work/nvme/bgvo/hnguyen23/mcqa-diverse/mcqa_grid_3objects.py", line 152, in <module>
+    main()
+  File "/work/nvme/bgvo/hnguyen23/mcqa-diverse/mcqa_grid_3objects.py", line 149, in main
+    run(args)
+  File "/work/nvme/bgvo/hnguyen23/mcqa-diverse/mcqa_grid_3objects.py", line 70, in run
+    caching.checked_stamp(cache_dir/'settings.json',dict(common,training=train_sig,readout=rsig0))
+  File "/work/nvme/bgvo/hnguyen23/mcqa-diverse/mcqa_cache_3objects.py", line 18, in checked_stamp
+    raise ValueError(f'Signature mismatch: {path}')
+ValueError: Signature mismatch: results_mcqa_3objects_grid_test200_seed0/cache/settings.json

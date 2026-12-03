@@ -27,13 +27,13 @@ export SEED=${SEED:-0}
 export DATASET=${DATASET:-data_mcqa_3objects_v4_full_balanced_seed${SEED}}
 export SDAS=${SDAS:-results_mcqa_3objects_v4_full_balanced_sdas_seed${SEED}}
 export SDAS_IF=${SDAS_IF:-results_mcqa_3objects_v4_full_balanced_if_seed${SEED}}
-export OUTPUT=${OUTPUT:-results_mcqa_3objects_grid_test200_seed${SEED}}
+export OUTPUT=results_mcqa_3objects_grid_full_delta_seed0
 
 # Same source code and hyperparameters as the BioHPC grid.
 # Python >= 3.12 is needed by the current f-string syntax in mcqa_plan_3objects.py.
 "$PYTHON" -c 'import sys; assert sys.version_info >= (3,12), "Python >= 3.12 required"; print(sys.executable, sys.version)'
 nvidia-smi
-printf 'METHODS=full readout SEED=%s\nDATASET=%s\nSDAS=%s\nOUTPUT=%s\n' "$SEED" "$DATASET" "$SDAS" "$OUTPUT"
+printf 'METHODS=full SEED=%s\nDATASET=%s\nSDAS=%s\nOUTPUT=%s\n' "$SEED" "$DATASET" "$SDAS" "$OUTPUT"
 
 # Reuse the exact dataset and selected SDAS checkpoints from BioHPC.
 # Fail before running the grid if any prerequisite is missing: no SDAS training.
@@ -82,7 +82,7 @@ bash run_3objects_grid.sh \
     --q-layers 8 \
     --ap-layers 11 12 13 \
     --at-layers 24 25 26 27 28 29 30 \
-    --methods full readout \
+    --methods full \
     --device cuda:0 --init random --cal-selection min \
     --epochs 20 --lr 0.01 \
     --train-batch-size 8 --eval-batch-size 16 \

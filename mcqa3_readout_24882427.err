@@ -1,0 +1,3 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  55%|█████▍    | 160/291 [00:00<00:00, 1593.00it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1401.25it/s]
+[2026-12-03T07:02:42.450] error: *** JOB 24882427 ON gpua031 CANCELLED AT 2026-12-03T07:02:42 DUE TO TIME LIMIT ***
