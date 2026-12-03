@@ -31,11 +31,22 @@ def copy_result(src,dst):
     tmp.replace(dst)
 
 
+def evaluation_identity():
+    return dict(version=iff.JOINT_EVAL_VERSION,
+                evaluator_sha256=data.sha(Path(iff.__file__)),
+                cache_sha256=data.sha(Path(__file__)))
+
+
+def completion_stamp(folder):
+    return dict(evaluation=evaluation_identity(),
+                **{n:data.sha(folder/n) for n in ('metrics.csv','metrics.json')})
+
+
 def complete(folder):
     names = ('metrics.csv','metrics.json')
     if not (folder/'complete.json').exists() or not all((folder/n).exists() for n in names):
         return False
-    return json.loads((folder/'complete.json').read_text()) == {n:data.sha(folder/n) for n in names}
+    return json.loads((folder/'complete.json').read_text()) == completion_stamp(folder)
 
 
 def rebuild_summary(method_dir):
@@ -131,13 +142,14 @@ class HandleCache:
 
     def evaluate(self,v,mode,handles,target):
         hs={d:[handles[d]['sha256'],handles[d]['readout_sha256']] for d in (v,*iff.DESC[v])}
-        sig=dict(self.common,readout=self.rsig0,intervention=v,mode=mode,handles=hs)
+        sig=dict(self.common,readout=self.rsig0,intervention=v,mode=mode,handles=hs,
+                 evaluation=evaluation_identity())
         folder=self.cache/'eval'/key(sig)
         checked_stamp(folder/'settings.json',sig)
         mp=folder/'metrics.json'
-        if mp.exists():
+        metrics = json.loads(mp.read_text()) if mp.exists() else None
+        if metrics is not None and iff.joint_metrics_complete(metrics, v):
             self.stats['eval_hit']+=1
-            metrics=json.loads(mp.read_text())
         else:
             rows=data.read_bank(self.dataset,self.meta,'test',mode,v)
             rows = rows[:200]
