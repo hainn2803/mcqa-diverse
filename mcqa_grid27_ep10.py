@@ -1,178 +1,237 @@
 #!/usr/bin/env python3
-"""Run the 27-config, 10-epoch MCQA pilot using subsets of existing banks.
+"""Extend the existing grid with 27 selected configurations.
 
-Run from the repository root with the desired Python environment.
-Never changes the source dataset or previous SDAS/grid result folders.
+Reuse completed 20-epoch/400-cal checkpoints. New GDAS (or missing SDAS)
+handles use 10 epochs and 200 calibration pairs. Keep the original dataset,
+readout pools, 200-test policy and result directory. Do not run concurrently
+with another writer to the same grid.
 """
 import argparse
 from collections import Counter
+import csv
 import json
 from pathlib import Path
-import shutil
-import subprocess
-import sys
 
+import torch
 import mcqa_dataset_3objects as data
+import mcqa_sdas_3objects as sdas
+import mcqa_if_3objects as iff
+import mcqa_grid_3objects as grid
+import mcqa_cache_3objects as caching
+import mcqa_plan_3objects as plan
 
-O_LAYERS = (0, 2, 4)
-Q_LAYERS = (8,)
-AP_LAYERS = (10, 12, 14)
-AT_LAYERS = (23, 27, 31)
-N_CAL = 200
-N_TEST = 200
-EPOCHS = 10
+O = [0, 2, 4]
+Q = [8]
+AP = [10, 12, 14]
+AT = [23, 27, 31]
+NEW_EPOCHS = 10
+NEW_CAL = 200
 
 
-def select_rows(rows, split, mode, var, meta):
-    if split == 'train':
-        return rows
-    n = N_CAL if split == 'cal' else N_TEST
-    if len(rows) < n:
-        raise ValueError(f'Insufficient pairs: {split}/{mode}/{var}: {len(rows)} < {n}')
-    if var != 'Q' or mode != 'controlled':
-        return rows[:n]
-    # Keep the existing order within each Q transition, but enforce the
-    # exact 200-pair transition quota expected by read_bank.
-    quota = data.q_transition_quota(n, meta['split_seed'])
+def cal_rows(rows, var, meta):
+    if len(rows) < NEW_CAL:
+        raise ValueError(f'Only {len(rows)} calibration pairs for {var}')
+    if var != 'Q':
+        return rows[:NEW_CAL]
+    quota = data.q_transition_quota(NEW_CAL, meta['split_seed'])
     counts = Counter()
-    subset = []
-    for row in rows:
-        t = data.q_transition(row, meta['layout'])
+    chosen = []
+    for p in rows:
+        t = data.q_transition(p, meta['layout'])
         if counts[t] < quota[t]:
-            subset.append(row)
+            chosen.append(p)
             counts[t] += 1
-    if len(subset) != n or any(counts[t] != quota[t] for t in quota):
-        raise ValueError(f'Cannot satisfy Q transition quotas: {split}: {counts}')
-    return subset
+    if len(chosen) != NEW_CAL or any(counts[t] != quota[t] for t in quota):
+        raise ValueError('Cannot construct balanced Q calibration subset')
+    return chosen
 
 
-def make_subset(source, dest):
-    source_meta = source / 'metadata.json'
-    original = json.loads(source_meta.read_text())
-    provenance = dict(source_metadata_sha256=data.sha(source_meta),
-                      cal_size=N_CAL, test_size=N_TEST,
-                      policy='prefix_except_Q_controlled_balanced_prefix_v1')
-    if source.resolve() == dest.resolve():
-        raise ValueError('Subset must use a different directory')
-    if dest.exists():
-        stamp = dest / 'metadata.json'
+def legacy_identity(dest, common):
+    old = json.loads((dest / 'cache' / 'settings.json').read_text())['code']
+    changed = [k for k in common['code'] if old.get(k) != common['code'][k]]
+    if changed:
+        if set(old) != set(common['code']):
+            raise ValueError('Training code keys differ from existing cache')
+        core = set(changed) - {'mcqa_if_3objects', 'mcqa_cache_3objects', 'grid'}
+        if core:
+            raise ValueError(f'Training source changed: {core}')
+        print(f'[WARN] Evaluator/grid code changed: {changed}; preserving old cache identity', flush=True)
+    return dict(common, code=old)
+
+
+def rebuild_summary(method_dir):
+    # Include intact old and new result files; old completion stamps do not
+    # contain the new joint-evaluation version, but their metrics are retained.
+    rows = []
+    for folder in sorted(method_dir.iterdir()):
+        if not folder.is_dir():
+            continue
+        stamp = folder / 'complete.json'
         if not stamp.is_file():
-            raise ValueError(f'Incomplete subset directory: {dest}')
-        meta = json.loads(stamp.read_text())
-        if meta.get('subset') != provenance:
-            raise ValueError(f'Subset provenance mismatch: {dest}')
-        for split, mode in data.BANKS:
-            for var in data.bank_vars(mode):
-                old = data.read_bank(source, original, split, mode, var)
-                new = data.read_bank(dest, meta, split, mode, var)
-                expected = select_rows(old, split, mode, var, original)
-                if new != expected:
-                    raise ValueError(f'Existing subset differs: {split}/{mode}/{var}')
-        print(f'[REUSE DATASET] {dest}', flush=True)
-        return meta
-    tmp = dest.with_name(dest.name + '.building')
-    if tmp.exists():
-        raise ValueError(f'Incomplete build exists: {tmp}; inspect/remove it first')
-    tmp.mkdir(parents=True)
-    meta = dict(original, banks={}, subset=provenance)
-    for split, mode in data.BANKS:
-        for var in data.bank_vars(mode):
-            path = data.bank_path(source, split, mode, var)
-            rows = data.read_bank(source, original, split, mode, var)
-            selected = select_rows(rows, split, mode, var, original)
-            out = data.bank_path(tmp, split, mode, var)
-            out.parent.mkdir(parents=True, exist_ok=True)
-            key = str(path.relative_to(source))
-            if split == 'train':
-                shutil.copyfile(path, out)
-                meta['banks'][key] = dict(original['banks'][key])
-                continue
-            with out.open('w') as f:
-                for row in selected:
-                    f.write(json.dumps(row) + '\n')
-            n = len(selected)
-            changed = sum(p['y_cf'] != p['base_values']['Y'] for p in selected)
-            info = dict(
-                n=n, sha256=data.sha(out),
-                source_bank_sha256=original['banks'][key]['sha256'],
-                cf_changed_n=changed, cf_unchanged_n=n-changed,
-                variable_change_counts=dict(Counter(v for p in selected for v in p['changed'])),
-                label_overlap_hist=dict(Counter(len(set(p['base']['labels']) & set(p['source']['labels'])) for p in selected)),
-                identity_shortcut_agreement=sum(p['y_identity']==p['y_cf'] for p in selected)/n,
-                color_shortcut_agreement=sum(p['y_color']==p['y_cf'] for p in selected)/n,
-                option_content_shortcut_agreement=sum(p['y_option_content']==p['y_cf'] for p in selected)/n,
-            )
-            if var == 'Q' and mode == 'controlled':
-                quota = data.q_transition_quota(n, original['split_seed'])
-                counts = Counter(data.q_transition(p, original['layout']) for p in selected)
-                info['q_transition_quota'] = quota
-                info['q_transition_counts'] = {t: counts[t] for t in quota}
-            meta['banks'][key] = info
-            print(f'[SUBSET] {split}/{mode}/{var}: {n}/{len(rows)}', flush=True)
-    (tmp / 'metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
-    for split, mode in data.BANKS:
-        for var in data.bank_vars(mode):
-            data.read_bank(tmp, meta, split, mode, var)
-    tmp.rename(dest)
-    return meta
+            continue
+        record = json.loads(stamp.read_text())
+        names = ('metrics.csv', 'metrics.json')
+        if not all((folder/n).is_file() and record.get(n) == data.sha(folder/n) for n in names):
+            continue
+        with (folder/'metrics.csv').open() as f:
+            rows.extend(csv.DictReader(f))
+    sdas.write_csv(method_dir/'summary.csv', rows)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--source-dataset', default='data_mcqa_3objects_v4_full_balanced_seed0')
-    p.add_argument('--dataset', default='data_mcqa_3objects_cal200_test200_seed0')
-    p.add_argument('--sdas-root', default='results_mcqa_3objects_sdas_ep10_cal200_test200_seed0')
-    p.add_argument('--output', default='results_mcqa_3objects_grid27_ep10_cal200_test200_seed0')
+    p.add_argument('--dataset', default='data_mcqa_3objects_v4_full_balanced_seed0')
+    p.add_argument('--sdas-root', default='results_mcqa_3objects_v4_full_balanced_sdas_seed0')
+    p.add_argument('--sdas-if-root', default='results_mcqa_3objects_v4_full_balanced_if_seed0')
+    p.add_argument('--output', default='results_mcqa_3objects_grid_test200_seed0')
     p.add_argument('--device', default='cuda:0')
-    args = p.parse_args()
-    source, dataset, sdas_root, output = map(Path, (args.source_dataset, args.dataset, args.sdas_root, args.output))
-    if len({x.resolve() for x in (source, dataset, sdas_root, output)}) != 4:
-        raise ValueError('Source, subset, SDAS and grid directories must be distinct')
-    meta = make_subset(source, dataset)
-    seed = int(meta['seed'])
-    here = Path(__file__).resolve().parent
+    p.add_argument('--plan-only', action='store_true')
+    cli = p.parse_args()
+    root, dataset, dest = map(Path, (cli.sdas_root, cli.dataset, cli.output))
+    settings = json.loads((root/'settings.json').read_text())
+    meta = json.loads((dataset/'metadata.json').read_text())
+    old = json.loads((dest/'cache'/'settings.json').read_text())
+    train = old['training']
+    ro = old['readout']
+    if settings['dataset_sha256'] != data.sha(dataset/'metadata.json'):
+        raise ValueError('SDAS/dataset mismatch')
+    if old['dataset_sha256'] != settings['dataset_sha256']:
+        raise ValueError('Existing grid/dataset mismatch')
+    if train['epochs'] != 20 or settings['epochs'] != 20:
+        raise ValueError('Expected the original 20-epoch grid and SDAS root')
+    if settings['seed'] != old['seed']:
+        raise ValueError('Seed mismatch')
+    if train['device'] != cli.device or ro['device'] != cli.device:
+        raise ValueError('Device differs from original cache settings')
 
-    def run(script, argv):
-        subprocess.run([sys.executable, str(here / script), *map(str, argv)], check=True)
+    args = argparse.Namespace(
+        dataset=str(dataset), sdas_root=str(root), sdas_if_root=cli.sdas_if_root,
+        output=str(dest), config=None, max_configs=1000, seed=settings['seed'],
+        o_layers=O, q_layers=Q, ap_layers=AP, at_layers=AT,
+        methods=['SDAS','original'], plan_only=cli.plan_only, device=cli.device,
+        init=train['init'], cal_selection=train['cal_selection'],
+        epochs=train['epochs'], lr=train['lr'],
+        train_batch_size=train['train_batch_size'], eval_batch_size=train['eval_batch_size'],
+        batch_size=ro['batch_size'], readout_epochs=ro['readout_epochs'],
+        readout_train_size=ro['readout_train_size'], readout_cal_size=ro['readout_cal_size'],
+        recipient_pool_size=ro['recipient_pool_size'],
+    )
+    configs = plan.configs_for(root, None, plan.overrides_for(args))
+    assert len(configs) == 27
+    print(f'[MIXED GRID] {len(configs)} configs/method; old handles reused; new handles ep={NEW_EPOCHS}, cal={NEW_CAL}', flush=True)
+    if cli.plan_only:
+        grid.run(args)
+        return
 
-    groups = [
-        (('Q',), Q_LAYERS),
-        (('AT',), AT_LAYERS),
-        (('AP',), AP_LAYERS),
-        (data.OBJECT_VARS, O_LAYERS),
-    ]
-    # Explicit SDAS training here is essential: ensure_sdas otherwise defaults
-    # to 20 epochs when no existing SDAS settings file is present.
-    for variables, layers in groups:
-        pending = [v for v in variables if any(
-            not (sdas_root / 'trained_handles' / f'{v}_L{l}' / 'das.pt').is_file()
-            or not (sdas_root / 'trained_handles' / f'{v}_L{l}' / 'metrics.json').is_file()
-            for l in layers)]
-        if not pending:
-            continue
-        run('mcqa_sdas_3objects.py', [
-            '--dataset', dataset, '--output', sdas_root,
-            '--model', meta['model'], '--dtype', meta['dtype'],
-            '--device', args.device, '--seed', seed,
-            '--variables', *pending, '--layers', *layers,
-            '--dim', 128, '--epochs', EPOCHS, '--lr', .01,
-            '--loss', 'full_vocab', '--train-batch-size', 8, '--eval-batch-size', 16,
-        ])
-    settings = json.loads((sdas_root / 'settings.json').read_text())
-    if settings['epochs'] != EPOCHS or settings['dataset_sha256'] != data.sha(dataset / 'metadata.json'):
-        raise ValueError('Wrong SDAS epoch count or dataset signature')
-    run('mcqa_grid_3objects.py', [
-        '--dataset', dataset, '--sdas-root', sdas_root, '--output', output,
-        '--seed', seed, '--device', args.device,
-        '--o-layers', *O_LAYERS, '--q-layers', *Q_LAYERS,
-        '--ap-layers', *AP_LAYERS, '--at-layers', *AT_LAYERS,
-        '--methods', 'SDAS', 'original', '--epochs', EPOCHS,
-        '--init', 'random', '--cal-selection', 'min', '--lr', .01,
-        '--train-batch-size', 8, '--eval-batch-size', 16,
-        '--batch-size', 16, '--readout-epochs', 50,
-        '--readout-train-size', 1300, '--readout-cal-size', 520,
-        '--recipient-pool-size', 1000,
-    ])
+    # Normally all 16 required SDAS handles already exist. Train only any
+    # missing ones in an explicitly labeled subfolder, not in the 20-epoch root.
+    new_root = root / 'mixed_ep10_cal200'
+    required = {v: sorted({c[v] for c in configs}) for v in data.VARS}
+    missing = {}
+    for v, layers in required.items():
+        missing[v] = [l for l in layers if not (
+            (root/'trained_handles'/f'{v}_L{l}'/'das.pt').is_file()
+            and (root/'trained_handles'/f'{v}_L{l}'/'metrics.json').is_file())]
+    if any(missing.values()):
+        new_root.mkdir(parents=True, exist_ok=True)
+        provenance = dict(dataset_sha256=settings['dataset_sha256'], epochs=NEW_EPOCHS, cal_size=NEW_CAL)
+        caching.checked_stamp(new_root/'pilot_settings.json', provenance)
+        original_read_bank = sdas.read_bank
+        def limited_bank(folder, m, split, mode, var):
+            rows = original_read_bank(folder, m, split, mode, var)
+            if split == 'cal':
+                return cal_rows(rows, var, m)
+            return rows[:200] if split == 'test' else rows
+        sdas.read_bank = limited_bank
+        try:
+            for v, layers in missing.items():
+                if not layers:
+                    continue
+                sa = argparse.Namespace(**{
+                    k: settings[k] for k in ('model','dtype','seed','dim','lr','loss','train_batch_size','eval_batch_size')
+                }, dataset=str(dataset), output=str(new_root), device=cli.device,
+                    variables=[v], layers=layers, epochs=NEW_EPOCHS, margin=.05)
+                sdas.run(sa)
+        finally:
+            sdas.read_bank = original_read_bank
+
+    original_sdas = caching.HandleCache.get_sdas
+    original_train = caching.HandleCache.get_trained
+    original_stamp = caching.checked_stamp
+
+    def get_sdas(self, v, l):
+        if l not in missing[v]:
+            return original_sdas(self, v, l)
+        alt_settings = json.loads((new_root/'settings.json').read_text())
+        h = iff.load_handle(new_root, v, l, alt_settings, self.model, self.args.device)
+        h['path'] = str(new_root/'trained_handles'/f'{v}_L{l}'/'das.pt')
+        return h
+
+    def get_trained(self, v, h, handles, method):
+        # Reconstruct the exact old cache key and the accurately labeled new key.
+        deps = {}
+        weights = plan.effective_deps(v, method)
+        for d, (wm, wr) in weights.items():
+            deps[d] = {'basis_checkpoint': handles[d]['sha256']}
+            if wr:
+                deps[d]['readout'] = handles[d]['readout_sha256']
+        base_sig = dict(self.train_sig, variable=v, layer=h['layer'],
+                        active_weights={d:list(w) for d,w in weights.items()},
+                        deps=deps, initial_checkpoint=h['sha256'] if self.args.init=='sdas' else None)
+        folder = self.cache/'trained_handles'/f'{v}_L{h["layer"]}'
+        new_sig = dict(base_sig, epochs=NEW_EPOCHS, cal_size=NEW_CAL,
+                       cal_subset='balanced_Q_otherwise_prefix_v1')
+        new_path = folder/plan.key(new_sig)/'das.pt'
+        old_path = folder/plan.key(base_sig)/'das.pt'
+        if old_path.is_file() and not new_path.is_file():
+            return original_train(self, v, h, handles, method)
+        # Use the normal cache/training function with actual new settings.
+        old_sig, old_epochs = self.train_sig, self.args.epochs
+        self.train_sig = dict(old_sig, epochs=NEW_EPOCHS, cal_size=NEW_CAL,
+                              cal_subset='balanced_Q_otherwise_prefix_v1')
+        self.args.epochs = NEW_EPOCHS
+        try:
+            if not new_path.is_file() and v not in self.banks:
+                rows = data.read_bank(self.dataset,self.meta,'train','controlled',v)
+                cal = cal_rows(data.read_bank(self.dataset,self.meta,'cal','controlled',v),v,self.meta)
+                self.banks[v] = {
+                    'train': sdas.prepare(rows,self.tok,self.meta['layout'],self.meta['answer_ids']),
+                    'cal': sdas.prepare(cal,self.tok,self.meta['layout'],self.meta['answer_ids']),
+                }
+                print(f'[NEW CAL] {v}: {len(cal)} pairs', flush=True)
+            return original_train(self,v,h,handles,method)
+        finally:
+            self.train_sig, self.args.epochs = old_sig, old_epochs
+
+    # Preserve original cache and per-config request identity. The actual
+    # hyperparameters are encoded in new checkpoint signatures and per-config
+    # provenance, rather than silently relabeling them as 20-epoch handles.
+    signature_cache = {}
+    def checked_stamp(path, sig):
+        original_stamp(path, sig)
+        if path.name != 'settings.json' or 'handles' not in sig:
+            return
+        provenance = {}
+        for v, h in sig['handles'].items():
+            cp = Path(h['checkpoint'])
+            if cp not in signature_cache:
+                ck = torch.load(cp,map_location='cpu',weights_only=True)
+                cs = ck['signature']
+                n = cs.get('cal_size')
+                if n is None:
+                    n = NEW_CAL if new_root in cp.parents else meta['banks'][f'cal/controlled/{v}.jsonl']['n']
+                signature_cache[cp] = dict(epochs=cs['epochs'], cal_size=n,
+                                            checkpoint=str(cp), sha256=h['checkpoint_sha256'])
+            provenance[v] = signature_cache[cp]
+        sdas.save_json(path.parent/'training_provenance.json',
+                       dict(handles=provenance, test_size=200))
+
+    caching.HandleCache.get_sdas = get_sdas
+    caching.HandleCache.get_trained = get_trained
+    caching.checked_stamp = checked_stamp
+    caching.rebuild_summary = rebuild_summary
+    grid.reuse_training_code_identity = legacy_identity
+    grid.run(args)
 
 
 if __name__ == '__main__':
