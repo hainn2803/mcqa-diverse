@@ -209,7 +209,11 @@ def main():
     signature_cache = {}
     def checked_stamp(path, sig):
         original_stamp(path, sig)
-        if path.name != 'settings.json' or 'handles' not in sig:
+        # Only per-configuration manifests contain checkpoint dictionaries.
+        # Evaluation-cache signatures also use 'handles', but values are lists of hashes.
+        if path.name != 'settings.json' or 'config' not in sig or 'method' not in sig:
+            return
+        if 'handles' not in sig:
             return
         provenance = {}
         for v, h in sig['handles'].items():
