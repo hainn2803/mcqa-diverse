@@ -1,13 +1,13 @@
 #!/bin/bash
 #SBATCH --job-name=mcqa3_full
 #SBATCH --account=bgvo-delta-gpu
-#SBATCH --partition=gpuA100x4
+#SBATCH --partition=gpuA100x4,gpuA100x8,gpuH200x8
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
-#SBATCH --mem=64G
+#SBATCH --mem=16G
 #SBATCH --gpus-per-node=1
-#SBATCH --time=48:00:00
+#SBATCH --time=15:00:00
 #SBATCH --output=mcqa3_full_%j.out
 #SBATCH --error=mcqa3_full_%j.err
 
