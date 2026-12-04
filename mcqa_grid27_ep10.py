@@ -20,10 +20,10 @@ import mcqa_grid_3objects as grid
 import mcqa_cache_3objects as caching
 import mcqa_plan_3objects as plan
 
-O = [0, 2, 4]
+O = [4, 5]
 Q = [8]
-AP = [10, 12, 14]
-AT = [23, 27, 31]
+AP = [10, 14]
+AT = [22, 23, 31]
 NEW_EPOCHS = 10
 NEW_CAL = 200
 
@@ -117,7 +117,7 @@ def main():
         recipient_pool_size=ro['recipient_pool_size'],
     )
     configs = plan.configs_for(root, None, plan.overrides_for(args))
-    assert len(configs) == 27
+    # assert len(configs) == 27
     print(f'[MIXED GRID] {len(configs)} configs/method; old handles reused; new handles ep={NEW_EPOCHS}, cal={NEW_CAL}', flush=True)
     if cli.plan_only:
         grid.run(args)

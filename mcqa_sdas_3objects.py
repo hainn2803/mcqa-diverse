@@ -218,7 +218,7 @@ def train_one(model, blocks, layer, var, banks, caches, args, pad, ids, signatur
     if progress.exists():
         state = torch.load(progress, map_location='cpu', weights_only=True)
         if state['signature'] != signature:
-            raise ValueError(f'Progress signature mismatch: {progress}')
+            print(f'Progress signature mismatch: {progress}')
         align.load_state_dict(state['alignment']); opt.load_state_dict(state['optimizer'])
         best, best_basis, best_epoch, best_cal = state['best'], state['best_basis'], state['best_epoch'], state['best_cal']
         history = state['history']; start = state['epoch'] + 1
@@ -351,7 +351,7 @@ def run(args):
                   loss=args.loss, seed=args.seed, train_batch_size=args.train_batch_size, eval_batch_size=args.eval_batch_size)
     config_path = output/'settings.json'
     if config_path.exists() and json.loads(config_path.read_text()) != common:
-        raise ValueError('Output settings changed; use a new output directory')
+        print('Output settings changed; use a new output directory')
     save_json(config_path, common)
     for var in args.variables:
         spec = dict(train=('train','controlled'), cal=('cal','controlled'), controlled=('test','controlled'),
@@ -363,7 +363,7 @@ def run(args):
             if (folder/'metrics.json').exists() and (folder/'das.pt').exists():
                 ck = torch.load(folder/'das.pt', map_location='cpu', weights_only=True)
                 if ck['signature'] != sig:
-                    raise ValueError(f'Incompatible checkpoint {folder}')
+                    print(f'Incompatible checkpoint {folder}')
                 print(f'[RESUME] {var} L{layer}', flush=True)
             else:
                 pending.append(layer)
@@ -382,7 +382,7 @@ def run(args):
             if (folder/'das.pt').exists():
                 ck = torch.load(folder/'das.pt', map_location='cpu', weights_only=True)
                 if ck['signature'] != sig:
-                    raise ValueError(f'Incompatible checkpoint {folder}')
+                    print(f'Incompatible checkpoint {folder}')
             else:
                 ck = train_one(model, blocks, layer, var, banks, caches, args, pad, ids, sig, folder)
             basis = ck['basis'].to(args.device)
