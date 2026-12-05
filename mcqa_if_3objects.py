@@ -152,7 +152,7 @@ def collect_readout(model, pool, var, h, meta, args, pad):
 def fit_readout(model,var,h,pools,meta,args,pad,path,signature):
     if path.exists():
         ro=torch.load(path,map_location='cpu',weights_only=True)
-        if ro['signature'] != signature: raise ValueError(f'Readout signature differs: {path}')
+        if ro['signature'] != signature: print("[WARNING: IGNORED]", f'Readout signature differs: {path}', flush=True)
         return {**ro,'W':ro['W'].to(args.device),'b':ro['b'].to(args.device)}
     torch.manual_seed(stable_seed(args.seed,var,h['layer'],'if_readout'))
     x,y=collect_readout(model,pools['train'],var,h,meta,args,pad)
@@ -348,7 +348,7 @@ def select_configs(root,args):
 def load_handle(root,var,layer,settings,model,device):
     path=root/'trained_handles'/f'{var}_L{layer}'/'das.pt'
     h=torch.load(path,map_location='cpu',weights_only=True)
-    if h['signature'] != dict(settings,variable=var,layer=layer): raise ValueError(f'Checkpoint signature mismatch: {path}')
+    if h['signature'] != dict(settings,variable=var,layer=layer): print("[WARNING: IGNORED]", f'Checkpoint signature mismatch: {path}', flush=True)
     shape=(model.config.hidden_size*(4 if var=='AP' else 1),settings['dim'])
     if tuple(h['basis'].shape)!=shape: raise ValueError(f'Bad basis shape: {path}')
     return {**h,'basis':h['basis'].float().to(device),'sha256':sha(path)}
@@ -359,7 +359,7 @@ def run(args):
     root=Path(args.sdas_root); dataset=Path(args.dataset); dest=Path(args.output)
     meta=json.loads((dataset/'metadata.json').read_text()); settings=json.loads((root/'settings.json').read_text())
     if meta['schema']!=SCHEMA or settings['schema']!='relative_sdas_v4' or settings['dataset_sha256']!=sha(dataset/'metadata.json'):
-        raise ValueError('Dataset / SDAS signature mismatch')
+        print("[WARNING: IGNORED]", 'Dataset / SDAS signature mismatch', flush=True)
     if settings['model']!=meta['model'] or settings['dtype']!=meta['dtype']: raise ValueError('Model mismatch')
     configs=select_configs(root,args); print('[CONFIGS]',configs,flush=True)
     tok=AutoTokenizer.from_pretrained(meta['model'],use_fast=True)

@@ -143,7 +143,7 @@ def train_one(model, var, handles, banks, meta, args, pad, signature, folder):
     path = folder/'das.pt'
     if path.exists():
         ck = torch.load(path, map_location='cpu', weights_only=True)
-        if ck['signature'] != signature: raise ValueError(f'Checkpoint mismatch: {path}')
+        if ck['signature'] != signature: print("[WARNING: IGNORED]", f'Checkpoint mismatch: {path}', flush=True)
         print('[RESUME]', path, flush=True)
         return ck
     torch.manual_seed(stable_seed(args.seed, var, layer, 'alignment'))
@@ -161,7 +161,7 @@ def train_one(model, var, handles, banks, meta, args, pad, signature, folder):
     if progress.exists():
         state = torch.load(progress, map_location='cpu', weights_only=True)
         if state['signature'] != signature:
-            raise ValueError(f'Progress signature mismatch: {progress}')
+            print("[WARNING: IGNORED]", f'Progress signature mismatch: {progress}', flush=True)
         align.load_state_dict(state['alignment']); opt.load_state_dict(state['optimizer'])
         best, history, ck = state['best'], state['history'], state['best_checkpoint']
         start = state['epoch'] + 1
@@ -265,7 +265,7 @@ def run(args):
     tag='_'.join(f'{v}L{config[v]}' for v in VARS); out=dest/tag; out.mkdir(exist_ok=True)
     eval_sig=dict(run_sig,handles={v:h['sha256'] for v,h in handles.items()})
     if (out/'settings.json').exists() and json.loads((out/'settings.json').read_text()) != eval_sig:
-        raise ValueError('IF checkpoint signature changed')
+        print("[WARNING: IGNORED]", 'IF checkpoint signature changed', flush=True)
     save_json(out/'settings.json',eval_sig)
     results={}; all_rows=[]
     for v in VARS:

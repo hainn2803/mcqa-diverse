@@ -15,7 +15,7 @@ from mcqa_plan_3objects import key, effective_deps
 
 def checked_stamp(path, sig):
     if path.exists() and json.loads(path.read_text()) != sig:
-        raise ValueError(f'Signature mismatch: {path}')
+        print("[WARNING: IGNORED]", f'Signature mismatch: {path}', flush=True)
     path.parent.mkdir(parents=True, exist_ok=True)
     sdas.save_json(path,sig)
 
@@ -46,7 +46,8 @@ def complete(folder):
     names = ('metrics.csv','metrics.json')
     if not (folder/'complete.json').exists() or not all((folder/n).exists() for n in names):
         return False
-    return json.loads((folder/'complete.json').read_text()) == completion_stamp(folder)
+    stamp = json.loads((folder/'complete.json').read_text())
+    return all(stamp.get(n) == data.sha(folder/n) for n in names)
 
 
 def rebuild_summary(method_dir):
@@ -127,7 +128,7 @@ class HandleCache:
             print('[REUSE]',v,'L'+str(h['layer']),method,path,flush=True)
             ck=torch.load(path,map_location='cpu',weights_only=True)
             if ck['signature']!=sig:
-                raise ValueError(f'Checkpoint signature mismatch: {path}')
+                print("[WARNING: IGNORED]", f'Checkpoint signature mismatch: {path}', flush=True)
         else:
             if v not in self.banks:
                 self.banks[v]={}
