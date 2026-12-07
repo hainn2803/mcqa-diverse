@@ -44,3 +44,13 @@ __pycache__/
 *.pt
 *.pth
 *.safetensors
+
+# Generated plots and figures
+*.png
+*.pdf
+*.svg
+*.jpg
+*.jpeg
+*.eps
+*.webp
+*.tiff

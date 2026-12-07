@@ -1,0 +1,767 @@
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L0/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L1/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L2/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L3/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L4/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L0/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L1/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L2/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L3/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L4/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L0/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L1/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L2/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L3/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L4/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/Q_L8/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L10/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L11/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L12/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L13/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L14/das.pt
+[WARNING: IGNORED] SDAS signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AT_L24/das.pt
+[CHECK] AT=24: 13 new configs/method; original epochs=10; missing GDAS=10 epochs; cal/test=200
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L0/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L0/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L0/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/Q_L8/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L10/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AT_L24/das.pt
+[REUSE OLD READOUT] O1_swap 0
+[REUSE OLD READOUT] O2_swap 0
+[REUSE OLD READOUT] O3_swap 0
+[REUSE OLD READOUT] Q 8
+[REUSE OLD READOUT] AP 10
+[REUSE OLD READOUT] AT 24
+[DONE] SDAS O1L0_O2L0_O3L0_QL8_APL10_ATL24 {'train': 0, 'train_hit': 0, 'readout': 0, 'readout_hit': 0, 'eval': 15, 'eval_hit': 0, 'legacy_train_hit': 0, 'legacy_readout_hit': 6, 'legacy_eval_hit': 3}
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L14/das.pt
+[REUSE OLD READOUT] O1_swap 0
+[REUSE OLD READOUT] O2_swap 0
+[REUSE OLD READOUT] O3_swap 0
+[REUSE OLD READOUT] Q 8
+[REUSE OLD READOUT] AP 14
+[REUSE OLD READOUT] AT 24
+[DONE] SDAS O1L0_O2L0_O3L0_QL8_APL14_ATL24 {'train': 0, 'train_hit': 0, 'readout': 0, 'readout_hit': 0, 'eval': 30, 'eval_hit': 0, 'legacy_train_hit': 0, 'legacy_readout_hit': 12, 'legacy_eval_hit': 6}
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L1/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L1/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L1/das.pt
+[REUSE OLD READOUT] O1_swap 1
+[REUSE OLD READOUT] O2_swap 1
+[REUSE OLD READOUT] O3_swap 1
+[REUSE OLD READOUT] Q 8
+[REUSE OLD READOUT] AP 10
+[REUSE OLD READOUT] AT 24
+[DONE] SDAS O1L1_O2L1_O3L1_QL8_APL10_ATL24 {'train': 0, 'train_hit': 0, 'readout': 0, 'readout_hit': 0, 'eval': 39, 'eval_hit': 6, 'legacy_train_hit': 0, 'legacy_readout_hit': 18, 'legacy_eval_hit': 9}
+[REUSE OLD READOUT] O1_swap 1
+[REUSE OLD READOUT] O2_swap 1
+[REUSE OLD READOUT] O3_swap 1
+[REUSE OLD READOUT] Q 8
+[REUSE OLD READOUT] AP 14
+[REUSE OLD READOUT] AT 24
+[DONE] SDAS O1L1_O2L1_O3L1_QL8_APL14_ATL24 {'train': 0, 'train_hit': 0, 'readout': 0, 'readout_hit': 0, 'eval': 48, 'eval_hit': 12, 'legacy_train_hit': 0, 'legacy_readout_hit': 24, 'legacy_eval_hit': 12}
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L2/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L2/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L2/das.pt
+[REUSE OLD READOUT] O1_swap 2
+[REUSE OLD READOUT] O2_swap 2
+[REUSE OLD READOUT] O3_swap 2
+[REUSE OLD READOUT] Q 8
+[REUSE OLD READOUT] AP 10
+[REUSE OLD READOUT] AT 24
+[DONE] SDAS O1L2_O2L2_O3L2_QL8_APL10_ATL24 {'train': 0, 'train_hit': 0, 'readout': 0, 'readout_hit': 0, 'eval': 57, 'eval_hit': 18, 'legacy_train_hit': 0, 'legacy_readout_hit': 30, 'legacy_eval_hit': 15}
+[REUSE OLD READOUT] O1_swap 2
+[REUSE OLD READOUT] O2_swap 2
+[REUSE OLD READOUT] O3_swap 2
+[REUSE OLD READOUT] Q 8
+[REUSE OLD READOUT] AP 14
+[REUSE OLD READOUT] AT 24
+[DONE] SDAS O1L2_O2L2_O3L2_QL8_APL14_ATL24 {'train': 0, 'train_hit': 0, 'readout': 0, 'readout_hit': 0, 'eval': 66, 'eval_hit': 24, 'legacy_train_hit': 0, 'legacy_readout_hit': 36, 'legacy_eval_hit': 18}
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L3/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L3/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L3/das.pt
+[REUSE OLD READOUT] O1_swap 3
+[REUSE OLD READOUT] O2_swap 3
+[REUSE OLD READOUT] O3_swap 3
+[REUSE OLD READOUT] Q 8
+[REUSE OLD READOUT] AP 10
+[REUSE OLD READOUT] AT 24
+[DONE] SDAS O1L3_O2L3_O3L3_QL8_APL10_ATL24 {'train': 0, 'train_hit': 0, 'readout': 0, 'readout_hit': 0, 'eval': 75, 'eval_hit': 30, 'legacy_train_hit': 0, 'legacy_readout_hit': 42, 'legacy_eval_hit': 21}
+[REUSE OLD READOUT] O1_swap 3
+[REUSE OLD READOUT] O2_swap 3
+[REUSE OLD READOUT] O3_swap 3
+[REUSE OLD READOUT] Q 8
+[REUSE OLD READOUT] AP 14
+[REUSE OLD READOUT] AT 24
+[DONE] SDAS O1L3_O2L3_O3L3_QL8_APL14_ATL24 {'train': 0, 'train_hit': 0, 'readout': 0, 'readout_hit': 0, 'eval': 84, 'eval_hit': 36, 'legacy_train_hit': 0, 'legacy_readout_hit': 48, 'legacy_eval_hit': 24}
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L4/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L4/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L4/das.pt
+[REUSE OLD READOUT] O1_swap 4
+[REUSE OLD READOUT] O2_swap 4
+[REUSE OLD READOUT] O3_swap 4
+[REUSE OLD READOUT] Q 8
+[REUSE OLD READOUT] AP 10
+[REUSE OLD READOUT] AT 24
+[DONE] SDAS O1L4_O2L4_O3L4_QL8_APL10_ATL24 {'train': 0, 'train_hit': 0, 'readout': 0, 'readout_hit': 0, 'eval': 93, 'eval_hit': 42, 'legacy_train_hit': 0, 'legacy_readout_hit': 54, 'legacy_eval_hit': 27}
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L11/das.pt
+[REUSE OLD READOUT] O1_swap 4
+[REUSE OLD READOUT] O2_swap 4
+[REUSE OLD READOUT] O3_swap 4
+[REUSE OLD READOUT] Q 8
+[REUSE OLD READOUT] AP 11
+[REUSE OLD READOUT] AT 24
+[DONE] SDAS O1L4_O2L4_O3L4_QL8_APL11_ATL24 {'train': 0, 'train_hit': 0, 'readout': 0, 'readout_hit': 0, 'eval': 108, 'eval_hit': 42, 'legacy_train_hit': 0, 'legacy_readout_hit': 60, 'legacy_eval_hit': 30}
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L12/das.pt
+[REUSE OLD READOUT] O1_swap 4
+[REUSE OLD READOUT] O2_swap 4
+[REUSE OLD READOUT] O3_swap 4
+[REUSE OLD READOUT] Q 8
+[REUSE OLD READOUT] AP 12
+[REUSE OLD READOUT] AT 24
+[DONE] SDAS O1L4_O2L4_O3L4_QL8_APL12_ATL24 {'train': 0, 'train_hit': 0, 'readout': 0, 'readout_hit': 0, 'eval': 123, 'eval_hit': 42, 'legacy_train_hit': 0, 'legacy_readout_hit': 66, 'legacy_eval_hit': 33}
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L13/das.pt
+[REUSE OLD READOUT] O1_swap 4
+[REUSE OLD READOUT] O2_swap 4
+[REUSE OLD READOUT] O3_swap 4
+[REUSE OLD READOUT] Q 8
+[REUSE OLD READOUT] AP 13
+[REUSE OLD READOUT] AT 24
+[DONE] SDAS O1L4_O2L4_O3L4_QL8_APL13_ATL24 {'train': 0, 'train_hit': 0, 'readout': 0, 'readout_hit': 0, 'eval': 138, 'eval_hit': 42, 'legacy_train_hit': 0, 'legacy_readout_hit': 72, 'legacy_eval_hit': 36}
+[REUSE OLD READOUT] O1_swap 4
+[REUSE OLD READOUT] O2_swap 4
+[REUSE OLD READOUT] O3_swap 4
+[REUSE OLD READOUT] Q 8
+[REUSE OLD READOUT] AP 14
+[REUSE OLD READOUT] AT 24
+[DONE] SDAS O1L4_O2L4_O3L4_QL8_APL14_ATL24 {'train': 0, 'train_hit': 0, 'readout': 0, 'readout_hit': 0, 'eval': 147, 'eval_hit': 48, 'legacy_train_hit': 0, 'legacy_readout_hit': 78, 'legacy_eval_hit': 39}
+[REUSE OLD READOUT] AT 24
+[GDAS AP L10] {'epoch': 1, 'train_loss': 7.859342590160668, 'cal_score': 0.745, 'direct_iia': 0.745, 'AT_after_AP': 0.755, 'Y_via_AT_replay': 0.745}
+[GDAS AP L10] {'epoch': 2, 'train_loss': 3.1006619276944547, 'cal_score': 0.82, 'direct_iia': 0.82, 'AT_after_AP': 0.85, 'Y_via_AT_replay': 0.825}
+[GDAS AP L10] {'epoch': 3, 'train_loss': 1.549968640262232, 'cal_score': 0.83, 'direct_iia': 0.83, 'AT_after_AP': 0.855, 'Y_via_AT_replay': 0.865}
+[GDAS AP L10] {'epoch': 4, 'train_loss': 0.902843921896565, 'cal_score': 0.885, 'direct_iia': 0.885, 'AT_after_AP': 0.89, 'Y_via_AT_replay': 0.89}
+[GDAS AP L10] {'epoch': 5, 'train_loss': 0.4414480742991873, 'cal_score': 0.92, 'direct_iia': 0.92, 'AT_after_AP': 0.93, 'Y_via_AT_replay': 0.935}
+[GDAS AP L10] {'epoch': 6, 'train_loss': 0.24856229917953898, 'cal_score': 0.925, 'direct_iia': 0.925, 'AT_after_AP': 0.945, 'Y_via_AT_replay': 0.935}
+[GDAS AP L10] {'epoch': 7, 'train_loss': 0.18053869604949796, 'cal_score': 0.925, 'direct_iia': 0.925, 'AT_after_AP': 0.945, 'Y_via_AT_replay': 0.94}
+[GDAS AP L10] {'epoch': 8, 'train_loss': 0.14613898950276052, 'cal_score': 0.925, 'direct_iia': 0.925, 'AT_after_AP': 0.945, 'Y_via_AT_replay': 0.94}
+[GDAS AP L10] {'epoch': 9, 'train_loss': 0.12226950140013287, 'cal_score': 0.93, 'direct_iia': 0.93, 'AT_after_AP': 0.95, 'Y_via_AT_replay': 0.945}
+[GDAS AP L10] {'epoch': 10, 'train_loss': 0.10462413411214584, 'cal_score': 0.93, 'direct_iia': 0.93, 'AT_after_AP': 0.945, 'Y_via_AT_replay': 0.945}
+[CACHE SAVE] AP L10 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/AP_L10/bbbc1bd1906fa96f29220a5d0c751080bc923dbb3447fff0c72bf47428eeca61/das.pt
+[READOUT] AP L10 cal=0.9769
+[GDAS Q L8] {'epoch': 1, 'train_loss': 5.640327747128904, 'cal_score': 0.45, 'direct_iia': 0.64, 'AP_after_Q': 0.88, 'Y_via_AP_replay': 0.45}
+[GDAS Q L8] {'epoch': 2, 'train_loss': 4.578358448143117, 'cal_score': 0.505, 'direct_iia': 0.72, 'AP_after_Q': 0.87, 'Y_via_AP_replay': 0.505}
+[GDAS Q L8] {'epoch': 3, 'train_loss': 4.1652635900327, 'cal_score': 0.505, 'direct_iia': 0.695, 'AP_after_Q': 0.855, 'Y_via_AP_replay': 0.505}
+[GDAS Q L8] {'epoch': 4, 'train_loss': 4.002994968637941, 'cal_score': 0.535, 'direct_iia': 0.745, 'AP_after_Q': 0.88, 'Y_via_AP_replay': 0.535}
+[GDAS Q L8] {'epoch': 5, 'train_loss': 3.7896285665594043, 'cal_score': 0.525, 'direct_iia': 0.755, 'AP_after_Q': 0.89, 'Y_via_AP_replay': 0.525}
+[GDAS Q L8] {'epoch': 6, 'train_loss': 3.721545893353177, 'cal_score': 0.53, 'direct_iia': 0.76, 'AP_after_Q': 0.895, 'Y_via_AP_replay': 0.53}
+[GDAS Q L8] {'epoch': 7, 'train_loss': 3.6619150295341387, 'cal_score': 0.515, 'direct_iia': 0.73, 'AP_after_Q': 0.88, 'Y_via_AP_replay': 0.515}
+[GDAS Q L8] {'epoch': 8, 'train_loss': 3.603690816820599, 'cal_score': 0.525, 'direct_iia': 0.76, 'AP_after_Q': 0.89, 'Y_via_AP_replay': 0.525}
+[GDAS Q L8] {'epoch': 9, 'train_loss': 3.5411583431717006, 'cal_score': 0.51, 'direct_iia': 0.74, 'AP_after_Q': 0.905, 'Y_via_AP_replay': 0.51}
+[GDAS Q L8] {'epoch': 10, 'train_loss': 3.515314037722419, 'cal_score': 0.505, 'direct_iia': 0.775, 'AP_after_Q': 0.885, 'Y_via_AP_replay': 0.505}
+[CACHE SAVE] Q L8 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/Q_L8/c87f7f63c9d8d72c3bf0c68bb9cbd999e4d6c7ec533b81abc9714ff3d3061680/das.pt
+[READOUT] Q L8 cal=1.0000
+[GDAS O1_swap L0] {'epoch': 1, 'train_loss': 3.0289740147441626, 'cal_score': 0.84, 'direct_iia': 0.94, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.84}
+[GDAS O1_swap L0] {'epoch': 2, 'train_loss': 1.797963631862076, 'cal_score': 0.865, 'direct_iia': 0.96, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.865}
+[GDAS O1_swap L0] {'epoch': 3, 'train_loss': 1.5550555344554595, 'cal_score': 0.875, 'direct_iia': 0.965, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.875}
+[GDAS O1_swap L0] {'epoch': 4, 'train_loss': 1.3633235607424286, 'cal_score': 0.88, 'direct_iia': 0.975, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.88}
+[GDAS O1_swap L0] {'epoch': 5, 'train_loss': 1.2583967307431159, 'cal_score': 0.895, 'direct_iia': 0.98, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.895}
+[GDAS O1_swap L0] {'epoch': 6, 'train_loss': 1.1994236124667805, 'cal_score': 0.9, 'direct_iia': 0.98, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.9}
+[GDAS O1_swap L0] {'epoch': 7, 'train_loss': 1.1535955200961325, 'cal_score': 0.905, 'direct_iia': 0.99, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.905}
+[GDAS O1_swap L0] {'epoch': 8, 'train_loss': 1.007971334583708, 'cal_score': 0.92, 'direct_iia': 0.965, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.92}
+[GDAS O1_swap L0] {'epoch': 9, 'train_loss': 1.00283184289583, 'cal_score': 0.93, 'direct_iia': 0.975, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.93}
+[GDAS O1_swap L0] {'epoch': 10, 'train_loss': 0.9574032505485229, 'cal_score': 0.905, 'direct_iia': 0.975, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.905}
+[CACHE SAVE] O1_swap L0 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O1_swap_L0/fa679668092d26e64d91a87b37c9b5256e042901458717e23f167847f162fb29/das.pt
+[READOUT] O1_swap L0 cal=1.0000
+[GDAS O2_swap L0] {'epoch': 1, 'train_loss': 3.1680568075133486, 'cal_score': 0.825, 'direct_iia': 0.925, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.825}
+[GDAS O2_swap L0] {'epoch': 2, 'train_loss': 2.0177905141783414, 'cal_score': 0.84, 'direct_iia': 0.98, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.84}
+[GDAS O2_swap L0] {'epoch': 3, 'train_loss': 1.7075596543378198, 'cal_score': 0.875, 'direct_iia': 0.955, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.875}
+[GDAS O2_swap L0] {'epoch': 4, 'train_loss': 1.493151242933236, 'cal_score': 0.87, 'direct_iia': 0.98, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.87}
+[GDAS O2_swap L0] {'epoch': 5, 'train_loss': 1.3708577761688503, 'cal_score': 0.905, 'direct_iia': 0.99, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.905}
+[GDAS O2_swap L0] {'epoch': 6, 'train_loss': 1.269292042912566, 'cal_score': 0.92, 'direct_iia': 0.99, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.92}
+[GDAS O2_swap L0] {'epoch': 7, 'train_loss': 1.2051935959793627, 'cal_score': 0.92, 'direct_iia': 0.985, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.92}
+[GDAS O2_swap L0] {'epoch': 8, 'train_loss': 1.1124493472190806, 'cal_score': 0.925, 'direct_iia': 0.985, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.925}
+[GDAS O2_swap L0] {'epoch': 9, 'train_loss': 1.0835275618825109, 'cal_score': 0.93, 'direct_iia': 0.985, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.93}
+[GDAS O2_swap L0] {'epoch': 10, 'train_loss': 1.003962441284093, 'cal_score': 0.95, 'direct_iia': 0.98, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.95}
+[CACHE SAVE] O2_swap L0 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O2_swap_L0/27743ef9822ccd05ce2522b1d757cf4f7a0886dfc28ec5d597158d2beaf13856/das.pt
+[READOUT] O2_swap L0 cal=1.0000
+[GDAS O3_swap L0] {'epoch': 1, 'train_loss': 3.0364313542656602, 'cal_score': 0.84, 'direct_iia': 0.95, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.84}
+[GDAS O3_swap L0] {'epoch': 2, 'train_loss': 2.0510592295974495, 'cal_score': 0.87, 'direct_iia': 0.97, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.87}
+[GDAS O3_swap L0] {'epoch': 3, 'train_loss': 1.7682064979174175, 'cal_score': 0.895, 'direct_iia': 0.98, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.895}
+[GDAS O3_swap L0] {'epoch': 4, 'train_loss': 1.5682303600152954, 'cal_score': 0.915, 'direct_iia': 0.985, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.915}
+[GDAS O3_swap L0] {'epoch': 5, 'train_loss': 1.3341075867041945, 'cal_score': 0.92, 'direct_iia': 0.985, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.92}
+[GDAS O3_swap L0] {'epoch': 6, 'train_loss': 1.286330189559376, 'cal_score': 0.92, 'direct_iia': 0.98, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.92}
+[GDAS O3_swap L0] {'epoch': 7, 'train_loss': 1.1584290540136863, 'cal_score': 0.925, 'direct_iia': 0.975, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.925}
+[GDAS O3_swap L0] {'epoch': 8, 'train_loss': 1.1179679462325294, 'cal_score': 0.925, 'direct_iia': 0.985, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.925}
+[GDAS O3_swap L0] {'epoch': 9, 'train_loss': 1.0702099520340562, 'cal_score': 0.925, 'direct_iia': 0.98, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.925}
+[GDAS O3_swap L0] {'epoch': 10, 'train_loss': 1.067759769372642, 'cal_score': 0.94, 'direct_iia': 0.985, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.94}
+[CACHE SAVE] O3_swap L0 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O3_swap_L0/e06a44348789a7b9eee64a326dca73ce2c36f4241a3d3c3a38fb4bf3341d263d/das.pt
+[READOUT] O3_swap L0 cal=1.0000
+[DONE] original O1L0_O2L0_O3L0_QL8_APL10_ATL24 {'train': 5, 'train_hit': 0, 'readout': 5, 'readout_hit': 0, 'eval': 162, 'eval_hit': 48, 'legacy_train_hit': 0, 'legacy_readout_hit': 79, 'legacy_eval_hit': 42}
+[REUSE OLD READOUT] AT 24
+[GDAS AP L14] {'epoch': 1, 'train_loss': 7.530708233593032, 'cal_score': 0.805, 'direct_iia': 0.805, 'AT_after_AP': 0.815, 'Y_via_AT_replay': 0.83}
+[GDAS AP L14] {'epoch': 2, 'train_loss': 2.076182692892617, 'cal_score': 0.86, 'direct_iia': 0.86, 'AT_after_AP': 0.86, 'Y_via_AT_replay': 0.88}
+[GDAS AP L14] {'epoch': 3, 'train_loss': 0.8345835980874108, 'cal_score': 0.885, 'direct_iia': 0.885, 'AT_after_AP': 0.9, 'Y_via_AT_replay': 0.905}
+[GDAS AP L14] {'epoch': 4, 'train_loss': 0.5596949368064815, 'cal_score': 0.93, 'direct_iia': 0.93, 'AT_after_AP': 0.94, 'Y_via_AT_replay': 0.93}
+[GDAS AP L14] {'epoch': 5, 'train_loss': 0.27942675721698834, 'cal_score': 0.93, 'direct_iia': 0.93, 'AT_after_AP': 0.945, 'Y_via_AT_replay': 0.93}
+[GDAS AP L14] {'epoch': 6, 'train_loss': 0.18424032895571144, 'cal_score': 0.9, 'direct_iia': 0.9, 'AT_after_AP': 0.935, 'Y_via_AT_replay': 0.925}
+[GDAS AP L14] {'epoch': 7, 'train_loss': 0.1116455567983212, 'cal_score': 0.9, 'direct_iia': 0.9, 'AT_after_AP': 0.925, 'Y_via_AT_replay': 0.925}
+[GDAS AP L14] {'epoch': 8, 'train_loss': 0.08535435564132968, 'cal_score': 0.895, 'direct_iia': 0.895, 'AT_after_AP': 0.915, 'Y_via_AT_replay': 0.93}
+[GDAS AP L14] {'epoch': 9, 'train_loss': 0.07122500301920809, 'cal_score': 0.89, 'direct_iia': 0.89, 'AT_after_AP': 0.905, 'Y_via_AT_replay': 0.92}
+[GDAS AP L14] {'epoch': 10, 'train_loss': 0.0612735040678308, 'cal_score': 0.885, 'direct_iia': 0.885, 'AT_after_AP': 0.9, 'Y_via_AT_replay': 0.905}
+[CACHE SAVE] AP L14 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/AP_L14/c1e6d86becab9649f9acc596187f728c4a417572831a6d8b5a68f4b6a0ff2937/das.pt
+[READOUT] AP L14 cal=1.0000
+[GDAS Q L8] {'epoch': 1, 'train_loss': 4.871583024635911, 'cal_score': 0.62, 'direct_iia': 0.82, 'AP_after_Q': 0.93, 'Y_via_AP_replay': 0.62}
+[GDAS Q L8] {'epoch': 2, 'train_loss': 3.153988479487598, 'cal_score': 0.63, 'direct_iia': 0.86, 'AP_after_Q': 0.965, 'Y_via_AP_replay': 0.63}
+[GDAS Q L8] {'epoch': 3, 'train_loss': 2.6144407513714394, 'cal_score': 0.66, 'direct_iia': 0.85, 'AP_after_Q': 0.97, 'Y_via_AP_replay': 0.66}
+[GDAS Q L8] {'epoch': 4, 'train_loss': 2.3888390851172154, 'cal_score': 0.68, 'direct_iia': 0.87, 'AP_after_Q': 0.98, 'Y_via_AP_replay': 0.68}
+[GDAS Q L8] {'epoch': 5, 'train_loss': 2.203074457149487, 'cal_score': 0.695, 'direct_iia': 0.885, 'AP_after_Q': 0.98, 'Y_via_AP_replay': 0.695}
+[GDAS Q L8] {'epoch': 6, 'train_loss': 2.1842305326391944, 'cal_score': 0.705, 'direct_iia': 0.875, 'AP_after_Q': 0.99, 'Y_via_AP_replay': 0.705}
+[GDAS Q L8] {'epoch': 7, 'train_loss': 2.097504864016082, 'cal_score': 0.69, 'direct_iia': 0.875, 'AP_after_Q': 0.98, 'Y_via_AP_replay': 0.69}
+[GDAS Q L8] {'epoch': 8, 'train_loss': 2.065005336960312, 'cal_score': 0.685, 'direct_iia': 0.87, 'AP_after_Q': 0.98, 'Y_via_AP_replay': 0.685}
+[GDAS Q L8] {'epoch': 9, 'train_loss': 2.0298281704843975, 'cal_score': 0.705, 'direct_iia': 0.85, 'AP_after_Q': 0.98, 'Y_via_AP_replay': 0.705}
+[GDAS Q L8] {'epoch': 10, 'train_loss': 2.0040075968776363, 'cal_score': 0.7, 'direct_iia': 0.875, 'AP_after_Q': 0.98, 'Y_via_AP_replay': 0.7}
+[CACHE SAVE] Q L8 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/Q_L8/42ce3327b9de76a08eb50f2c77832e0045c60e37868bb34f74ff2977dfb81c08/das.pt
+[READOUT] Q L8 cal=1.0000
+[GDAS O1_swap L0] {'epoch': 1, 'train_loss': 2.1650089373346417, 'cal_score': 0.945, 'direct_iia': 0.965, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.945}
+[GDAS O1_swap L0] {'epoch': 2, 'train_loss': 1.3424602574110032, 'cal_score': 0.95, 'direct_iia': 0.955, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.95}
+[GDAS O1_swap L0] {'epoch': 3, 'train_loss': 1.1476261435821653, 'cal_score': 0.95, 'direct_iia': 0.955, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.95}
+[GDAS O1_swap L0] {'epoch': 4, 'train_loss': 1.0433549605682493, 'cal_score': 0.955, 'direct_iia': 0.97, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.955}
+[GDAS O1_swap L0] {'epoch': 5, 'train_loss': 0.9667248210404068, 'cal_score': 0.955, 'direct_iia': 0.97, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.955}
+[GDAS O1_swap L0] {'epoch': 6, 'train_loss': 0.9478620802983642, 'cal_score': 0.94, 'direct_iia': 0.94, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.95}
+[GDAS O1_swap L0] {'epoch': 7, 'train_loss': 0.9573590411897749, 'cal_score': 0.955, 'direct_iia': 0.97, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.955}
+[GDAS O1_swap L0] {'epoch': 8, 'train_loss': 0.8854208015184849, 'cal_score': 0.95, 'direct_iia': 0.965, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.95}
+[GDAS O1_swap L0] {'epoch': 9, 'train_loss': 0.8725124587025493, 'cal_score': 0.96, 'direct_iia': 0.97, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.96}
+[GDAS O1_swap L0] {'epoch': 10, 'train_loss': 0.8085022325627506, 'cal_score': 0.97, 'direct_iia': 0.97, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.97}
+[CACHE SAVE] O1_swap L0 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O1_swap_L0/4cc929cafb1b6a9091d57319d2c8e22bab73bc92a3f238268eb98a96670f5d20/das.pt
+[READOUT] O1_swap L0 cal=1.0000
+[GDAS O2_swap L0] {'epoch': 1, 'train_loss': 2.4598385908827187, 'cal_score': 0.92, 'direct_iia': 0.94, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.92}
+[GDAS O2_swap L0] {'epoch': 2, 'train_loss': 1.5250185482390224, 'cal_score': 0.935, 'direct_iia': 0.96, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.935}
+[GDAS O2_swap L0] {'epoch': 3, 'train_loss': 1.38872618698515, 'cal_score': 0.945, 'direct_iia': 0.945, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.95}
+[GDAS O2_swap L0] {'epoch': 4, 'train_loss': 1.1865505576878785, 'cal_score': 0.96, 'direct_iia': 0.96, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.965}
+[GDAS O2_swap L0] {'epoch': 5, 'train_loss': 1.0742810657341033, 'cal_score': 0.955, 'direct_iia': 0.965, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.955}
+[GDAS O2_swap L0] {'epoch': 6, 'train_loss': 1.029334865109995, 'cal_score': 0.97, 'direct_iia': 0.97, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.98}
+[GDAS O2_swap L0] {'epoch': 7, 'train_loss': 1.0319121431652456, 'cal_score': 0.865, 'direct_iia': 0.865, 'Q_after_O2_swap': 0.92, 'Y_via_Q_replay': 0.875}
+[GDAS O2_swap L0] {'epoch': 8, 'train_loss': 1.355047345617786, 'cal_score': 0.98, 'direct_iia': 0.985, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.98}
+[GDAS O2_swap L0] {'epoch': 9, 'train_loss': 0.950363572044298, 'cal_score': 0.975, 'direct_iia': 0.985, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.975}
+[GDAS O2_swap L0] {'epoch': 10, 'train_loss': 0.9282329754438251, 'cal_score': 0.985, 'direct_iia': 0.985, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.985}
+[CACHE SAVE] O2_swap L0 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O2_swap_L0/304b22f8d797776e9129b07b97741b0ffcf85622ab1a3478fb7cfe93e4bf2311/das.pt
+[READOUT] O2_swap L0 cal=1.0000
+[GDAS O3_swap L0] {'epoch': 1, 'train_loss': 2.236708655711263, 'cal_score': 0.955, 'direct_iia': 0.955, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.96}
+[GDAS O3_swap L0] {'epoch': 2, 'train_loss': 1.502178637906909, 'cal_score': 0.905, 'direct_iia': 0.905, 'Q_after_O3_swap': 0.955, 'Y_via_Q_replay': 0.925}
+[GDAS O3_swap L0] {'epoch': 3, 'train_loss': 1.568751978147775, 'cal_score': 0.97, 'direct_iia': 0.97, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.975}
+[GDAS O3_swap L0] {'epoch': 4, 'train_loss': 1.1478628311678767, 'cal_score': 0.98, 'direct_iia': 0.98, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.98}
+[GDAS O3_swap L0] {'epoch': 5, 'train_loss': 1.0050543481949716, 'cal_score': 0.98, 'direct_iia': 0.99, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.98}
+[GDAS O3_swap L0] {'epoch': 6, 'train_loss': 0.9828582373308018, 'cal_score': 0.985, 'direct_iia': 0.985, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.985}
+[GDAS O3_swap L0] {'epoch': 7, 'train_loss': 0.9217864265106619, 'cal_score': 0.975, 'direct_iia': 0.99, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.975}
+[GDAS O3_swap L0] {'epoch': 8, 'train_loss': 0.8697535373317078, 'cal_score': 0.98, 'direct_iia': 0.985, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.98}
+[GDAS O3_swap L0] {'epoch': 9, 'train_loss': 0.8149682363215834, 'cal_score': 0.985, 'direct_iia': 0.99, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.985}
+[GDAS O3_swap L0] {'epoch': 10, 'train_loss': 0.8808930208487437, 'cal_score': 0.965, 'direct_iia': 0.985, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.965}
+[CACHE SAVE] O3_swap L0 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O3_swap_L0/e9251e3db73617a8aeceab2f1eb4be82b7d62aab22b222c8763d5abd2bf51fdf/das.pt
+[READOUT] O3_swap L0 cal=1.0000
+[DONE] original O1L0_O2L0_O3L0_QL8_APL14_ATL24 {'train': 10, 'train_hit': 0, 'readout': 10, 'readout_hit': 0, 'eval': 177, 'eval_hit': 48, 'legacy_train_hit': 0, 'legacy_readout_hit': 80, 'legacy_eval_hit': 45}
+[REUSE OLD READOUT] AT 24
+[REUSE] AP L10 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/AP_L10/bbbc1bd1906fa96f29220a5d0c751080bc923dbb3447fff0c72bf47428eeca61/das.pt
+[REUSE] Q L8 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/Q_L8/c87f7f63c9d8d72c3bf0c68bb9cbd999e4d6c7ec533b81abc9714ff3d3061680/das.pt
+[GDAS O1_swap L1] {'epoch': 1, 'train_loss': 3.4875972192175686, 'cal_score': 0.8, 'direct_iia': 0.95, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.8}
+[GDAS O1_swap L1] {'epoch': 2, 'train_loss': 2.079066342371516, 'cal_score': 0.83, 'direct_iia': 0.975, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.83}
+[GDAS O1_swap L1] {'epoch': 3, 'train_loss': 1.7592213364574127, 'cal_score': 0.835, 'direct_iia': 0.95, 'Q_after_O1_swap': 0.98, 'Y_via_Q_replay': 0.835}
+[GDAS O1_swap L1] {'epoch': 4, 'train_loss': 1.5840350904734806, 'cal_score': 0.855, 'direct_iia': 0.985, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.855}
+[GDAS O1_swap L1] {'epoch': 5, 'train_loss': 1.4245317711122334, 'cal_score': 0.87, 'direct_iia': 0.985, 'Q_after_O1_swap': 0.99, 'Y_via_Q_replay': 0.87}
+[GDAS O1_swap L1] {'epoch': 6, 'train_loss': 1.308169133218471, 'cal_score': 0.86, 'direct_iia': 0.97, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.86}
+[GDAS O1_swap L1] {'epoch': 7, 'train_loss': 1.2468098318844567, 'cal_score': 0.875, 'direct_iia': 0.975, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.875}
+[GDAS O1_swap L1] {'epoch': 8, 'train_loss': 1.2433369907247833, 'cal_score': 0.875, 'direct_iia': 0.98, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.875}
+[GDAS O1_swap L1] {'epoch': 9, 'train_loss': 1.1524217092758045, 'cal_score': 0.905, 'direct_iia': 0.975, 'Q_after_O1_swap': 0.985, 'Y_via_Q_replay': 0.905}
+[GDAS O1_swap L1] {'epoch': 10, 'train_loss': 1.1559043048787863, 'cal_score': 0.895, 'direct_iia': 0.975, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.895}
+[CACHE SAVE] O1_swap L1 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O1_swap_L1/c44ae896cca551fe06c2a21a08ce5dfad6f2eae4d0d9f782d20ac5aec73e0b16/das.pt
+[READOUT] O1_swap L1 cal=1.0000
+[GDAS O2_swap L1] {'epoch': 1, 'train_loss': 4.0849296508915725, 'cal_score': 0.73, 'direct_iia': 0.91, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.73}
+[GDAS O2_swap L1] {'epoch': 2, 'train_loss': 2.442554404246621, 'cal_score': 0.8, 'direct_iia': 0.915, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.8}
+[GDAS O2_swap L1] {'epoch': 3, 'train_loss': 2.0771409029280767, 'cal_score': 0.83, 'direct_iia': 0.96, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.83}
+[GDAS O2_swap L1] {'epoch': 4, 'train_loss': 1.7646600387163927, 'cal_score': 0.85, 'direct_iia': 0.965, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.85}
+[GDAS O2_swap L1] {'epoch': 5, 'train_loss': 1.5425537148839794, 'cal_score': 0.87, 'direct_iia': 0.955, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.87}
+[GDAS O2_swap L1] {'epoch': 6, 'train_loss': 1.481260797244031, 'cal_score': 0.875, 'direct_iia': 0.98, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.875}
+[GDAS O2_swap L1] {'epoch': 7, 'train_loss': 1.3870264808658976, 'cal_score': 0.885, 'direct_iia': 0.99, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.885}
+[GDAS O2_swap L1] {'epoch': 8, 'train_loss': 1.3384731503762304, 'cal_score': 0.895, 'direct_iia': 0.97, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.895}
+[GDAS O2_swap L1] {'epoch': 9, 'train_loss': 1.194617740015965, 'cal_score': 0.91, 'direct_iia': 0.975, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.91}
+[GDAS O2_swap L1] {'epoch': 10, 'train_loss': 1.1553727031080052, 'cal_score': 0.89, 'direct_iia': 0.98, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.89}
+[CACHE SAVE] O2_swap L1 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O2_swap_L1/6a19c00dd622d2984035ba419f45b0274e271bab0c874d8b10faac37bcd23ba5/das.pt
+[READOUT] O2_swap L1 cal=1.0000
+[GDAS O3_swap L1] {'epoch': 1, 'train_loss': 3.7520629534684122, 'cal_score': 0.77, 'direct_iia': 0.945, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.77}
+[GDAS O3_swap L1] {'epoch': 2, 'train_loss': 2.460820671520196, 'cal_score': 0.825, 'direct_iia': 0.955, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.825}
+[GDAS O3_swap L1] {'epoch': 3, 'train_loss': 2.0568026245292277, 'cal_score': 0.845, 'direct_iia': 0.965, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.845}
+[GDAS O3_swap L1] {'epoch': 4, 'train_loss': 1.8115655003208666, 'cal_score': 0.88, 'direct_iia': 0.965, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.88}
+[GDAS O3_swap L1] {'epoch': 5, 'train_loss': 1.6302297454560175, 'cal_score': 0.9, 'direct_iia': 0.98, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.9}
+[GDAS O3_swap L1] {'epoch': 6, 'train_loss': 1.4902286677248775, 'cal_score': 0.9, 'direct_iia': 0.965, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.9}
+[GDAS O3_swap L1] {'epoch': 7, 'train_loss': 1.392278100522235, 'cal_score': 0.91, 'direct_iia': 0.965, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.91}
+[GDAS O3_swap L1] {'epoch': 8, 'train_loss': 1.3726084827864542, 'cal_score': 0.905, 'direct_iia': 0.955, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.905}
+[GDAS O3_swap L1] {'epoch': 9, 'train_loss': 1.3209172181133182, 'cal_score': 0.915, 'direct_iia': 0.965, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.915}
+[GDAS O3_swap L1] {'epoch': 10, 'train_loss': 1.213316604734864, 'cal_score': 0.915, 'direct_iia': 0.965, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.915}
+[CACHE SAVE] O3_swap L1 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O3_swap_L1/091d6d4bab75f2fcb88c706922b2eab0fc289d3e4a3b9e4919a9c2d18cd931c2/das.pt
+[READOUT] O3_swap L1 cal=1.0000
+[DONE] original O1L1_O2L1_O3L1_QL8_APL10_ATL24 {'train': 13, 'train_hit': 2, 'readout': 13, 'readout_hit': 0, 'eval': 186, 'eval_hit': 54, 'legacy_train_hit': 0, 'legacy_readout_hit': 81, 'legacy_eval_hit': 48}
+[REUSE OLD READOUT] AT 24
+[REUSE] AP L14 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/AP_L14/c1e6d86becab9649f9acc596187f728c4a417572831a6d8b5a68f4b6a0ff2937/das.pt
+[REUSE] Q L8 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/Q_L8/42ce3327b9de76a08eb50f2c77832e0045c60e37868bb34f74ff2977dfb81c08/das.pt
+[GDAS O1_swap L1] {'epoch': 1, 'train_loss': 3.0151488460972904, 'cal_score': 0.875, 'direct_iia': 0.95, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.875}
+[GDAS O1_swap L1] {'epoch': 2, 'train_loss': 1.6990880736336111, 'cal_score': 0.925, 'direct_iia': 0.965, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.925}
+[GDAS O1_swap L1] {'epoch': 3, 'train_loss': 1.407672159858048, 'cal_score': 0.91, 'direct_iia': 0.975, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.91}
+[GDAS O1_swap L1] {'epoch': 4, 'train_loss': 1.2827594752050937, 'cal_score': 0.93, 'direct_iia': 0.97, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.93}
+[GDAS O1_swap L1] {'epoch': 5, 'train_loss': 1.1753533664159477, 'cal_score': 0.935, 'direct_iia': 0.95, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.935}
+[GDAS O1_swap L1] {'epoch': 6, 'train_loss': 1.0429433086700737, 'cal_score': 0.955, 'direct_iia': 0.98, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.955}
+[GDAS O1_swap L1] {'epoch': 7, 'train_loss': 0.9769880628399551, 'cal_score': 0.96, 'direct_iia': 0.965, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.96}
+[GDAS O1_swap L1] {'epoch': 8, 'train_loss': 0.9841205588914455, 'cal_score': 0.945, 'direct_iia': 0.97, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.945}
+[GDAS O1_swap L1] {'epoch': 9, 'train_loss': 1.0585997442808002, 'cal_score': 0.945, 'direct_iia': 0.96, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.945}
+[GDAS O1_swap L1] {'epoch': 10, 'train_loss': 0.981384565923363, 'cal_score': 0.945, 'direct_iia': 0.965, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.945}
+[CACHE SAVE] O1_swap L1 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O1_swap_L1/e000355bccb2e3569d2090263bbdb15a445bada763562524254a3d4acb260fd3/das.pt
+[READOUT] O1_swap L1 cal=1.0000
+[GDAS O2_swap L1] {'epoch': 1, 'train_loss': 3.6343990959972143, 'cal_score': 0.89, 'direct_iia': 0.925, 'Q_after_O2_swap': 0.985, 'Y_via_Q_replay': 0.89}
+[GDAS O2_swap L1] {'epoch': 2, 'train_loss': 2.042097091600299, 'cal_score': 0.885, 'direct_iia': 0.965, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.885}
+[GDAS O2_swap L1] {'epoch': 3, 'train_loss': 1.5784507439658046, 'cal_score': 0.93, 'direct_iia': 0.975, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.93}
+[GDAS O2_swap L1] {'epoch': 4, 'train_loss': 1.3981347712129355, 'cal_score': 0.925, 'direct_iia': 0.975, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.925}
+[GDAS O2_swap L1] {'epoch': 5, 'train_loss': 1.1894448649138212, 'cal_score': 0.95, 'direct_iia': 0.99, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.95}
+[GDAS O2_swap L1] {'epoch': 6, 'train_loss': 1.08893049729988, 'cal_score': 0.935, 'direct_iia': 0.985, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.935}
+[GDAS O2_swap L1] {'epoch': 7, 'train_loss': 1.1814195738546551, 'cal_score': 0.95, 'direct_iia': 0.965, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.95}
+[GDAS O2_swap L1] {'epoch': 8, 'train_loss': 1.0655214340426027, 'cal_score': 0.965, 'direct_iia': 0.97, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.965}
+[GDAS O2_swap L1] {'epoch': 9, 'train_loss': 0.9263592626247555, 'cal_score': 0.965, 'direct_iia': 0.975, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.965}
+[GDAS O2_swap L1] {'epoch': 10, 'train_loss': 0.9245390727370978, 'cal_score': 0.97, 'direct_iia': 0.975, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.97}
+[CACHE SAVE] O2_swap L1 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O2_swap_L1/eb8fa0a6479bcaf5eba668484e52eae4dd1a59821d2e817339fc543862fc230f/das.pt
+[READOUT] O2_swap L1 cal=1.0000
+[GDAS O3_swap L1] {'epoch': 1, 'train_loss': 3.306103261113167, 'cal_score': 0.86, 'direct_iia': 0.97, 'Q_after_O3_swap': 0.99, 'Y_via_Q_replay': 0.86}
+[GDAS O3_swap L1] {'epoch': 2, 'train_loss': 1.9858543885499238, 'cal_score': 0.91, 'direct_iia': 0.97, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.91}
+[GDAS O3_swap L1] {'epoch': 3, 'train_loss': 1.5540542816743255, 'cal_score': 0.94, 'direct_iia': 0.965, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.94}
+[GDAS O3_swap L1] {'epoch': 4, 'train_loss': 1.3542842381261289, 'cal_score': 0.94, 'direct_iia': 0.97, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.94}
+[GDAS O3_swap L1] {'epoch': 5, 'train_loss': 1.2163588379882275, 'cal_score': 0.97, 'direct_iia': 0.975, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.97}
+[GDAS O3_swap L1] {'epoch': 6, 'train_loss': 1.0573525626119227, 'cal_score': 0.965, 'direct_iia': 0.985, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.965}
+[GDAS O3_swap L1] {'epoch': 7, 'train_loss': 1.0519093192555011, 'cal_score': 0.955, 'direct_iia': 0.985, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.955}
+[GDAS O3_swap L1] {'epoch': 8, 'train_loss': 1.027163380905986, 'cal_score': 0.96, 'direct_iia': 0.965, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.96}
+[GDAS O3_swap L1] {'epoch': 9, 'train_loss': 1.0251276266388596, 'cal_score': 0.955, 'direct_iia': 0.975, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.955}
+[GDAS O3_swap L1] {'epoch': 10, 'train_loss': 1.0196073795575649, 'cal_score': 0.955, 'direct_iia': 0.98, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.955}
+[CACHE SAVE] O3_swap L1 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O3_swap_L1/36d3c75c9945bb59253d3383c23e79fe6f8a61b9987a7e8b617cacac90687dca/das.pt
+[READOUT] O3_swap L1 cal=1.0000
+[DONE] original O1L1_O2L1_O3L1_QL8_APL14_ATL24 {'train': 16, 'train_hit': 4, 'readout': 16, 'readout_hit': 0, 'eval': 195, 'eval_hit': 60, 'legacy_train_hit': 0, 'legacy_readout_hit': 82, 'legacy_eval_hit': 51}
+[REUSE OLD READOUT] AT 24
+[REUSE] AP L10 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/AP_L10/bbbc1bd1906fa96f29220a5d0c751080bc923dbb3447fff0c72bf47428eeca61/das.pt
+[REUSE] Q L8 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/Q_L8/c87f7f63c9d8d72c3bf0c68bb9cbd999e4d6c7ec533b81abc9714ff3d3061680/das.pt
+[GDAS O1_swap L2] {'epoch': 1, 'train_loss': 3.29727970787324, 'cal_score': 0.815, 'direct_iia': 0.96, 'Q_after_O1_swap': 0.99, 'Y_via_Q_replay': 0.815}
+[GDAS O1_swap L2] {'epoch': 2, 'train_loss': 1.8490923506952823, 'cal_score': 0.85, 'direct_iia': 0.965, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.85}
+[GDAS O1_swap L2] {'epoch': 3, 'train_loss': 1.7021095801144839, 'cal_score': 0.855, 'direct_iia': 0.98, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.855}
+[GDAS O1_swap L2] {'epoch': 4, 'train_loss': 1.5784078843984752, 'cal_score': 0.86, 'direct_iia': 0.975, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.86}
+[GDAS O1_swap L2] {'epoch': 5, 'train_loss': 1.3848825357668102, 'cal_score': 0.885, 'direct_iia': 0.98, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.885}
+[GDAS O1_swap L2] {'epoch': 6, 'train_loss': 1.255648398299236, 'cal_score': 0.87, 'direct_iia': 0.985, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.87}
+[GDAS O1_swap L2] {'epoch': 7, 'train_loss': 1.2939908562670461, 'cal_score': 0.88, 'direct_iia': 0.975, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.88}
+[GDAS O1_swap L2] {'epoch': 8, 'train_loss': 1.2125855187769048, 'cal_score': 0.89, 'direct_iia': 0.975, 'Q_after_O1_swap': 0.985, 'Y_via_Q_replay': 0.89}
+[GDAS O1_swap L2] {'epoch': 9, 'train_loss': 1.1066774152452126, 'cal_score': 0.895, 'direct_iia': 0.98, 'Q_after_O1_swap': 0.98, 'Y_via_Q_replay': 0.895}
+[GDAS O1_swap L2] {'epoch': 10, 'train_loss': 1.1051270687323995, 'cal_score': 0.9, 'direct_iia': 0.965, 'Q_after_O1_swap': 0.985, 'Y_via_Q_replay': 0.9}
+[CACHE SAVE] O1_swap L2 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O1_swap_L2/44f37979c8d500de5355861868efe4e428c7061c5d5cda892670ced896c24718/das.pt
+[READOUT] O1_swap L2 cal=1.0000
+[GDAS O2_swap L2] {'epoch': 1, 'train_loss': 3.7198554501030596, 'cal_score': 0.76, 'direct_iia': 0.925, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.76}
+[GDAS O2_swap L2] {'epoch': 2, 'train_loss': 2.2611697073560206, 'cal_score': 0.8, 'direct_iia': 0.94, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.8}
+[GDAS O2_swap L2] {'epoch': 3, 'train_loss': 1.8915282512665725, 'cal_score': 0.87, 'direct_iia': 0.96, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.87}
+[GDAS O2_swap L2] {'epoch': 4, 'train_loss': 1.608317902002018, 'cal_score': 0.885, 'direct_iia': 0.965, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.885}
+[GDAS O2_swap L2] {'epoch': 5, 'train_loss': 1.4608529159240424, 'cal_score': 0.88, 'direct_iia': 0.965, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.88}
+[GDAS O2_swap L2] {'epoch': 6, 'train_loss': 1.4413723607198334, 'cal_score': 0.88, 'direct_iia': 0.945, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.88}
+[GDAS O2_swap L2] {'epoch': 7, 'train_loss': 1.3453747374017258, 'cal_score': 0.89, 'direct_iia': 0.955, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.89}
+[GDAS O2_swap L2] {'epoch': 8, 'train_loss': 1.3773520886385813, 'cal_score': 0.895, 'direct_iia': 0.955, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.895}
+[GDAS O2_swap L2] {'epoch': 9, 'train_loss': 1.2851382163295058, 'cal_score': 0.92, 'direct_iia': 0.96, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.92}
+[GDAS O2_swap L2] {'epoch': 10, 'train_loss': 1.1322271355311386, 'cal_score': 0.92, 'direct_iia': 0.975, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.92}
+[CACHE SAVE] O2_swap L2 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O2_swap_L2/2098799e37426871ff0361bd1876b5fa2574356f025a280ac4b7ed43c2567338/das.pt
+[READOUT] O2_swap L2 cal=1.0000
+[GDAS O3_swap L2] {'epoch': 1, 'train_loss': 3.665458404906094, 'cal_score': 0.775, 'direct_iia': 0.955, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.775}
+[GDAS O3_swap L2] {'epoch': 2, 'train_loss': 2.3305780135095118, 'cal_score': 0.83, 'direct_iia': 0.965, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.83}
+[GDAS O3_swap L2] {'epoch': 3, 'train_loss': 2.0358453191723673, 'cal_score': 0.86, 'direct_iia': 0.97, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.86}
+[GDAS O3_swap L2] {'epoch': 4, 'train_loss': 1.7444528694963082, 'cal_score': 0.88, 'direct_iia': 0.975, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.88}
+[GDAS O3_swap L2] {'epoch': 5, 'train_loss': 1.595962947595399, 'cal_score': 0.875, 'direct_iia': 0.975, 'Q_after_O3_swap': 0.99, 'Y_via_Q_replay': 0.875}
+[GDAS O3_swap L2] {'epoch': 6, 'train_loss': 1.5155955513799564, 'cal_score': 0.905, 'direct_iia': 0.985, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.905}
+[GDAS O3_swap L2] {'epoch': 7, 'train_loss': 1.3734897922398523, 'cal_score': 0.885, 'direct_iia': 0.985, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.885}
+[GDAS O3_swap L2] {'epoch': 8, 'train_loss': 1.3196383376675658, 'cal_score': 0.9, 'direct_iia': 0.98, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.9}
+[GDAS O3_swap L2] {'epoch': 9, 'train_loss': 1.2776225284859537, 'cal_score': 0.895, 'direct_iia': 0.98, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.895}
+[GDAS O3_swap L2] {'epoch': 10, 'train_loss': 1.2628385048022028, 'cal_score': 0.9, 'direct_iia': 0.98, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.9}
+[CACHE SAVE] O3_swap L2 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O3_swap_L2/0fc1729ff9265b8c5e11fcd142ed262c6bf40da1154d6144b4bcaa2aa4a91667/das.pt
+[READOUT] O3_swap L2 cal=1.0000
+[DONE] original O1L2_O2L2_O3L2_QL8_APL10_ATL24 {'train': 19, 'train_hit': 6, 'readout': 19, 'readout_hit': 0, 'eval': 204, 'eval_hit': 66, 'legacy_train_hit': 0, 'legacy_readout_hit': 83, 'legacy_eval_hit': 54}
+[REUSE OLD READOUT] AT 24
+[REUSE] AP L14 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/AP_L14/c1e6d86becab9649f9acc596187f728c4a417572831a6d8b5a68f4b6a0ff2937/das.pt
+[REUSE] Q L8 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/Q_L8/42ce3327b9de76a08eb50f2c77832e0045c60e37868bb34f74ff2977dfb81c08/das.pt
+[GDAS O1_swap L2] {'epoch': 1, 'train_loss': 2.832456414923072, 'cal_score': 0.915, 'direct_iia': 0.965, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.915}
+[GDAS O1_swap L2] {'epoch': 2, 'train_loss': 1.5968499175459145, 'cal_score': 0.92, 'direct_iia': 0.98, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.92}
+[GDAS O1_swap L2] {'epoch': 3, 'train_loss': 1.3274480232037604, 'cal_score': 0.915, 'direct_iia': 0.965, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.915}
+[GDAS O1_swap L2] {'epoch': 4, 'train_loss': 1.2262771880254149, 'cal_score': 0.945, 'direct_iia': 0.975, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.945}
+[GDAS O1_swap L2] {'epoch': 5, 'train_loss': 1.0906313339434563, 'cal_score': 0.95, 'direct_iia': 0.975, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.95}
+[GDAS O1_swap L2] {'epoch': 6, 'train_loss': 0.967688015345484, 'cal_score': 0.965, 'direct_iia': 0.98, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.965}
+[GDAS O1_swap L2] {'epoch': 7, 'train_loss': 0.9880689986236394, 'cal_score': 0.965, 'direct_iia': 0.965, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.965}
+[GDAS O1_swap L2] {'epoch': 8, 'train_loss': 0.9425231046415865, 'cal_score': 0.96, 'direct_iia': 0.985, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.96}
+[GDAS O1_swap L2] {'epoch': 9, 'train_loss': 0.9532193120755256, 'cal_score': 0.965, 'direct_iia': 0.975, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.965}
+[GDAS O1_swap L2] {'epoch': 10, 'train_loss': 0.8739440381154417, 'cal_score': 0.975, 'direct_iia': 0.975, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.98}
+[CACHE SAVE] O1_swap L2 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O1_swap_L2/a0a876b949aa65f0a01f16646efd879fbb3000b02d8f334ffcc3ed5c39225c3c/das.pt
+[READOUT] O1_swap L2 cal=1.0000
+[GDAS O2_swap L2] {'epoch': 1, 'train_loss': 3.165217582322657, 'cal_score': 0.875, 'direct_iia': 0.935, 'Q_after_O2_swap': 0.99, 'Y_via_Q_replay': 0.875}
+[GDAS O2_swap L2] {'epoch': 2, 'train_loss': 1.8965431324020028, 'cal_score': 0.895, 'direct_iia': 0.945, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.895}
+[GDAS O2_swap L2] {'epoch': 3, 'train_loss': 1.5213067741692066, 'cal_score': 0.93, 'direct_iia': 0.965, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.93}
+[GDAS O2_swap L2] {'epoch': 4, 'train_loss': 1.3145292997173965, 'cal_score': 0.925, 'direct_iia': 0.955, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.925}
+[GDAS O2_swap L2] {'epoch': 5, 'train_loss': 1.2263602306135, 'cal_score': 0.955, 'direct_iia': 0.96, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.955}
+[GDAS O2_swap L2] {'epoch': 6, 'train_loss': 1.1720145785622298, 'cal_score': 0.95, 'direct_iia': 0.975, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.95}
+[GDAS O2_swap L2] {'epoch': 7, 'train_loss': 1.1230590771324933, 'cal_score': 0.95, 'direct_iia': 0.95, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.97}
+[GDAS O2_swap L2] {'epoch': 8, 'train_loss': 1.0502587091270834, 'cal_score': 0.945, 'direct_iia': 0.97, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.945}
+[GDAS O2_swap L2] {'epoch': 9, 'train_loss': 0.9881378079205752, 'cal_score': 0.97, 'direct_iia': 0.985, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.97}
+[GDAS O2_swap L2] {'epoch': 10, 'train_loss': 0.9861754143051803, 'cal_score': 0.97, 'direct_iia': 0.97, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.97}
+[CACHE SAVE] O2_swap L2 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O2_swap_L2/53d6a0c3fb4028128326800a57965acb34d287cb84c3321dfaf6d6e952203395/das.pt
+[READOUT] O2_swap L2 cal=1.0000
+[GDAS O3_swap L2] {'epoch': 1, 'train_loss': 3.2605089078843594, 'cal_score': 0.895, 'direct_iia': 0.955, 'Q_after_O3_swap': 0.99, 'Y_via_Q_replay': 0.895}
+[GDAS O3_swap L2] {'epoch': 2, 'train_loss': 1.909666046500206, 'cal_score': 0.94, 'direct_iia': 0.955, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.94}
+[GDAS O3_swap L2] {'epoch': 3, 'train_loss': 1.5808205815404655, 'cal_score': 0.945, 'direct_iia': 0.96, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.945}
+[GDAS O3_swap L2] {'epoch': 4, 'train_loss': 1.3772415480948985, 'cal_score': 0.94, 'direct_iia': 0.97, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.94}
+[GDAS O3_swap L2] {'epoch': 5, 'train_loss': 1.2120702058076858, 'cal_score': 0.955, 'direct_iia': 0.975, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.955}
+[GDAS O3_swap L2] {'epoch': 6, 'train_loss': 1.2343085016123951, 'cal_score': 0.945, 'direct_iia': 0.965, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.945}
+[GDAS O3_swap L2] {'epoch': 7, 'train_loss': 1.1250411964021623, 'cal_score': 0.96, 'direct_iia': 0.97, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.96}
+[GDAS O3_swap L2] {'epoch': 8, 'train_loss': 1.0293977206293494, 'cal_score': 0.955, 'direct_iia': 0.96, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.955}
+[GDAS O3_swap L2] {'epoch': 9, 'train_loss': 0.9468836395442486, 'cal_score': 0.955, 'direct_iia': 0.965, 'Q_after_O3_swap': 0.995, 'Y_via_Q_replay': 0.955}
+[GDAS O3_swap L2] {'epoch': 10, 'train_loss': 0.9440416649729013, 'cal_score': 0.96, 'direct_iia': 0.96, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.965}
+[CACHE SAVE] O3_swap L2 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O3_swap_L2/1add93de46eddc4647d5ec65ba8fa52675ebd244d6d3fb952379ae49ec0706cb/das.pt
+[READOUT] O3_swap L2 cal=1.0000
+[DONE] original O1L2_O2L2_O3L2_QL8_APL14_ATL24 {'train': 22, 'train_hit': 8, 'readout': 22, 'readout_hit': 0, 'eval': 213, 'eval_hit': 72, 'legacy_train_hit': 0, 'legacy_readout_hit': 84, 'legacy_eval_hit': 57}
+[REUSE OLD READOUT] AT 24
+[REUSE] AP L10 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/AP_L10/bbbc1bd1906fa96f29220a5d0c751080bc923dbb3447fff0c72bf47428eeca61/das.pt
+[REUSE] Q L8 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/Q_L8/c87f7f63c9d8d72c3bf0c68bb9cbd999e4d6c7ec533b81abc9714ff3d3061680/das.pt
+[GDAS O1_swap L3] {'epoch': 1, 'train_loss': 3.654967949129641, 'cal_score': 0.79, 'direct_iia': 0.935, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.79}
+[GDAS O1_swap L3] {'epoch': 2, 'train_loss': 1.9093184349243528, 'cal_score': 0.835, 'direct_iia': 0.945, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.835}
+[GDAS O1_swap L3] {'epoch': 3, 'train_loss': 1.6980506871221588, 'cal_score': 0.83, 'direct_iia': 0.95, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.83}
+[GDAS O1_swap L3] {'epoch': 4, 'train_loss': 1.587288918006234, 'cal_score': 0.87, 'direct_iia': 0.965, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.87}
+[GDAS O1_swap L3] {'epoch': 5, 'train_loss': 1.3752385111665353, 'cal_score': 0.87, 'direct_iia': 0.96, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.87}
+[GDAS O1_swap L3] {'epoch': 6, 'train_loss': 1.2257152596965897, 'cal_score': 0.88, 'direct_iia': 0.955, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.88}
+[GDAS O1_swap L3] {'epoch': 7, 'train_loss': 1.1584518398810177, 'cal_score': 0.885, 'direct_iia': 0.965, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.885}
+[GDAS O1_swap L3] {'epoch': 8, 'train_loss': 1.1474536242103204, 'cal_score': 0.89, 'direct_iia': 0.95, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.89}
+[GDAS O1_swap L3] {'epoch': 9, 'train_loss': 1.0971885258727707, 'cal_score': 0.885, 'direct_iia': 0.965, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.885}
+[GDAS O1_swap L3] {'epoch': 10, 'train_loss': 1.1474246436101385, 'cal_score': 0.88, 'direct_iia': 0.955, 'Q_after_O1_swap': 0.98, 'Y_via_Q_replay': 0.88}
+[CACHE SAVE] O1_swap L3 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O1_swap_L3/ae89f540da07781f9e96c5873359b29ca7d6343125cd117bc8a4b0c7d8cca7aa/das.pt
+[READOUT] O1_swap L3 cal=1.0000
+[GDAS O2_swap L3] {'epoch': 1, 'train_loss': 4.217261311840266, 'cal_score': 0.685, 'direct_iia': 0.925, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.685}
+[GDAS O2_swap L3] {'epoch': 2, 'train_loss': 2.393123058122583, 'cal_score': 0.81, 'direct_iia': 0.94, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.81}
+[GDAS O2_swap L3] {'epoch': 3, 'train_loss': 1.9639259714935906, 'cal_score': 0.84, 'direct_iia': 0.935, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.84}
+[GDAS O2_swap L3] {'epoch': 4, 'train_loss': 1.65964458660339, 'cal_score': 0.83, 'direct_iia': 0.955, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.83}
+[GDAS O2_swap L3] {'epoch': 5, 'train_loss': 1.4878857083432377, 'cal_score': 0.855, 'direct_iia': 0.945, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.855}
+[GDAS O2_swap L3] {'epoch': 6, 'train_loss': 1.359433472395176, 'cal_score': 0.88, 'direct_iia': 0.965, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.88}
+[GDAS O2_swap L3] {'epoch': 7, 'train_loss': 1.3106395056098699, 'cal_score': 0.865, 'direct_iia': 0.94, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.865}
+[GDAS O2_swap L3] {'epoch': 8, 'train_loss': 1.28631764587597, 'cal_score': 0.87, 'direct_iia': 0.93, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.87}
+[GDAS O2_swap L3] {'epoch': 9, 'train_loss': 1.1859215273940935, 'cal_score': 0.86, 'direct_iia': 0.96, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.86}
+[GDAS O2_swap L3] {'epoch': 10, 'train_loss': 1.1189962344721425, 'cal_score': 0.875, 'direct_iia': 0.96, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.875}
+[CACHE SAVE] O2_swap L3 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O2_swap_L3/80c38a0e5fe90628bdba9011e0e921d04c9af036f9622193184f42abce0ed901/das.pt
+[READOUT] O2_swap L3 cal=1.0000
+[GDAS O3_swap L3] {'epoch': 1, 'train_loss': 4.149317238358781, 'cal_score': 0.735, 'direct_iia': 0.935, 'Q_after_O3_swap': 0.99, 'Y_via_Q_replay': 0.735}
+[GDAS O3_swap L3] {'epoch': 2, 'train_loss': 2.5046461734641343, 'cal_score': 0.81, 'direct_iia': 0.955, 'Q_after_O3_swap': 0.99, 'Y_via_Q_replay': 0.81}
+[GDAS O3_swap L3] {'epoch': 3, 'train_loss': 2.042047559847124, 'cal_score': 0.83, 'direct_iia': 0.96, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.83}
+[GDAS O3_swap L3] {'epoch': 4, 'train_loss': 1.727178658603225, 'cal_score': 0.845, 'direct_iia': 0.98, 'Q_after_O3_swap': 0.985, 'Y_via_Q_replay': 0.845}
+[GDAS O3_swap L3] {'epoch': 5, 'train_loss': 1.5542940683104098, 'cal_score': 0.83, 'direct_iia': 0.975, 'Q_after_O3_swap': 0.985, 'Y_via_Q_replay': 0.83}
+[GDAS O3_swap L3] {'epoch': 6, 'train_loss': 1.3984225661470555, 'cal_score': 0.86, 'direct_iia': 0.965, 'Q_after_O3_swap': 0.985, 'Y_via_Q_replay': 0.86}
+[GDAS O3_swap L3] {'epoch': 7, 'train_loss': 1.317634136718698, 'cal_score': 0.855, 'direct_iia': 0.98, 'Q_after_O3_swap': 0.99, 'Y_via_Q_replay': 0.855}
+[GDAS O3_swap L3] {'epoch': 8, 'train_loss': 1.2661425665020942, 'cal_score': 0.83, 'direct_iia': 0.98, 'Q_after_O3_swap': 0.975, 'Y_via_Q_replay': 0.83}
+[GDAS O3_swap L3] {'epoch': 9, 'train_loss': 1.2086935025150887, 'cal_score': 0.865, 'direct_iia': 0.975, 'Q_after_O3_swap': 0.98, 'Y_via_Q_replay': 0.865}
+[GDAS O3_swap L3] {'epoch': 10, 'train_loss': 1.2114945916901343, 'cal_score': 0.865, 'direct_iia': 0.98, 'Q_after_O3_swap': 0.965, 'Y_via_Q_replay': 0.865}
+[CACHE SAVE] O3_swap L3 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O3_swap_L3/7d90ef57c268b222b8600fc49a4ba0362535c221b0e873d2dfc4f4565535e0ee/das.pt
+[READOUT] O3_swap L3 cal=1.0000
+[DONE] original O1L3_O2L3_O3L3_QL8_APL10_ATL24 {'train': 25, 'train_hit': 10, 'readout': 25, 'readout_hit': 0, 'eval': 222, 'eval_hit': 78, 'legacy_train_hit': 0, 'legacy_readout_hit': 85, 'legacy_eval_hit': 60}
+[REUSE OLD READOUT] AT 24
+[REUSE] AP L14 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/AP_L14/c1e6d86becab9649f9acc596187f728c4a417572831a6d8b5a68f4b6a0ff2937/das.pt
+[REUSE] Q L8 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/Q_L8/42ce3327b9de76a08eb50f2c77832e0045c60e37868bb34f74ff2977dfb81c08/das.pt
+[GDAS O1_swap L3] {'epoch': 1, 'train_loss': 3.2400146513432264, 'cal_score': 0.88, 'direct_iia': 0.96, 'Q_after_O1_swap': 0.985, 'Y_via_Q_replay': 0.88}
+[GDAS O1_swap L3] {'epoch': 2, 'train_loss': 1.6612946320697666, 'cal_score': 0.925, 'direct_iia': 0.96, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.925}
+[GDAS O1_swap L3] {'epoch': 3, 'train_loss': 1.375758104659617, 'cal_score': 0.935, 'direct_iia': 0.94, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.935}
+[GDAS O1_swap L3] {'epoch': 4, 'train_loss': 1.2295266207307578, 'cal_score': 0.93, 'direct_iia': 0.965, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.93}
+[GDAS O1_swap L3] {'epoch': 5, 'train_loss': 1.0476969056762755, 'cal_score': 0.925, 'direct_iia': 0.96, 'Q_after_O1_swap': 0.985, 'Y_via_Q_replay': 0.925}
+[GDAS O1_swap L3] {'epoch': 6, 'train_loss': 0.9992998737841845, 'cal_score': 0.94, 'direct_iia': 0.96, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.94}
+[GDAS O1_swap L3] {'epoch': 7, 'train_loss': 0.9519850151147693, 'cal_score': 0.955, 'direct_iia': 0.955, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.96}
+[GDAS O1_swap L3] {'epoch': 8, 'train_loss': 0.9757458788901567, 'cal_score': 0.925, 'direct_iia': 0.925, 'Q_after_O1_swap': 0.99, 'Y_via_Q_replay': 0.955}
+[GDAS O1_swap L3] {'epoch': 9, 'train_loss': 0.9673268436081708, 'cal_score': 0.945, 'direct_iia': 0.945, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.965}
+[GDAS O1_swap L3] {'epoch': 10, 'train_loss': 0.9244266012730077, 'cal_score': 0.935, 'direct_iia': 0.945, 'Q_after_O1_swap': 1.0, 'Y_via_Q_replay': 0.935}
+[CACHE SAVE] O1_swap L3 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O1_swap_L3/739c729405e7f180f060d29becd47ee6c9f637555292feb815ddaa4bd1fdf080/das.pt
+[READOUT] O1_swap L3 cal=1.0000
+[GDAS O2_swap L3] {'epoch': 1, 'train_loss': 3.708459620475769, 'cal_score': 0.83, 'direct_iia': 0.91, 'Q_after_O2_swap': 0.97, 'Y_via_Q_replay': 0.83}
+[GDAS O2_swap L3] {'epoch': 2, 'train_loss': 1.9896269178390502, 'cal_score': 0.87, 'direct_iia': 0.93, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.87}
+[GDAS O2_swap L3] {'epoch': 3, 'train_loss': 1.5361971792951226, 'cal_score': 0.905, 'direct_iia': 0.935, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.905}
+[GDAS O2_swap L3] {'epoch': 4, 'train_loss': 1.346777177453041, 'cal_score': 0.925, 'direct_iia': 0.935, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.925}
+[GDAS O2_swap L3] {'epoch': 5, 'train_loss': 1.1880453532002866, 'cal_score': 0.92, 'direct_iia': 0.92, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.92}
+[GDAS O2_swap L3] {'epoch': 6, 'train_loss': 1.119611225053668, 'cal_score': 0.935, 'direct_iia': 0.95, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.935}
+[GDAS O2_swap L3] {'epoch': 7, 'train_loss': 1.0576411344110965, 'cal_score': 0.935, 'direct_iia': 0.94, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.935}
+[GDAS O2_swap L3] {'epoch': 8, 'train_loss': 1.0103413315303624, 'cal_score': 0.93, 'direct_iia': 0.93, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.93}
+[GDAS O2_swap L3] {'epoch': 9, 'train_loss': 0.9565135613083839, 'cal_score': 0.925, 'direct_iia': 0.925, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.945}
+[GDAS O2_swap L3] {'epoch': 10, 'train_loss': 1.0299022386129946, 'cal_score': 0.93, 'direct_iia': 0.93, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.935}
+[CACHE SAVE] O2_swap L3 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O2_swap_L3/92489b0ee0334ec7c0b35e5344d7d320a64bb5c48efdc25e9d459b7a9db6065f/das.pt
+[READOUT] O2_swap L3 cal=1.0000
+[GDAS O3_swap L3] {'epoch': 1, 'train_loss': 3.667285413965583, 'cal_score': 0.855, 'direct_iia': 0.925, 'Q_after_O3_swap': 0.975, 'Y_via_Q_replay': 0.855}
+[GDAS O3_swap L3] {'epoch': 2, 'train_loss': 2.0551883191615343, 'cal_score': 0.885, 'direct_iia': 0.95, 'Q_after_O3_swap': 0.985, 'Y_via_Q_replay': 0.885}
+[GDAS O3_swap L3] {'epoch': 3, 'train_loss': 1.6358102329447866, 'cal_score': 0.895, 'direct_iia': 0.955, 'Q_after_O3_swap': 0.99, 'Y_via_Q_replay': 0.895}
+[GDAS O3_swap L3] {'epoch': 4, 'train_loss': 1.414109859056771, 'cal_score': 0.91, 'direct_iia': 0.97, 'Q_after_O3_swap': 1.0, 'Y_via_Q_replay': 0.91}
+[GDAS O3_swap L3] {'epoch': 5, 'train_loss': 1.2069645291753113, 'cal_score': 0.925, 'direct_iia': 0.95, 'Q_after_O3_swap': 0.99, 'Y_via_Q_replay': 0.925}
+[GDAS O3_swap L3] {'epoch': 6, 'train_loss': 1.1094454195909202, 'cal_score': 0.925, 'direct_iia': 0.98, 'Q_after_O3_swap': 0.99, 'Y_via_Q_replay': 0.925}
+[GDAS O3_swap L3] {'epoch': 7, 'train_loss': 1.0106691022682934, 'cal_score': 0.93, 'direct_iia': 0.955, 'Q_after_O3_swap': 0.985, 'Y_via_Q_replay': 0.93}
+[GDAS O3_swap L3] {'epoch': 8, 'train_loss': 0.9717777980025858, 'cal_score': 0.915, 'direct_iia': 0.96, 'Q_after_O3_swap': 0.99, 'Y_via_Q_replay': 0.915}
+[GDAS O3_swap L3] {'epoch': 9, 'train_loss': 0.9815401437692344, 'cal_score': 0.925, 'direct_iia': 0.955, 'Q_after_O3_swap': 0.985, 'Y_via_Q_replay': 0.925}
+[GDAS O3_swap L3] {'epoch': 10, 'train_loss': 0.9335906996484846, 'cal_score': 0.885, 'direct_iia': 0.95, 'Q_after_O3_swap': 0.98, 'Y_via_Q_replay': 0.885}
+[CACHE SAVE] O3_swap L3 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O3_swap_L3/a31d17858aa7dfa5560f31e2bf1fe327e186dfc1a8808356ca2b0283cc10474f/das.pt
+[READOUT] O3_swap L3 cal=1.0000
+[DONE] original O1L3_O2L3_O3L3_QL8_APL14_ATL24 {'train': 28, 'train_hit': 12, 'readout': 28, 'readout_hit': 0, 'eval': 231, 'eval_hit': 84, 'legacy_train_hit': 0, 'legacy_readout_hit': 86, 'legacy_eval_hit': 63}
+[REUSE OLD READOUT] AT 24
+[REUSE] AP L10 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/AP_L10/bbbc1bd1906fa96f29220a5d0c751080bc923dbb3447fff0c72bf47428eeca61/das.pt
+[REUSE] Q L8 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/Q_L8/c87f7f63c9d8d72c3bf0c68bb9cbd999e4d6c7ec533b81abc9714ff3d3061680/das.pt
+[GDAS O1_swap L4] {'epoch': 1, 'train_loss': 6.28685214817524, 'cal_score': 0.615, 'direct_iia': 0.86, 'Q_after_O1_swap': 0.875, 'Y_via_Q_replay': 0.615}
+[GDAS O1_swap L4] {'epoch': 2, 'train_loss': 3.270442420244217, 'cal_score': 0.67, 'direct_iia': 0.875, 'Q_after_O1_swap': 0.92, 'Y_via_Q_replay': 0.67}
+[GDAS O1_swap L4] {'epoch': 3, 'train_loss': 2.594364569727331, 'cal_score': 0.735, 'direct_iia': 0.89, 'Q_after_O1_swap': 0.95, 'Y_via_Q_replay': 0.735}
+[GDAS O1_swap L4] {'epoch': 4, 'train_loss': 2.045137957315892, 'cal_score': 0.78, 'direct_iia': 0.93, 'Q_after_O1_swap': 0.95, 'Y_via_Q_replay': 0.78}
+[GDAS O1_swap L4] {'epoch': 5, 'train_loss': 1.76819391799625, 'cal_score': 0.815, 'direct_iia': 0.93, 'Q_after_O1_swap': 0.975, 'Y_via_Q_replay': 0.815}
+[GDAS O1_swap L4] {'epoch': 6, 'train_loss': 1.5584033020888455, 'cal_score': 0.815, 'direct_iia': 0.92, 'Q_after_O1_swap': 0.95, 'Y_via_Q_replay': 0.815}
+[GDAS O1_swap L4] {'epoch': 7, 'train_loss': 1.4678304563183338, 'cal_score': 0.825, 'direct_iia': 0.935, 'Q_after_O1_swap': 0.965, 'Y_via_Q_replay': 0.825}
+[GDAS O1_swap L4] {'epoch': 8, 'train_loss': 1.4427402199944481, 'cal_score': 0.805, 'direct_iia': 0.915, 'Q_after_O1_swap': 0.95, 'Y_via_Q_replay': 0.805}
+[GDAS O1_swap L4] {'epoch': 9, 'train_loss': 1.4867535364627837, 'cal_score': 0.795, 'direct_iia': 0.92, 'Q_after_O1_swap': 0.93, 'Y_via_Q_replay': 0.795}
+[GDAS O1_swap L4] {'epoch': 10, 'train_loss': 1.335168995554559, 'cal_score': 0.83, 'direct_iia': 0.94, 'Q_after_O1_swap': 0.955, 'Y_via_Q_replay': 0.83}
+[CACHE SAVE] O1_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O1_swap_L4/15d67378f52774c3f6da1a828e66480060fd37712c50a7a8f6278e9446521888/das.pt
+[READOUT] O1_swap L4 cal=1.0000
+[GDAS O2_swap L4] {'epoch': 1, 'train_loss': 6.176812035385519, 'cal_score': 0.56, 'direct_iia': 0.905, 'Q_after_O2_swap': 0.955, 'Y_via_Q_replay': 0.56}
+[GDAS O2_swap L4] {'epoch': 2, 'train_loss': 3.2561881239525974, 'cal_score': 0.695, 'direct_iia': 0.91, 'Q_after_O2_swap': 0.97, 'Y_via_Q_replay': 0.695}
+[GDAS O2_swap L4] {'epoch': 3, 'train_loss': 2.437628442067653, 'cal_score': 0.795, 'direct_iia': 0.93, 'Q_after_O2_swap': 0.99, 'Y_via_Q_replay': 0.795}
+[GDAS O2_swap L4] {'epoch': 4, 'train_loss': 1.9208298936183565, 'cal_score': 0.81, 'direct_iia': 0.945, 'Q_after_O2_swap': 0.98, 'Y_via_Q_replay': 0.81}
+[GDAS O2_swap L4] {'epoch': 5, 'train_loss': 1.6048453246243297, 'cal_score': 0.855, 'direct_iia': 0.94, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.855}
+[GDAS O2_swap L4] {'epoch': 6, 'train_loss': 1.4682632923033088, 'cal_score': 0.85, 'direct_iia': 0.955, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.85}
+[GDAS O2_swap L4] {'epoch': 7, 'train_loss': 1.3418437683908269, 'cal_score': 0.815, 'direct_iia': 0.945, 'Q_after_O2_swap': 0.98, 'Y_via_Q_replay': 0.815}
+[GDAS O2_swap L4] {'epoch': 8, 'train_loss': 1.33374500393169, 'cal_score': 0.805, 'direct_iia': 0.95, 'Q_after_O2_swap': 0.99, 'Y_via_Q_replay': 0.805}
+[GDAS O2_swap L4] {'epoch': 9, 'train_loss': 1.3464896343718282, 'cal_score': 0.78, 'direct_iia': 0.935, 'Q_after_O2_swap': 0.98, 'Y_via_Q_replay': 0.78}
+[GDAS O2_swap L4] {'epoch': 10, 'train_loss': 1.4775809067813679, 'cal_score': 0.775, 'direct_iia': 0.915, 'Q_after_O2_swap': 0.98, 'Y_via_Q_replay': 0.775}
+[CACHE SAVE] O2_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O2_swap_L4/2c6efb84a00f3da141de010641473a8d7b37bf0420ec97e4885dd602cef1b5a7/das.pt
+[READOUT] O2_swap L4 cal=1.0000
+[GDAS O3_swap L4] {'epoch': 1, 'train_loss': 6.853399819731712, 'cal_score': 0.49, 'direct_iia': 0.88, 'Q_after_O3_swap': 0.9, 'Y_via_Q_replay': 0.49}
+[GDAS O3_swap L4] {'epoch': 2, 'train_loss': 3.8990249647945165, 'cal_score': 0.625, 'direct_iia': 0.915, 'Q_after_O3_swap': 0.965, 'Y_via_Q_replay': 0.625}
+[GDAS O3_swap L4] {'epoch': 3, 'train_loss': 2.892235262459144, 'cal_score': 0.68, 'direct_iia': 0.92, 'Q_after_O3_swap': 0.965, 'Y_via_Q_replay': 0.68}
+[GDAS O3_swap L4] {'epoch': 4, 'train_loss': 2.3784388811001556, 'cal_score': 0.71, 'direct_iia': 0.945, 'Q_after_O3_swap': 0.95, 'Y_via_Q_replay': 0.71}
+[GDAS O3_swap L4] {'epoch': 5, 'train_loss': 2.0031631145928985, 'cal_score': 0.74, 'direct_iia': 0.95, 'Q_after_O3_swap': 0.96, 'Y_via_Q_replay': 0.74}
+[GDAS O3_swap L4] {'epoch': 6, 'train_loss': 1.7978464320581407, 'cal_score': 0.775, 'direct_iia': 0.935, 'Q_after_O3_swap': 0.96, 'Y_via_Q_replay': 0.775}
+[GDAS O3_swap L4] {'epoch': 7, 'train_loss': 1.5874635017453693, 'cal_score': 0.78, 'direct_iia': 0.945, 'Q_after_O3_swap': 0.955, 'Y_via_Q_replay': 0.78}
+[GDAS O3_swap L4] {'epoch': 8, 'train_loss': 1.4856253207847476, 'cal_score': 0.76, 'direct_iia': 0.945, 'Q_after_O3_swap': 0.955, 'Y_via_Q_replay': 0.76}
+[GDAS O3_swap L4] {'epoch': 9, 'train_loss': 1.5053789814095944, 'cal_score': 0.78, 'direct_iia': 0.94, 'Q_after_O3_swap': 0.965, 'Y_via_Q_replay': 0.78}
+[GDAS O3_swap L4] {'epoch': 10, 'train_loss': 1.442680722583318, 'cal_score': 0.76, 'direct_iia': 0.925, 'Q_after_O3_swap': 0.935, 'Y_via_Q_replay': 0.76}
+[CACHE SAVE] O3_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O3_swap_L4/fa8a7aeceb960927e1aedd62c10193c0e732b7cbf0656f150fb836e707968b1d/das.pt
+[READOUT] O3_swap L4 cal=1.0000
+[DONE] original O1L4_O2L4_O3L4_QL8_APL10_ATL24 {'train': 31, 'train_hit': 14, 'readout': 31, 'readout_hit': 0, 'eval': 240, 'eval_hit': 90, 'legacy_train_hit': 0, 'legacy_readout_hit': 87, 'legacy_eval_hit': 66}
+[REUSE OLD READOUT] AT 24
+[GDAS AP L11] {'epoch': 1, 'train_loss': 2.1639887531445128, 'cal_score': 0.945, 'direct_iia': 0.945, 'AT_after_AP': 0.965, 'Y_via_AT_replay': 0.95}
+[GDAS AP L11] {'epoch': 2, 'train_loss': 0.6699333637113887, 'cal_score': 0.975, 'direct_iia': 0.98, 'AT_after_AP': 0.975, 'Y_via_AT_replay': 0.975}
+[GDAS AP L11] {'epoch': 3, 'train_loss': 0.29456251781590254, 'cal_score': 0.995, 'direct_iia': 1.0, 'AT_after_AP': 0.995, 'Y_via_AT_replay': 0.995}
+[GDAS AP L11] {'epoch': 4, 'train_loss': 0.11671200516837416, 'cal_score': 0.995, 'direct_iia': 0.995, 'AT_after_AP': 1.0, 'Y_via_AT_replay': 0.995}
+[GDAS AP L11] {'epoch': 5, 'train_loss': 0.08083831001138606, 'cal_score': 0.995, 'direct_iia': 1.0, 'AT_after_AP': 1.0, 'Y_via_AT_replay': 0.995}
+[GDAS AP L11] {'epoch': 6, 'train_loss': 0.057602793607784405, 'cal_score': 0.995, 'direct_iia': 1.0, 'AT_after_AP': 0.995, 'Y_via_AT_replay': 0.995}
+[GDAS AP L11] {'epoch': 7, 'train_loss': 0.045267094055379854, 'cal_score': 0.995, 'direct_iia': 1.0, 'AT_after_AP': 0.995, 'Y_via_AT_replay': 0.995}
+[GDAS AP L11] {'epoch': 8, 'train_loss': 0.03754185961824987, 'cal_score': 0.995, 'direct_iia': 1.0, 'AT_after_AP': 0.995, 'Y_via_AT_replay': 0.995}
+[GDAS AP L11] {'epoch': 9, 'train_loss': 0.03211278850525559, 'cal_score': 0.995, 'direct_iia': 0.995, 'AT_after_AP': 0.995, 'Y_via_AT_replay': 0.995}
+[GDAS AP L11] {'epoch': 10, 'train_loss': 0.027785426453556285, 'cal_score': 0.995, 'direct_iia': 0.995, 'AT_after_AP': 0.995, 'Y_via_AT_replay': 0.995}
+[CACHE SAVE] AP L11 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/AP_L11/a0b4151ba872237149887dc5424e8906234d3f1c81456c397922313331dc07b7/das.pt
+[READOUT] AP L11 cal=1.0000
+[GDAS Q L8] {'epoch': 1, 'train_loss': 2.948079685047269, 'cal_score': 0.815, 'direct_iia': 0.815, 'AP_after_Q': 0.935, 'Y_via_AP_replay': 0.96}
+[GDAS Q L8] {'epoch': 2, 'train_loss': 1.6974938993901014, 'cal_score': 0.85, 'direct_iia': 0.85, 'AP_after_Q': 0.965, 'Y_via_AP_replay': 0.98}
+[GDAS Q L8] {'epoch': 3, 'train_loss': 1.3201973444782198, 'cal_score': 0.855, 'direct_iia': 0.855, 'AP_after_Q': 0.965, 'Y_via_AP_replay': 0.98}
+[GDAS Q L8] {'epoch': 4, 'train_loss': 1.1651462305709719, 'cal_score': 0.87, 'direct_iia': 0.87, 'AP_after_Q': 0.965, 'Y_via_AP_replay': 0.985}
+[GDAS Q L8] {'epoch': 5, 'train_loss': 1.092466372922063, 'cal_score': 0.89, 'direct_iia': 0.89, 'AP_after_Q': 0.97, 'Y_via_AP_replay': 0.98}
+[GDAS Q L8] {'epoch': 6, 'train_loss': 1.0734055772516877, 'cal_score': 0.885, 'direct_iia': 0.885, 'AP_after_Q': 0.965, 'Y_via_AP_replay': 0.985}
+[GDAS Q L8] {'epoch': 7, 'train_loss': 1.0155237991921604, 'cal_score': 0.88, 'direct_iia': 0.88, 'AP_after_Q': 0.975, 'Y_via_AP_replay': 0.99}
+[GDAS Q L8] {'epoch': 8, 'train_loss': 1.0116040005348623, 'cal_score': 0.88, 'direct_iia': 0.88, 'AP_after_Q': 0.97, 'Y_via_AP_replay': 0.98}
+[GDAS Q L8] {'epoch': 9, 'train_loss': 0.9918270035460591, 'cal_score': 0.86, 'direct_iia': 0.86, 'AP_after_Q': 0.96, 'Y_via_AP_replay': 0.975}
+[GDAS Q L8] {'epoch': 10, 'train_loss': 0.9807495210506022, 'cal_score': 0.88, 'direct_iia': 0.88, 'AP_after_Q': 0.965, 'Y_via_AP_replay': 0.98}
+[CACHE SAVE] Q L8 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/Q_L8/f29ccb5df166fc010a587d17f9f273ce812936570c3a0c337c83e44aadf63110/das.pt
+[READOUT] Q L8 cal=1.0000
+[GDAS O1_swap L4] {'epoch': 1, 'train_loss': 5.67617270052433, 'cal_score': 0.74, 'direct_iia': 0.85, 'Q_after_O1_swap': 0.855, 'Y_via_Q_replay': 0.74}
+[GDAS O1_swap L4] {'epoch': 2, 'train_loss': 2.9862758141011, 'cal_score': 0.825, 'direct_iia': 0.9, 'Q_after_O1_swap': 0.915, 'Y_via_Q_replay': 0.825}
+[GDAS O1_swap L4] {'epoch': 3, 'train_loss': 2.1532592418789864, 'cal_score': 0.815, 'direct_iia': 0.9, 'Q_after_O1_swap': 0.955, 'Y_via_Q_replay': 0.815}
+[GDAS O1_swap L4] {'epoch': 4, 'train_loss': 1.7906688798964023, 'cal_score': 0.86, 'direct_iia': 0.92, 'Q_after_O1_swap': 0.95, 'Y_via_Q_replay': 0.86}
+[GDAS O1_swap L4] {'epoch': 5, 'train_loss': 1.4654172998294235, 'cal_score': 0.88, 'direct_iia': 0.94, 'Q_after_O1_swap': 0.985, 'Y_via_Q_replay': 0.88}
+[GDAS O1_swap L4] {'epoch': 6, 'train_loss': 1.2409822889789939, 'cal_score': 0.915, 'direct_iia': 0.95, 'Q_after_O1_swap': 0.975, 'Y_via_Q_replay': 0.915}
+[GDAS O1_swap L4] {'epoch': 7, 'train_loss': 1.121454934962094, 'cal_score': 0.905, 'direct_iia': 0.955, 'Q_after_O1_swap': 0.985, 'Y_via_Q_replay': 0.905}
+[GDAS O1_swap L4] {'epoch': 8, 'train_loss': 1.1379806815460325, 'cal_score': 0.885, 'direct_iia': 0.915, 'Q_after_O1_swap': 0.97, 'Y_via_Q_replay': 0.885}
+[GDAS O1_swap L4] {'epoch': 9, 'train_loss': 1.339095338024199, 'cal_score': 0.87, 'direct_iia': 0.905, 'Q_after_O1_swap': 0.92, 'Y_via_Q_replay': 0.87}
+[GDAS O1_swap L4] {'epoch': 10, 'train_loss': 1.2178456742875279, 'cal_score': 0.9, 'direct_iia': 0.94, 'Q_after_O1_swap': 0.965, 'Y_via_Q_replay': 0.9}
+[CACHE SAVE] O1_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O1_swap_L4/35bb8b8ef393ad1432976233a37def210d1de1abf1d861a213630d0b773f7461/das.pt
+[READOUT] O1_swap L4 cal=1.0000
+[GDAS O2_swap L4] {'epoch': 1, 'train_loss': 5.663112037628889, 'cal_score': 0.66, 'direct_iia': 0.9, 'Q_after_O2_swap': 0.87, 'Y_via_Q_replay': 0.66}
+[GDAS O2_swap L4] {'epoch': 2, 'train_loss': 3.051732286810875, 'cal_score': 0.78, 'direct_iia': 0.93, 'Q_after_O2_swap': 0.965, 'Y_via_Q_replay': 0.78}
+[GDAS O2_swap L4] {'epoch': 3, 'train_loss': 2.192973425798118, 'cal_score': 0.83, 'direct_iia': 0.925, 'Q_after_O2_swap': 0.985, 'Y_via_Q_replay': 0.83}
+[GDAS O2_swap L4] {'epoch': 4, 'train_loss': 1.7019930968433619, 'cal_score': 0.86, 'direct_iia': 0.955, 'Q_after_O2_swap': 0.98, 'Y_via_Q_replay': 0.86}
+[GDAS O2_swap L4] {'epoch': 5, 'train_loss': 1.4500459948927165, 'cal_score': 0.885, 'direct_iia': 0.935, 'Q_after_O2_swap': 0.98, 'Y_via_Q_replay': 0.885}
+[GDAS O2_swap L4] {'epoch': 6, 'train_loss': 1.2550368196703494, 'cal_score': 0.91, 'direct_iia': 0.945, 'Q_after_O2_swap': 0.98, 'Y_via_Q_replay': 0.91}
+[GDAS O2_swap L4] {'epoch': 7, 'train_loss': 1.1815405994839967, 'cal_score': 0.91, 'direct_iia': 0.93, 'Q_after_O2_swap': 0.97, 'Y_via_Q_replay': 0.91}
+[GDAS O2_swap L4] {'epoch': 8, 'train_loss': 1.1718497783690691, 'cal_score': 0.9, 'direct_iia': 0.94, 'Q_after_O2_swap': 0.955, 'Y_via_Q_replay': 0.9}
+[GDAS O2_swap L4] {'epoch': 9, 'train_loss': 1.0775347989425064, 'cal_score': 0.9, 'direct_iia': 0.945, 'Q_after_O2_swap': 0.97, 'Y_via_Q_replay': 0.9}
+[GDAS O2_swap L4] {'epoch': 10, 'train_loss': 1.0719891488738358, 'cal_score': 0.89, 'direct_iia': 0.925, 'Q_after_O2_swap': 0.97, 'Y_via_Q_replay': 0.89}
+[CACHE SAVE] O2_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O2_swap_L4/77e0f383ad2d8ac6318abbc1510c623cb3c01fe34836161894e2bd625db5ba82/das.pt
+[READOUT] O2_swap L4 cal=1.0000
+[GDAS O3_swap L4] {'epoch': 1, 'train_loss': 6.347497660666704, 'cal_score': 0.55, 'direct_iia': 0.865, 'Q_after_O3_swap': 0.775, 'Y_via_Q_replay': 0.55}
+[GDAS O3_swap L4] {'epoch': 2, 'train_loss': 3.6755668406188486, 'cal_score': 0.755, 'direct_iia': 0.905, 'Q_after_O3_swap': 0.9, 'Y_via_Q_replay': 0.755}
+[GDAS O3_swap L4] {'epoch': 3, 'train_loss': 2.6789294917136433, 'cal_score': 0.805, 'direct_iia': 0.93, 'Q_after_O3_swap': 0.96, 'Y_via_Q_replay': 0.805}
+[GDAS O3_swap L4] {'epoch': 4, 'train_loss': 2.078746744096279, 'cal_score': 0.83, 'direct_iia': 0.905, 'Q_after_O3_swap': 0.945, 'Y_via_Q_replay': 0.83}
+[GDAS O3_swap L4] {'epoch': 5, 'train_loss': 1.7615734501183034, 'cal_score': 0.86, 'direct_iia': 0.925, 'Q_after_O3_swap': 0.96, 'Y_via_Q_replay': 0.86}
+[GDAS O3_swap L4] {'epoch': 6, 'train_loss': 1.5051147605106234, 'cal_score': 0.875, 'direct_iia': 0.93, 'Q_after_O3_swap': 0.965, 'Y_via_Q_replay': 0.875}
+[GDAS O3_swap L4] {'epoch': 7, 'train_loss': 1.2565801476687193, 'cal_score': 0.875, 'direct_iia': 0.935, 'Q_after_O3_swap': 0.96, 'Y_via_Q_replay': 0.875}
+[GDAS O3_swap L4] {'epoch': 8, 'train_loss': 1.1596673444658518, 'cal_score': 0.885, 'direct_iia': 0.925, 'Q_after_O3_swap': 0.945, 'Y_via_Q_replay': 0.885}
+[GDAS O3_swap L4] {'epoch': 9, 'train_loss': 1.0877856811322273, 'cal_score': 0.875, 'direct_iia': 0.945, 'Q_after_O3_swap': 0.945, 'Y_via_Q_replay': 0.875}
+[GDAS O3_swap L4] {'epoch': 10, 'train_loss': 1.0850980234052985, 'cal_score': 0.905, 'direct_iia': 0.92, 'Q_after_O3_swap': 0.95, 'Y_via_Q_replay': 0.905}
+[CACHE SAVE] O3_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O3_swap_L4/320d71a588d33237a33a740c6d1fdad9f087740c1195b8ba389d6731cbad745b/das.pt
+[READOUT] O3_swap L4 cal=1.0000
+[DONE] original O1L4_O2L4_O3L4_QL8_APL11_ATL24 {'train': 36, 'train_hit': 14, 'readout': 36, 'readout_hit': 0, 'eval': 255, 'eval_hit': 90, 'legacy_train_hit': 0, 'legacy_readout_hit': 88, 'legacy_eval_hit': 69}
+[REUSE OLD READOUT] AT 24
+[GDAS AP L12] {'epoch': 1, 'train_loss': 2.7372744953542134, 'cal_score': 0.94, 'direct_iia': 0.94, 'AT_after_AP': 0.95, 'Y_via_AT_replay': 0.945}
+[GDAS AP L12] {'epoch': 2, 'train_loss': 0.8565371085335209, 'cal_score': 0.925, 'direct_iia': 0.925, 'AT_after_AP': 0.96, 'Y_via_AT_replay': 0.95}
+[GDAS AP L12] {'epoch': 3, 'train_loss': 0.29804634846603223, 'cal_score': 0.94, 'direct_iia': 0.94, 'AT_after_AP': 0.96, 'Y_via_AT_replay': 0.96}
+[GDAS AP L12] {'epoch': 4, 'train_loss': 0.24236668740390088, 'cal_score': 0.965, 'direct_iia': 0.965, 'AT_after_AP': 0.98, 'Y_via_AT_replay': 0.98}
+[GDAS AP L12] {'epoch': 5, 'train_loss': 0.09332991937675615, 'cal_score': 0.95, 'direct_iia': 0.95, 'AT_after_AP': 0.96, 'Y_via_AT_replay': 0.955}
+[GDAS AP L12] {'epoch': 6, 'train_loss': 0.08619438348294352, 'cal_score': 0.955, 'direct_iia': 0.965, 'AT_after_AP': 0.955, 'Y_via_AT_replay': 0.965}
+[GDAS AP L12] {'epoch': 7, 'train_loss': 0.08434583754862615, 'cal_score': 0.955, 'direct_iia': 0.96, 'AT_after_AP': 0.955, 'Y_via_AT_replay': 0.96}
+[GDAS AP L12] {'epoch': 8, 'train_loss': 0.10591510365637077, 'cal_score': 0.945, 'direct_iia': 0.945, 'AT_after_AP': 0.965, 'Y_via_AT_replay': 0.96}
+[GDAS AP L12] {'epoch': 9, 'train_loss': 0.07499703259800299, 'cal_score': 0.94, 'direct_iia': 0.94, 'AT_after_AP': 0.945, 'Y_via_AT_replay': 0.955}
+[GDAS AP L12] {'epoch': 10, 'train_loss': 0.1736356834238177, 'cal_score': 0.935, 'direct_iia': 0.935, 'AT_after_AP': 0.95, 'Y_via_AT_replay': 0.965}
+[CACHE SAVE] AP L12 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/AP_L12/4bdaeb50df10d5b64c9a6f28e18abfbbdc68cb9e72e596900e25459294b12793/das.pt
+[READOUT] AP L12 cal=1.0000
+[GDAS Q L8] {'epoch': 1, 'train_loss': 3.3897948828339577, 'cal_score': 0.805, 'direct_iia': 0.805, 'AP_after_Q': 0.92, 'Y_via_AP_replay': 0.845}
+[GDAS Q L8] {'epoch': 2, 'train_loss': 1.9546270592696964, 'cal_score': 0.865, 'direct_iia': 0.865, 'AP_after_Q': 0.96, 'Y_via_AP_replay': 0.92}
+[GDAS Q L8] {'epoch': 3, 'train_loss': 1.5152779704099522, 'cal_score': 0.865, 'direct_iia': 0.865, 'AP_after_Q': 0.965, 'Y_via_AP_replay': 0.895}
+[GDAS Q L8] {'epoch': 4, 'train_loss': 1.3086937257135287, 'cal_score': 0.88, 'direct_iia': 0.88, 'AP_after_Q': 0.98, 'Y_via_AP_replay': 0.93}
+[GDAS Q L8] {'epoch': 5, 'train_loss': 1.1893650187272578, 'cal_score': 0.885, 'direct_iia': 0.885, 'AP_after_Q': 0.965, 'Y_via_AP_replay': 0.93}
+[GDAS Q L8] {'epoch': 6, 'train_loss': 1.1593867788952776, 'cal_score': 0.88, 'direct_iia': 0.88, 'AP_after_Q': 0.985, 'Y_via_AP_replay': 0.93}
+[GDAS Q L8] {'epoch': 7, 'train_loss': 1.1066754162800498, 'cal_score': 0.88, 'direct_iia': 0.88, 'AP_after_Q': 0.975, 'Y_via_AP_replay': 0.92}
+[GDAS Q L8] {'epoch': 8, 'train_loss': 1.0947905005014036, 'cal_score': 0.875, 'direct_iia': 0.875, 'AP_after_Q': 0.97, 'Y_via_AP_replay': 0.935}
+[GDAS Q L8] {'epoch': 9, 'train_loss': 1.0719572404073552, 'cal_score': 0.86, 'direct_iia': 0.86, 'AP_after_Q': 0.975, 'Y_via_AP_replay': 0.935}
+[GDAS Q L8] {'epoch': 10, 'train_loss': 1.067629393558018, 'cal_score': 0.875, 'direct_iia': 0.875, 'AP_after_Q': 0.965, 'Y_via_AP_replay': 0.935}
+[CACHE SAVE] Q L8 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/Q_L8/b3e544c3d79ff11b208aea1b698d9772b8a5b524253d500553dac74c01f71288/das.pt
+[READOUT] Q L8 cal=1.0000
+[GDAS O1_swap L4] {'epoch': 1, 'train_loss': 6.298803900107742, 'cal_score': 0.75, 'direct_iia': 0.85, 'Q_after_O1_swap': 0.82, 'Y_via_Q_replay': 0.75}
+[GDAS O1_swap L4] {'epoch': 2, 'train_loss': 2.8916830483078955, 'cal_score': 0.815, 'direct_iia': 0.905, 'Q_after_O1_swap': 0.925, 'Y_via_Q_replay': 0.815}
+[GDAS O1_swap L4] {'epoch': 3, 'train_loss': 2.1484016441367566, 'cal_score': 0.845, 'direct_iia': 0.905, 'Q_after_O1_swap': 0.945, 'Y_via_Q_replay': 0.845}
+[GDAS O1_swap L4] {'epoch': 4, 'train_loss': 1.8151119099929929, 'cal_score': 0.88, 'direct_iia': 0.95, 'Q_after_O1_swap': 0.945, 'Y_via_Q_replay': 0.88}
+[GDAS O1_swap L4] {'epoch': 5, 'train_loss': 1.5175894290581347, 'cal_score': 0.875, 'direct_iia': 0.93, 'Q_after_O1_swap': 0.97, 'Y_via_Q_replay': 0.875}
+[GDAS O1_swap L4] {'epoch': 6, 'train_loss': 1.241192342620343, 'cal_score': 0.895, 'direct_iia': 0.935, 'Q_after_O1_swap': 0.965, 'Y_via_Q_replay': 0.895}
+[GDAS O1_swap L4] {'epoch': 7, 'train_loss': 1.1667771521303802, 'cal_score': 0.91, 'direct_iia': 0.94, 'Q_after_O1_swap': 0.975, 'Y_via_Q_replay': 0.91}
+[GDAS O1_swap L4] {'epoch': 8, 'train_loss': 1.0816456865193322, 'cal_score': 0.92, 'direct_iia': 0.965, 'Q_after_O1_swap': 0.96, 'Y_via_Q_replay': 0.92}
+[GDAS O1_swap L4] {'epoch': 9, 'train_loss': 0.9803123918455094, 'cal_score': 0.93, 'direct_iia': 0.95, 'Q_after_O1_swap': 0.955, 'Y_via_Q_replay': 0.93}
+[GDAS O1_swap L4] {'epoch': 10, 'train_loss': 0.9685603952221572, 'cal_score': 0.915, 'direct_iia': 0.955, 'Q_after_O1_swap': 0.97, 'Y_via_Q_replay': 0.915}
+[CACHE SAVE] O1_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O1_swap_L4/9afbca9e17dd6c031946cd17510e872692701bd78039fe87d5242229c8deccb9/das.pt
+[READOUT] O1_swap L4 cal=1.0000
+[GDAS O2_swap L4] {'epoch': 1, 'train_loss': 5.910878399983049, 'cal_score': 0.715, 'direct_iia': 0.905, 'Q_after_O2_swap': 0.885, 'Y_via_Q_replay': 0.715}
+[GDAS O2_swap L4] {'epoch': 2, 'train_loss': 2.904442465789616, 'cal_score': 0.745, 'direct_iia': 0.92, 'Q_after_O2_swap': 0.91, 'Y_via_Q_replay': 0.745}
+[GDAS O2_swap L4] {'epoch': 3, 'train_loss': 2.112367805726826, 'cal_score': 0.875, 'direct_iia': 0.94, 'Q_after_O2_swap': 0.985, 'Y_via_Q_replay': 0.875}
+[GDAS O2_swap L4] {'epoch': 4, 'train_loss': 1.656725025102496, 'cal_score': 0.84, 'direct_iia': 0.95, 'Q_after_O2_swap': 0.975, 'Y_via_Q_replay': 0.84}
+[GDAS O2_swap L4] {'epoch': 5, 'train_loss': 1.3208359359065072, 'cal_score': 0.875, 'direct_iia': 0.955, 'Q_after_O2_swap': 0.98, 'Y_via_Q_replay': 0.875}
+[GDAS O2_swap L4] {'epoch': 6, 'train_loss': 1.1949646210717038, 'cal_score': 0.9, 'direct_iia': 0.975, 'Q_after_O2_swap': 0.98, 'Y_via_Q_replay': 0.9}
+[GDAS O2_swap L4] {'epoch': 7, 'train_loss': 1.0987538831401615, 'cal_score': 0.85, 'direct_iia': 0.965, 'Q_after_O2_swap': 0.96, 'Y_via_Q_replay': 0.85}
+[GDAS O2_swap L4] {'epoch': 8, 'train_loss': 1.0333986179949717, 'cal_score': 0.905, 'direct_iia': 0.95, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.905}
+[GDAS O2_swap L4] {'epoch': 9, 'train_loss': 0.9308848262252286, 'cal_score': 0.895, 'direct_iia': 0.95, 'Q_after_O2_swap': 0.985, 'Y_via_Q_replay': 0.895}
+[GDAS O2_swap L4] {'epoch': 10, 'train_loss': 0.8797701963596046, 'cal_score': 0.885, 'direct_iia': 0.945, 'Q_after_O2_swap': 0.99, 'Y_via_Q_replay': 0.885}
+[CACHE SAVE] O2_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O2_swap_L4/826213642958b42086be85a3bac000b4eea4f16f7a474ca12c653e9034d9ee22/das.pt
+[READOUT] O2_swap L4 cal=1.0000
+[GDAS O3_swap L4] {'epoch': 1, 'train_loss': 6.689640108197928, 'cal_score': 0.605, 'direct_iia': 0.855, 'Q_after_O3_swap': 0.81, 'Y_via_Q_replay': 0.605}
+[GDAS O3_swap L4] {'epoch': 2, 'train_loss': 3.478972151093185, 'cal_score': 0.755, 'direct_iia': 0.895, 'Q_after_O3_swap': 0.93, 'Y_via_Q_replay': 0.755}
+[GDAS O3_swap L4] {'epoch': 3, 'train_loss': 2.51399903267622, 'cal_score': 0.82, 'direct_iia': 0.905, 'Q_after_O3_swap': 0.95, 'Y_via_Q_replay': 0.82}
+[GDAS O3_swap L4] {'epoch': 4, 'train_loss': 1.9196253472659737, 'cal_score': 0.835, 'direct_iia': 0.92, 'Q_after_O3_swap': 0.945, 'Y_via_Q_replay': 0.835}
+[GDAS O3_swap L4] {'epoch': 5, 'train_loss': 1.575072982897982, 'cal_score': 0.845, 'direct_iia': 0.915, 'Q_after_O3_swap': 0.95, 'Y_via_Q_replay': 0.845}
+[GDAS O3_swap L4] {'epoch': 6, 'train_loss': 1.3795209427643567, 'cal_score': 0.855, 'direct_iia': 0.95, 'Q_after_O3_swap': 0.965, 'Y_via_Q_replay': 0.855}
+[GDAS O3_swap L4] {'epoch': 7, 'train_loss': 1.2608486033324153, 'cal_score': 0.83, 'direct_iia': 0.955, 'Q_after_O3_swap': 0.94, 'Y_via_Q_replay': 0.83}
+[GDAS O3_swap L4] {'epoch': 8, 'train_loss': 1.186783286286518, 'cal_score': 0.85, 'direct_iia': 0.94, 'Q_after_O3_swap': 0.945, 'Y_via_Q_replay': 0.85}
+[GDAS O3_swap L4] {'epoch': 9, 'train_loss': 1.0867627413850278, 'cal_score': 0.835, 'direct_iia': 0.945, 'Q_after_O3_swap': 0.96, 'Y_via_Q_replay': 0.835}
+[GDAS O3_swap L4] {'epoch': 10, 'train_loss': 1.091585599957034, 'cal_score': 0.84, 'direct_iia': 0.93, 'Q_after_O3_swap': 0.945, 'Y_via_Q_replay': 0.84}
+[CACHE SAVE] O3_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O3_swap_L4/e2561019ad02d59fe3833c50bddf4469373f187eeeda037f6707b6224d0ef8e6/das.pt
+[READOUT] O3_swap L4 cal=1.0000
+[DONE] original O1L4_O2L4_O3L4_QL8_APL12_ATL24 {'train': 41, 'train_hit': 14, 'readout': 41, 'readout_hit': 0, 'eval': 270, 'eval_hit': 90, 'legacy_train_hit': 0, 'legacy_readout_hit': 89, 'legacy_eval_hit': 72}
+[REUSE OLD READOUT] AT 24
+[GDAS AP L13] {'epoch': 1, 'train_loss': 3.1271240118311834, 'cal_score': 0.89, 'direct_iia': 0.89, 'AT_after_AP': 0.92, 'Y_via_AT_replay': 0.91}
+[GDAS AP L13] {'epoch': 2, 'train_loss': 0.8838395812243834, 'cal_score': 0.94, 'direct_iia': 0.94, 'AT_after_AP': 0.955, 'Y_via_AT_replay': 0.955}
+[GDAS AP L13] {'epoch': 3, 'train_loss': 0.6321001631210856, 'cal_score': 0.935, 'direct_iia': 0.935, 'AT_after_AP': 0.945, 'Y_via_AT_replay': 0.94}
+[GDAS AP L13] {'epoch': 4, 'train_loss': 0.3941193948024738, 'cal_score': 0.955, 'direct_iia': 0.955, 'AT_after_AP': 0.97, 'Y_via_AT_replay': 0.96}
+[GDAS AP L13] {'epoch': 5, 'train_loss': 0.20050220386074216, 'cal_score': 0.96, 'direct_iia': 0.96, 'AT_after_AP': 0.975, 'Y_via_AT_replay': 0.965}
+[GDAS AP L13] {'epoch': 6, 'train_loss': 0.12404544322567744, 'cal_score': 0.95, 'direct_iia': 0.95, 'AT_after_AP': 0.975, 'Y_via_AT_replay': 0.97}
+[GDAS AP L13] {'epoch': 7, 'train_loss': 0.09785449034590783, 'cal_score': 0.96, 'direct_iia': 0.96, 'AT_after_AP': 0.96, 'Y_via_AT_replay': 0.965}
+[GDAS AP L13] {'epoch': 8, 'train_loss': 0.07086601459210215, 'cal_score': 0.955, 'direct_iia': 0.96, 'AT_after_AP': 0.955, 'Y_via_AT_replay': 0.96}
+[GDAS AP L13] {'epoch': 9, 'train_loss': 0.05743371180060421, 'cal_score': 0.95, 'direct_iia': 0.95, 'AT_after_AP': 0.95, 'Y_via_AT_replay': 0.965}
+[GDAS AP L13] {'epoch': 10, 'train_loss': 0.04881430816345528, 'cal_score': 0.95, 'direct_iia': 0.95, 'AT_after_AP': 0.95, 'Y_via_AT_replay': 0.955}
+[CACHE SAVE] AP L13 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/AP_L13/32a2e9c2d05a6b3dce126461dec36c72cdc8314d798e95f0971eaac912be84b2/das.pt
+[READOUT] AP L13 cal=1.0000
+[GDAS Q L8] {'epoch': 1, 'train_loss': 3.6924527513980867, 'cal_score': 0.81, 'direct_iia': 0.81, 'AP_after_Q': 0.93, 'Y_via_AP_replay': 0.84}
+[GDAS Q L8] {'epoch': 2, 'train_loss': 2.1603977839834987, 'cal_score': 0.85, 'direct_iia': 0.85, 'AP_after_Q': 0.95, 'Y_via_AP_replay': 0.86}
+[GDAS Q L8] {'epoch': 3, 'train_loss': 1.6932932336605153, 'cal_score': 0.85, 'direct_iia': 0.85, 'AP_after_Q': 0.97, 'Y_via_AP_replay': 0.89}
+[GDAS Q L8] {'epoch': 4, 'train_loss': 1.4543652545963415, 'cal_score': 0.875, 'direct_iia': 0.875, 'AP_after_Q': 0.975, 'Y_via_AP_replay': 0.925}
+[GDAS Q L8] {'epoch': 5, 'train_loss': 1.330473899981007, 'cal_score': 0.885, 'direct_iia': 0.885, 'AP_after_Q': 0.99, 'Y_via_AP_replay': 0.92}
+[GDAS Q L8] {'epoch': 6, 'train_loss': 1.2912448486313224, 'cal_score': 0.87, 'direct_iia': 0.87, 'AP_after_Q': 0.985, 'Y_via_AP_replay': 0.915}
+[GDAS Q L8] {'epoch': 7, 'train_loss': 1.2323287783074193, 'cal_score': 0.875, 'direct_iia': 0.875, 'AP_after_Q': 0.97, 'Y_via_AP_replay': 0.905}
+[GDAS Q L8] {'epoch': 8, 'train_loss': 1.232152290281374, 'cal_score': 0.875, 'direct_iia': 0.875, 'AP_after_Q': 0.97, 'Y_via_AP_replay': 0.905}
+[GDAS Q L8] {'epoch': 9, 'train_loss': 1.1985310224466956, 'cal_score': 0.855, 'direct_iia': 0.855, 'AP_after_Q': 0.975, 'Y_via_AP_replay': 0.91}
+[GDAS Q L8] {'epoch': 10, 'train_loss': 1.1845473349886015, 'cal_score': 0.875, 'direct_iia': 0.875, 'AP_after_Q': 0.96, 'Y_via_AP_replay': 0.9}
+[CACHE SAVE] Q L8 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/Q_L8/fca59ea7a0a0fe5146b1d3b7715dff0d937f0be8adc30ae17aae06b5a5d0c0ae/das.pt
+[READOUT] Q L8 cal=1.0000
+[GDAS O1_swap L4] {'epoch': 1, 'train_loss': 5.584171119332313, 'cal_score': 0.74, 'direct_iia': 0.875, 'Q_after_O1_swap': 0.93, 'Y_via_Q_replay': 0.74}
+[GDAS O1_swap L4] {'epoch': 2, 'train_loss': 2.8200985112041237, 'cal_score': 0.855, 'direct_iia': 0.92, 'Q_after_O1_swap': 0.96, 'Y_via_Q_replay': 0.855}
+[GDAS O1_swap L4] {'epoch': 3, 'train_loss': 2.100990205183625, 'cal_score': 0.825, 'direct_iia': 0.925, 'Q_after_O1_swap': 0.95, 'Y_via_Q_replay': 0.825}
+[GDAS O1_swap L4] {'epoch': 4, 'train_loss': 1.7198744672909378, 'cal_score': 0.875, 'direct_iia': 0.945, 'Q_after_O1_swap': 0.97, 'Y_via_Q_replay': 0.875}
+[GDAS O1_swap L4] {'epoch': 5, 'train_loss': 1.4176784044504165, 'cal_score': 0.91, 'direct_iia': 0.95, 'Q_after_O1_swap': 0.995, 'Y_via_Q_replay': 0.91}
+[GDAS O1_swap L4] {'epoch': 6, 'train_loss': 1.2391000533476473, 'cal_score': 0.905, 'direct_iia': 0.94, 'Q_after_O1_swap': 0.985, 'Y_via_Q_replay': 0.905}
+[GDAS O1_swap L4] {'epoch': 7, 'train_loss': 1.142056215107441, 'cal_score': 0.925, 'direct_iia': 0.925, 'Q_after_O1_swap': 0.975, 'Y_via_Q_replay': 0.93}
+[GDAS O1_swap L4] {'epoch': 8, 'train_loss': 1.0312631159834564, 'cal_score': 0.935, 'direct_iia': 0.95, 'Q_after_O1_swap': 0.98, 'Y_via_Q_replay': 0.935}
+[GDAS O1_swap L4] {'epoch': 9, 'train_loss': 0.9528124702256173, 'cal_score': 0.92, 'direct_iia': 0.935, 'Q_after_O1_swap': 0.965, 'Y_via_Q_replay': 0.92}
+[GDAS O1_swap L4] {'epoch': 10, 'train_loss': 0.9257178903836757, 'cal_score': 0.93, 'direct_iia': 0.96, 'Q_after_O1_swap': 0.99, 'Y_via_Q_replay': 0.93}
+[CACHE SAVE] O1_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O1_swap_L4/e663e3da4c66e904e9589b022092e95e10a99d03ddc873b5f16901a26fbebd04/das.pt
+[READOUT] O1_swap L4 cal=1.0000
+[GDAS O2_swap L4] {'epoch': 1, 'train_loss': 5.5759281232953075, 'cal_score': 0.705, 'direct_iia': 0.88, 'Q_after_O2_swap': 0.965, 'Y_via_Q_replay': 0.705}
+[GDAS O2_swap L4] {'epoch': 2, 'train_loss': 2.975305140018463, 'cal_score': 0.76, 'direct_iia': 0.92, 'Q_after_O2_swap': 0.945, 'Y_via_Q_replay': 0.76}
+[GDAS O2_swap L4] {'epoch': 3, 'train_loss': 2.213773903492838, 'cal_score': 0.845, 'direct_iia': 0.925, 'Q_after_O2_swap': 0.96, 'Y_via_Q_replay': 0.845}
+[GDAS O2_swap L4] {'epoch': 4, 'train_loss': 1.7584130162000655, 'cal_score': 0.885, 'direct_iia': 0.945, 'Q_after_O2_swap': 0.975, 'Y_via_Q_replay': 0.885}
+[GDAS O2_swap L4] {'epoch': 5, 'train_loss': 1.5079462716542185, 'cal_score': 0.875, 'direct_iia': 0.95, 'Q_after_O2_swap': 0.97, 'Y_via_Q_replay': 0.875}
+[GDAS O2_swap L4] {'epoch': 6, 'train_loss': 1.3390743438713253, 'cal_score': 0.905, 'direct_iia': 0.94, 'Q_after_O2_swap': 0.965, 'Y_via_Q_replay': 0.905}
+[GDAS O2_swap L4] {'epoch': 7, 'train_loss': 1.1636689361557364, 'cal_score': 0.89, 'direct_iia': 0.96, 'Q_after_O2_swap': 0.975, 'Y_via_Q_replay': 0.89}
+[GDAS O2_swap L4] {'epoch': 8, 'train_loss': 1.0675937239453197, 'cal_score': 0.9, 'direct_iia': 0.95, 'Q_after_O2_swap': 0.965, 'Y_via_Q_replay': 0.9}
+[GDAS O2_swap L4] {'epoch': 9, 'train_loss': 1.0427743686549364, 'cal_score': 0.89, 'direct_iia': 0.94, 'Q_after_O2_swap': 0.955, 'Y_via_Q_replay': 0.89}
+[GDAS O2_swap L4] {'epoch': 10, 'train_loss': 0.9943381764180959, 'cal_score': 0.925, 'direct_iia': 0.94, 'Q_after_O2_swap': 0.97, 'Y_via_Q_replay': 0.925}
+[CACHE SAVE] O2_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O2_swap_L4/4df48fb40f0d3fda39d1a0da14a46ab6a8cf9d3fbe3535cb8f39c617192cb0d2/das.pt
+[READOUT] O2_swap L4 cal=1.0000
+[GDAS O3_swap L4] {'epoch': 1, 'train_loss': 6.265135408341885, 'cal_score': 0.66, 'direct_iia': 0.89, 'Q_after_O3_swap': 0.89, 'Y_via_Q_replay': 0.66}
+[GDAS O3_swap L4] {'epoch': 2, 'train_loss': 3.365562458857894, 'cal_score': 0.75, 'direct_iia': 0.895, 'Q_after_O3_swap': 0.925, 'Y_via_Q_replay': 0.75}
+[GDAS O3_swap L4] {'epoch': 3, 'train_loss': 2.446314873583615, 'cal_score': 0.8, 'direct_iia': 0.905, 'Q_after_O3_swap': 0.95, 'Y_via_Q_replay': 0.8}
+[GDAS O3_swap L4] {'epoch': 4, 'train_loss': 1.9791230170056224, 'cal_score': 0.83, 'direct_iia': 0.95, 'Q_after_O3_swap': 0.97, 'Y_via_Q_replay': 0.83}
+[GDAS O3_swap L4] {'epoch': 5, 'train_loss': 1.6336901747062802, 'cal_score': 0.845, 'direct_iia': 0.94, 'Q_after_O3_swap': 0.955, 'Y_via_Q_replay': 0.845}
+[GDAS O3_swap L4] {'epoch': 6, 'train_loss': 1.3906914971396327, 'cal_score': 0.875, 'direct_iia': 0.955, 'Q_after_O3_swap': 0.97, 'Y_via_Q_replay': 0.875}
+[GDAS O3_swap L4] {'epoch': 7, 'train_loss': 1.223963011521846, 'cal_score': 0.865, 'direct_iia': 0.965, 'Q_after_O3_swap': 0.97, 'Y_via_Q_replay': 0.865}
+[GDAS O3_swap L4] {'epoch': 8, 'train_loss': 1.1731608836352825, 'cal_score': 0.855, 'direct_iia': 0.945, 'Q_after_O3_swap': 0.955, 'Y_via_Q_replay': 0.855}
+[GDAS O3_swap L4] {'epoch': 9, 'train_loss': 1.2197199478000402, 'cal_score': 0.845, 'direct_iia': 0.945, 'Q_after_O3_swap': 0.97, 'Y_via_Q_replay': 0.845}
+[GDAS O3_swap L4] {'epoch': 10, 'train_loss': 1.1474924260377883, 'cal_score': 0.835, 'direct_iia': 0.945, 'Q_after_O3_swap': 0.965, 'Y_via_Q_replay': 0.835}
+[CACHE SAVE] O3_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O3_swap_L4/34bc3e535eeb5d7ad47122bc5ac81749a3ee3a6f5e0e5691e0ae193af9a18285/das.pt
+[READOUT] O3_swap L4 cal=1.0000
+[DONE] original O1L4_O2L4_O3L4_QL8_APL13_ATL24 {'train': 46, 'train_hit': 14, 'readout': 46, 'readout_hit': 0, 'eval': 285, 'eval_hit': 90, 'legacy_train_hit': 0, 'legacy_readout_hit': 90, 'legacy_eval_hit': 75}
+[REUSE OLD READOUT] AT 24
+[REUSE] AP L14 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/AP_L14/c1e6d86becab9649f9acc596187f728c4a417572831a6d8b5a68f4b6a0ff2937/das.pt
+[REUSE] Q L8 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/Q_L8/42ce3327b9de76a08eb50f2c77832e0045c60e37868bb34f74ff2977dfb81c08/das.pt
+[GDAS O1_swap L4] {'epoch': 1, 'train_loss': 5.676394057869911, 'cal_score': 0.695, 'direct_iia': 0.885, 'Q_after_O1_swap': 0.895, 'Y_via_Q_replay': 0.695}
+[GDAS O1_swap L4] {'epoch': 2, 'train_loss': 2.8452932692319153, 'cal_score': 0.82, 'direct_iia': 0.89, 'Q_after_O1_swap': 0.955, 'Y_via_Q_replay': 0.82}
+[GDAS O1_swap L4] {'epoch': 3, 'train_loss': 2.0803586242720487, 'cal_score': 0.81, 'direct_iia': 0.93, 'Q_after_O1_swap': 0.945, 'Y_via_Q_replay': 0.81}
+[GDAS O1_swap L4] {'epoch': 4, 'train_loss': 1.6772600273042917, 'cal_score': 0.875, 'direct_iia': 0.935, 'Q_after_O1_swap': 0.975, 'Y_via_Q_replay': 0.875}
+[GDAS O1_swap L4] {'epoch': 5, 'train_loss': 1.3709562165662645, 'cal_score': 0.895, 'direct_iia': 0.945, 'Q_after_O1_swap': 0.985, 'Y_via_Q_replay': 0.895}
+[GDAS O1_swap L4] {'epoch': 6, 'train_loss': 1.2509396525099874, 'cal_score': 0.905, 'direct_iia': 0.96, 'Q_after_O1_swap': 0.99, 'Y_via_Q_replay': 0.905}
+[GDAS O1_swap L4] {'epoch': 7, 'train_loss': 1.10371873954311, 'cal_score': 0.92, 'direct_iia': 0.955, 'Q_after_O1_swap': 0.975, 'Y_via_Q_replay': 0.92}
+[GDAS O1_swap L4] {'epoch': 8, 'train_loss': 1.0929882508609443, 'cal_score': 0.91, 'direct_iia': 0.95, 'Q_after_O1_swap': 0.975, 'Y_via_Q_replay': 0.91}
+[GDAS O1_swap L4] {'epoch': 9, 'train_loss': 1.086669859085232, 'cal_score': 0.89, 'direct_iia': 0.96, 'Q_after_O1_swap': 0.955, 'Y_via_Q_replay': 0.89}
+[GDAS O1_swap L4] {'epoch': 10, 'train_loss': 1.1026890896819532, 'cal_score': 0.885, 'direct_iia': 0.94, 'Q_after_O1_swap': 0.96, 'Y_via_Q_replay': 0.885}
+[CACHE SAVE] O1_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O1_swap_L4/a8f1193d9c42779b5797cc298aae5fa1532511a2ea587b777f07460512a05f77/das.pt
+[READOUT] O1_swap L4 cal=1.0000
+[GDAS O2_swap L4] {'epoch': 1, 'train_loss': 5.802429218888283, 'cal_score': 0.705, 'direct_iia': 0.895, 'Q_after_O2_swap': 0.915, 'Y_via_Q_replay': 0.705}
+[GDAS O2_swap L4] {'epoch': 2, 'train_loss': 2.9940393540263175, 'cal_score': 0.815, 'direct_iia': 0.93, 'Q_after_O2_swap': 0.975, 'Y_via_Q_replay': 0.815}
+[GDAS O2_swap L4] {'epoch': 3, 'train_loss': 2.235802978165448, 'cal_score': 0.855, 'direct_iia': 0.925, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.855}
+[GDAS O2_swap L4] {'epoch': 4, 'train_loss': 1.7449760660901665, 'cal_score': 0.85, 'direct_iia': 0.945, 'Q_after_O2_swap': 0.98, 'Y_via_Q_replay': 0.85}
+[GDAS O2_swap L4] {'epoch': 5, 'train_loss': 1.4970766844600438, 'cal_score': 0.88, 'direct_iia': 0.955, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.88}
+[GDAS O2_swap L4] {'epoch': 6, 'train_loss': 1.3043043131753802, 'cal_score': 0.875, 'direct_iia': 0.945, 'Q_after_O2_swap': 0.99, 'Y_via_Q_replay': 0.875}
+[GDAS O2_swap L4] {'epoch': 7, 'train_loss': 1.144981038188562, 'cal_score': 0.89, 'direct_iia': 0.95, 'Q_after_O2_swap': 1.0, 'Y_via_Q_replay': 0.89}
+[GDAS O2_swap L4] {'epoch': 8, 'train_loss': 1.0361412845738232, 'cal_score': 0.875, 'direct_iia': 0.93, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.875}
+[GDAS O2_swap L4] {'epoch': 9, 'train_loss': 0.9804711329098791, 'cal_score': 0.855, 'direct_iia': 0.935, 'Q_after_O2_swap': 0.99, 'Y_via_Q_replay': 0.855}
+[GDAS O2_swap L4] {'epoch': 10, 'train_loss': 0.9532856325991452, 'cal_score': 0.875, 'direct_iia': 0.94, 'Q_after_O2_swap': 0.995, 'Y_via_Q_replay': 0.875}
+[CACHE SAVE] O2_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O2_swap_L4/023c343386b5f539336421439fc359773725a915ede9d8df48fd8f1d7f59e063/das.pt
+[READOUT] O2_swap L4 cal=1.0000
+[GDAS O3_swap L4] {'epoch': 1, 'train_loss': 6.37731498375535, 'cal_score': 0.595, 'direct_iia': 0.87, 'Q_after_O3_swap': 0.83, 'Y_via_Q_replay': 0.595}
+[GDAS O3_swap L4] {'epoch': 2, 'train_loss': 3.4540545504540203, 'cal_score': 0.75, 'direct_iia': 0.895, 'Q_after_O3_swap': 0.915, 'Y_via_Q_replay': 0.75}
+[GDAS O3_swap L4] {'epoch': 3, 'train_loss': 2.456430527307093, 'cal_score': 0.81, 'direct_iia': 0.89, 'Q_after_O3_swap': 0.95, 'Y_via_Q_replay': 0.81}
+[GDAS O3_swap L4] {'epoch': 4, 'train_loss': 1.9917238930985333, 'cal_score': 0.85, 'direct_iia': 0.92, 'Q_after_O3_swap': 0.97, 'Y_via_Q_replay': 0.85}
+[GDAS O3_swap L4] {'epoch': 5, 'train_loss': 1.5879937367513777, 'cal_score': 0.855, 'direct_iia': 0.92, 'Q_after_O3_swap': 0.98, 'Y_via_Q_replay': 0.855}
+[GDAS O3_swap L4] {'epoch': 6, 'train_loss': 1.3818132324889303, 'cal_score': 0.87, 'direct_iia': 0.95, 'Q_after_O3_swap': 0.965, 'Y_via_Q_replay': 0.87}
+[GDAS O3_swap L4] {'epoch': 7, 'train_loss': 1.2403158718533813, 'cal_score': 0.85, 'direct_iia': 0.94, 'Q_after_O3_swap': 0.96, 'Y_via_Q_replay': 0.85}
+[GDAS O3_swap L4] {'epoch': 8, 'train_loss': 1.1281982701364905, 'cal_score': 0.835, 'direct_iia': 0.935, 'Q_after_O3_swap': 0.96, 'Y_via_Q_replay': 0.835}
+[GDAS O3_swap L4] {'epoch': 9, 'train_loss': 1.0691553173214197, 'cal_score': 0.845, 'direct_iia': 0.935, 'Q_after_O3_swap': 0.955, 'Y_via_Q_replay': 0.845}
+[GDAS O3_swap L4] {'epoch': 10, 'train_loss': 1.0653664354793728, 'cal_score': 0.86, 'direct_iia': 0.955, 'Q_after_O3_swap': 0.95, 'Y_via_Q_replay': 0.86}
+[CACHE SAVE] O3_swap L4 original results_mcqa_3objects_grid_test200_seed0/extension91_ep10/at24/cache/trained_handles/O3_swap_L4/312b1dadca016c995dbeefe864d97e7cf8aedbb5e27c4ccf65a2de871d030e2f/das.pt
+[READOUT] O3_swap L4 cal=1.0000
+[DONE] original O1L4_O2L4_O3L4_QL8_APL14_ATL24 {'train': 49, 'train_hit': 16, 'readout': 49, 'readout_hit': 0, 'eval': 294, 'eval_hit': 96, 'legacy_train_hit': 0, 'legacy_readout_hit': 91, 'legacy_eval_hit': 78}
+[FINISHED] 24 {'train': 49, 'train_hit': 16, 'readout': 49, 'readout_hit': 0, 'eval': 294, 'eval_hit': 96, 'legacy_train_hit': 0, 'legacy_readout_hit': 91, 'legacy_eval_hit': 78}

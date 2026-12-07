@@ -1,0 +1,140 @@
+START: Sat Dec  5 01:28:35 PM EST 2026
+Sat Dec  5 13:28:35 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.57.08              Driver Version: 575.57.08      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-PCIE-40GB          On  |   00000000:41:00.0 Off |                  632 |
+| N/A   35C    P0             41W /  250W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[SDAS REUSE] Q [8]
+[SDAS REUSE] AT [24, 25, 26, 27, 28, 29, 30]
+[SDAS REUSE] AP [11, 12, 13]
+[SDAS REUSE] O1_swap [0, 1, 2, 3]
+[SDAS REUSE] O2_swap [0, 1, 2, 3]
+[SDAS REUSE] O3_swap [0, 1, 2, 3]
+[PLAN] 84 configs; unique GDAS trainings from empty cache: {'O1_swap': 84, 'O2_swap': 84, 'O3_swap': 84, 'Q': 21, 'AP': 21, 'AT': 0}
+[PLAN] GDAS_02-0202-020202 pending configs: 0 / 84
+[WARNING: IGNORED] Unverified training code signature change: mcqa_sdas_3objects; results_mcqa_3objects_grid_readout_test200_seed0/cache/settings.json
+[WARNING: IGNORED] Unverified training code signature change: mcqa_gdas_3objects; results_mcqa_3objects_grid_readout_test200_seed0/cache/settings.json
+[WARN] Evaluation-only code changed: ['mcqa_sdas_3objects', 'mcqa_if_3objects', 'mcqa_gdas_3objects', 'mcqa_cache_3objects', 'grid']; reusing legacy training/readout cache identity
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L0/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L0/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L0/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/Q_L8/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L11/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AT_L24/das.pt
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL11_ATL24
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AT_L25/das.pt
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL11_ATL25
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AT_L26/das.pt
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL11_ATL26
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AT_L27/das.pt
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL11_ATL27
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AT_L28/das.pt
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL11_ATL28
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AT_L29/das.pt
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL11_ATL29
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AT_L30/das.pt
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL11_ATL30
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L12/das.pt
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL12_ATL24
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL12_ATL25
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL12_ATL26
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL12_ATL27
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL12_ATL28
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL12_ATL29
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL12_ATL30
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L13/das.pt
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL13_ATL24
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL13_ATL25
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL13_ATL26
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL13_ATL27
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL13_ATL28
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL13_ATL29
+[RESUME CONFIG] readout O1L0_O2L0_O3L0_QL8_APL13_ATL30
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L1/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L1/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L1/das.pt
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL11_ATL24
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL11_ATL25
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL11_ATL26
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL11_ATL27
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL11_ATL28
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL11_ATL29
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL11_ATL30
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL12_ATL24
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL12_ATL25
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL12_ATL26
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL12_ATL27
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL12_ATL28
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL12_ATL29
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL12_ATL30
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL13_ATL24
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL13_ATL25
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL13_ATL26
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL13_ATL27
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL13_ATL28
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL13_ATL29
+[RESUME CONFIG] readout O1L1_O2L1_O3L1_QL8_APL13_ATL30
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L2/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L2/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L2/das.pt
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL11_ATL24
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL11_ATL25
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL11_ATL26
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL11_ATL27
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL11_ATL28
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL11_ATL29
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL11_ATL30
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL12_ATL24
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL12_ATL25
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL12_ATL26
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL12_ATL27
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL12_ATL28
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL12_ATL29
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL12_ATL30
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL13_ATL24
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL13_ATL25
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL13_ATL26
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL13_ATL27
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL13_ATL28
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL13_ATL29
+[RESUME CONFIG] readout O1L2_O2L2_O3L2_QL8_APL13_ATL30
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L3/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L3/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L3/das.pt
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL11_ATL24
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL11_ATL25
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL11_ATL26
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL11_ATL27
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL11_ATL28
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL11_ATL29
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL11_ATL30
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL12_ATL24
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL12_ATL25
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL12_ATL26
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL12_ATL27
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL12_ATL28
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL12_ATL29
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL12_ATL30
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL13_ATL24
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL13_ATL25
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL13_ATL26
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL13_ATL27
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL13_ATL28
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL13_ATL29
+[RESUME CONFIG] readout O1L3_O2L3_O3L3_QL8_APL13_ATL30
+FINISH: Sat Dec  5 01:29:57 PM EST 2026

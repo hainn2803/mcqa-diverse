@@ -5,7 +5,7 @@
     "seed": 0,
     "best_epoch": 5,
     "cal_iia": 0.9775,
-    "controlled_iia": 0.9825,
+    "controlled_iia": 0.9625,
     "controlled_raw_iia": 0.9825,
     "controlled_base_retention": 0.015,
     "controlled_identity_acc": 0.015,

@@ -1,0 +1,29 @@
+START: Sat Dec  5 12:37:14 AM EST 2026
+Sat Dec  5 00:37:14 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.57.08              Driver Version: 575.57.08      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100 80GB PCIe          On  |   00000000:D5:00.0 Off |                    0 |
+| N/A   47C    P0             61W /  300W |       0MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[SDAS REUSE] Q [8]
+[SDAS REUSE] AT [24, 25, 26, 27, 28, 29, 30]
+[SDAS REUSE] AP [11, 12, 13]
+[SDAS REUSE] O1_swap [0, 1, 2, 3]
+[SDAS REUSE] O2_swap [0, 1, 2, 3]
+[SDAS REUSE] O3_swap [0, 1, 2, 3]
+[PLAN] 84 configs; unique GDAS trainings from empty cache: {'O1_swap': 84, 'O2_swap': 84, 'O3_swap': 84, 'Q': 21, 'AP': 21, 'AT': 0}
+[PLAN] GDAS_02-0202-020202 pending configs: 24 / 84

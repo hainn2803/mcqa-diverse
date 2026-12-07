@@ -1,0 +1,21 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  6.38it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  5.19it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  5.03it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.81it/s]
+Traceback (most recent call last):
+  File "/cluster/tufts/aeronlab/nnguye25/mcqa-diverse/mcqa_grid_3objects.py", line 181, in <module>
+    main()
+  File "/cluster/tufts/aeronlab/nnguye25/mcqa-diverse/mcqa_grid_3objects.py", line 178, in main
+    run(args)
+  File "/cluster/tufts/aeronlab/nnguye25/mcqa-diverse/mcqa_grid_3objects.py", line 123, in run
+    handles[v]=cache.get_trained(v,handles[v],handles,method)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/cluster/tufts/aeronlab/nnguye25/mcqa-diverse/mcqa_cache_3objects.py", line 139, in get_trained
+    ck=gdas.train_one(self.model,v,handles,self.banks[v],self.meta,args,self.pad,sig,folder)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/cluster/tufts/aeronlab/nnguye25/mcqa-diverse/mcqa_gdas_3objects.py", line 197, in train_one
+    save_torch(progress, dict(signature=signature, epoch=epoch, alignment=align.state_dict(),
+  File "/cluster/tufts/aeronlab/nnguye25/mcqa-diverse/mcqa_gdas_3objects.py", line 138, in save_torch
+    tmp = path.with_suffix('.tmp'); torch.save(value, tmp); tmp.replace(path)
+                                                            ^^^^^^^^^^^^^^^^^
+  File "/cluster/home/nnguye25/workspace/condaenv/MCQA/lib/python3.12/pathlib.py", line 1376, in replace
+    os.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: 'results_mcqa_3objects_grid_readout_test200_seed0/cache/trained_handles/O3_swap_L3/ef9bf864280c7f2e323cb50d28de7dedc1d01c6bebb8bbc37a818edca334ff14/progress.tmp' -> 'results_mcqa_3objects_grid_readout_test200_seed0/cache/trained_handles/O3_swap_L3/ef9bf864280c7f2e323cb50d28de7dedc1d01c6bebb8bbc37a818edca334ff14/progress.pt'

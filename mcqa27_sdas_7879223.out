@@ -1,0 +1,58 @@
+All 16 SDAS checkpoints are available.
+START: Sat Dec  5 01:17:16 AM EST 2026
+Sat Dec  5 01:17:16 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.57.08              Driver Version: 575.57.08      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100 80GB PCIe          On  |   00000000:CE:00.0 Off |                    0 |
+| N/A   45C    P0             58W /  300W |       0MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[SDAS REUSE] Q [8]
+[SDAS REUSE] AT [23, 27, 31]
+[SDAS REUSE] AP [10, 12, 14]
+[SDAS REUSE] O1_swap [0, 2, 4]
+[SDAS REUSE] O2_swap [0, 2, 4]
+[SDAS REUSE] O3_swap [0, 2, 4]
+[PLAN] 27 configs; unique GDAS trainings from empty cache: {'O1_swap': 0, 'O2_swap': 0, 'O3_swap': 0, 'Q': 0, 'AP': 0, 'AT': 0}
+[PLAN] SDAS pending configs: 27 / 27
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O1_swap_L0/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O2_swap_L0/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/O3_swap_L0/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/Q_L8/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L10/das.pt
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AT_L23/das.pt
+[READOUT] O1_swap L0 cal=1.0000
+[READOUT] O2_swap L0 cal=1.0000
+[READOUT] O3_swap L0 cal=1.0000
+[READOUT] Q L8 cal=1.0000
+[READOUT] AP L10 cal=0.9808
+[READOUT] AT L23 cal=0.9731
+[DONE] SDAS O1L0_O2L0_O3L0_QL8_APL10_ATL23 {'train': 0, 'train_hit': 0, 'readout': 6, 'readout_hit': 0, 'eval': 18, 'eval_hit': 0}
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AT_L27/das.pt
+[READOUT] AT L27 cal=0.9808
+[DONE] SDAS O1L0_O2L0_O3L0_QL8_APL10_ATL27 {'train': 0, 'train_hit': 0, 'readout': 7, 'readout_hit': 0, 'eval': 36, 'eval_hit': 0}
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AT_L31/das.pt
+[READOUT] AT L31 cal=0.9212
+[DONE] SDAS O1L0_O2L0_O3L0_QL8_APL10_ATL31 {'train': 0, 'train_hit': 0, 'readout': 8, 'readout_hit': 0, 'eval': 54, 'eval_hit': 0}
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L12/das.pt
+[READOUT] AP L12 cal=1.0000
+[DONE] SDAS O1L0_O2L0_O3L0_QL8_APL12_ATL23 {'train': 0, 'train_hit': 0, 'readout': 9, 'readout_hit': 0, 'eval': 69, 'eval_hit': 3}
+[DONE] SDAS O1L0_O2L0_O3L0_QL8_APL12_ATL27 {'train': 0, 'train_hit': 0, 'readout': 9, 'readout_hit': 0, 'eval': 84, 'eval_hit': 6}
+[DONE] SDAS O1L0_O2L0_O3L0_QL8_APL12_ATL31 {'train': 0, 'train_hit': 0, 'readout': 9, 'readout_hit': 0, 'eval': 99, 'eval_hit': 9}
+[WARNING: IGNORED] Checkpoint signature mismatch: results_mcqa_3objects_v4_full_balanced_sdas_seed0/trained_handles/AP_L14/das.pt
+[READOUT] AP L14 cal=1.0000
+[DONE] SDAS O1L0_O2L0_O3L0_QL8_APL14_ATL23 {'train': 0, 'train_hit': 0, 'readout': 10, 'readout_hit': 0, 'eval': 114, 'eval_hit': 12}
+[DONE] SDAS O1L0_O2L0_O3L0_QL8_APL14_ATL27 {'train': 0, 'train_hit': 0, 'readout': 10, 'readout_hit': 0, 'eval': 129, 'eval_hit': 15}

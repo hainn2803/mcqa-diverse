@@ -4,7 +4,7 @@
     "layer": 0,
     "seed": 0,
     "best_epoch": 7,
-    "cal_iia": 0.9925,
+    "cal_iia": 0.9825,
     "controlled_iia": 0.995,
     "controlled_raw_iia": 0.995,
     "controlled_base_retention": 0.0,

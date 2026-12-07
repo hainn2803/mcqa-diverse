@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/cluster/tufts/aeronlab/nnguye25/mcqa-diverse/mcqa_grid_3objects.py", line 181, in <module>
+    main()
+  File "/cluster/tufts/aeronlab/nnguye25/mcqa-diverse/mcqa_grid_3objects.py", line 177, in main
+    plan.ensure_sdas(args)
+  File "/cluster/tufts/aeronlab/nnguye25/mcqa-diverse/mcqa_plan_3objects.py", line 127, in ensure_sdas
+    sdas.write_summary(root,.05,plot=False)
+  File "/cluster/tufts/aeronlab/nnguye25/mcqa-diverse/mcqa_sdas_3objects.py", line 296, in write_summary
+    write_csv(output/'summary.csv', rows)
+  File "/cluster/tufts/aeronlab/nnguye25/mcqa-diverse/mcqa_sdas_3objects.py", line 200, in write_csv
+    tmp.replace(path)
+  File "/cluster/home/nnguye25/workspace/condaenv/MCQA/lib/python3.12/pathlib.py", line 1376, in replace
+    os.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: 'results_mcqa_3objects_v4_full_balanced_sdas_seed0/summary.csv.tmp' -> 'results_mcqa_3objects_v4_full_balanced_sdas_seed0/summary.csv'

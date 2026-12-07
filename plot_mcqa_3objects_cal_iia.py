@@ -30,14 +30,14 @@ plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 12,
 # AT: best=0.9850, threshold=0.9350, promising=[23, 24, 25, 26, 27, 28, 29, 30]
 
 
-O_LAYERS = [0, 1, 2, 3]
+O_LAYERS = [0, 1, 2, 3, 4]
 
 MANUAL_LAYERS = {
     'O1_swap': O_LAYERS,
     'O2_swap': O_LAYERS,
     'O3_swap': O_LAYERS,
     'Q': [8],
-    'AP': [11, 12, 13],
+    'AP': [10, 11, 12, 13, 14],
     'AT': list(range(24, 31)),
 }
 
