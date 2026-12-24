@@ -16,7 +16,7 @@ import random
 import mcqa_dataset_3objects as data
 
 DIMS = (32, 64, 128, 256)
-CODES = {"SDAS": "SDAS", "GDAS-R": "GDAS_02-0202-020202", "GDAS-O": "GDAS_22-0022-000022"}
+CODES = {"SDAS": "SDAS", "GDAS-R": "GDAS_02-0002-000002", "GDAS-O": "GDAS_22-0022-000022"}
 METHODS = tuple(CODES)
 MODES = ("controlled", "sensitive", "invariance")
 LAYERS = {f"O1L{o}_O2L{o}_O3L{o}_QL8_APL{ap}_ATL{at}":

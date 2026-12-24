@@ -57,7 +57,7 @@ def loss_y(logits, target, ids, loss_mode):
 
 METHOD_WEIGHTS = {
     'original': '22-0022-000022',
-    'readout': '02-0202-020202',
+    'readout': '02-0002-000002',
     'full': '22-2222-222222',
 }
 

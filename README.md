@@ -107,7 +107,7 @@ The script trains missing SDAS handles first, then evaluates SDAS and trains/eva
 | --- | --- | --- |
 | SDAS | — | None |
 | Original | 22-0022-000022 | Replay and readout for the immediate downstream variable |
-| Readout | 02-0202-020202 | Readout for all downstream variables |
+| Readout | 02-0002-000002 | Readout for the immediate downstream variable |
 | Full | 22-2222-222222 | Replay and readout for all downstream variables |
 
 The three groups correspond to AP, Q and O. Within each group, weights are (replay, readout), from the farthest to the nearest downstream variable.
@@ -154,7 +154,7 @@ results_mcqa_3objects_grid_test200_seed0/
         eval/
     SDAS/
     GDAS_22-0022-000022/
-    GDAS_02-0202-020202/
+    GDAS_02-0002-000002/
     GDAS_22-2222-222222/
 ```
 

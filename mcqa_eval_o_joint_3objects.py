@@ -20,7 +20,7 @@ METHODS = {
     'SDAS': 'SDAS',
     'full': 'GDAS_22-2222-222222',
     'original': 'GDAS_22-0022-000022',
-    'readout': 'GDAS_02-0202-020202',
+    'readout': 'GDAS_02-0002-000002',
 }
 
 

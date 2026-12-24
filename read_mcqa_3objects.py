@@ -22,7 +22,8 @@ REGIMES = ("controlled", "sensitive", "invariance")
 VARS = ("O1", "O2", "O3", "Q", "AP", "AT")
 DESC = {v: VARS[max(3, i + 1):] for i, v in enumerate(VARS)}
 SKIP = {"cache", "trained_handles", "readouts", "logs", "checkpoints", "report"}
-CODES = {"SDAS": "SDAS", "GDAS_02-0202-020202": "GDAS-R",
+CODES = {"SDAS": "SDAS", "GDAS_02-0002-000002": "GDAS-R",
+         "GDAS_02-0202-020202": "GDAS-R-all",
          "GDAS_22-0022-000022": "GDAS-O", "GDAS_22-2222-222222": "GDAS-F"}
 
 

@@ -16,7 +16,7 @@ Use SEED=1 for another seed. DATASET, SDAS, SDAS_IF and OUTPUT environment varia
 
 Weights use AP-Q-O groups, farthest-to-nearest descendants within each group; each pair is (replay, readout).
 - original: 22-0022-000022 (immediate downstream)
-- readout: 02-0202-020202
+- readout: 02-0002-000002
 - full: 22-2222-222222
 - SDAS: baseline; AT is reused in every method.
 
