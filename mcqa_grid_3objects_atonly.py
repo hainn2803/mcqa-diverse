@@ -51,6 +51,11 @@ def run(args):
         return
     if dest.resolve() in {root.resolve(),dataset.resolve()}:
         raise ValueError('Use a separate output folder')
+    cache_dir=dest/'cache'
+    # A completed layer configuration must not be reused across different TEST budgets.
+    stamp = cache_dir / 'settings.json'
+    if stamp.exists() and json.loads(stamp.read_text()).get('full_test', False) != args.full_test:
+        raise ValueError('TEST budget changed. Use a separate --output directory.')
     meta=json.loads((dataset/'metadata.json').read_text())
     settings=json.loads((root/'settings.json').read_text())
     if meta['schema']!=data.SCHEMA or settings['schema']!='relative_sdas_v4' or settings['dataset_sha256']!=data.sha(dataset/'metadata.json'):
@@ -80,8 +85,9 @@ def run(args):
                device=args.device,recipient_pool_size=args.recipient_pool_size,no_recipient=False)
     train_sig=dict(common,epochs=args.epochs,lr=args.lr,train_batch_size=args.train_batch_size,
                    eval_batch_size=args.eval_batch_size,loss=args.loss,init=args.init,cal_selection=args.cal_selection,device=args.device)
-    cache_dir=dest/'cache'
-    caching.checked_stamp(cache_dir/'settings.json',dict(common,training=train_sig,readout=rsig0))
+    if args.full_test:
+        common['full_test'] = True
+    caching.checked_stamp(stamp,dict(common,training=train_sig,readout=rsig0))
     args.no_recipient=False
     cache=caching.HandleCache(root,dataset,cache_dir,settings,model,tok,meta,args,pad,common,rsig0,train_sig)
     for method in args.methods:
@@ -150,6 +156,7 @@ def main():
         p.add_argument('--'+v+'-layers',nargs='+',type=int)
     p.add_argument('--methods',nargs='+',choices=SUPPORTED_METHODS,default=METHODS)
     p.add_argument('--plan-only',action='store_true')
+    p.add_argument('--full-test',action='store_true',help='Use every pair in each TEST bank (default: first 200)')
     p.add_argument('--device',default='cuda:0')
     p.add_argument('--init',choices=['random','sdas'],default='random')
     p.add_argument('--cal-selection',choices=['min','iia'],default='min')

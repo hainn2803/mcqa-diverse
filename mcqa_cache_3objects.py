@@ -153,7 +153,8 @@ class HandleCache:
             self.stats['eval_hit']+=1
         else:
             rows=data.read_bank(self.dataset,self.meta,'test',mode,v)
-            rows = rows[:200]
+            if not getattr(self.args, 'full_test', False):
+                rows = rows[:200]
             metrics,preds=iff.evaluate_bank(self.model,self.tok,self.meta,rows,v,mode,handles,self.recipients,self.args,self.pad)
             sdas.save_json(mp,metrics)
             self.stats['eval']+=1
